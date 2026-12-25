@@ -62,7 +62,7 @@ install_skill() {
         exit 1
     fi
     mkdir -p "$target"
-    rsync -a --delete "$REPO_DIR/skill/" "$REPO_DIR/palette.json" "$target/"
+    rsync -a --delete "$REPO_DIR/.agents/skills/meryu-aesthetic/" "$REPO_DIR/palette.json" "$target/"
     echo "==> 已同步 Meryu 设计系统 Skill 到 $target"
 }
 

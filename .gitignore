@@ -25,9 +25,9 @@ __pycache__/
 *.[jJ][pP][eE][gG]
 *.[gG][iI][fF]
 *.[sS][vV][gG]
-!/stellar-light/references/plates/*.svg
-!/skill/plates/*.png
-!/skill/plates/*.gif
+!/.agents/skills/stellar-light/references/plates/*.svg
+!/.agents/skills/meryu-aesthetic/plates/*.png
+!/.agents/skills/meryu-aesthetic/plates/*.gif
 
 # 仅保留品牌原稿和主题所需图片
 !/brand/mark-md.svg

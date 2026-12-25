@@ -74,7 +74,7 @@ To install all stable targets, run `./scripts/install.sh`. It skips the VS Code 
 
 - **Antigravity:** the plugin is synced to `~/.gemini/config/plugins/meryu/` by default. In the Plugins page click **Apply**; choose **Meryu Nocturne** for dark and **Meryu Glacier** for light.
 - **Tern (stable):** the install script links the `meryu` plugin to this repository's `tern/` directory; keep that directory. Press `Ctrl+Shift+M` to select the dark and light themes separately. See the [Tern guide](../tern/README.md) for the difference between the two variants and optional widgets.
-- **Design-system Skill:** the contents of `skill/` and the repository-root `palette.json` are synced to `~/.gemini/config/skills/meryu-aesthetic/` by default. The installed palette is a copy for reference; when changing colors, edit the repository palette and sync again.
+- **Design-system Skill:** the contents of `.agents/skills/meryu-aesthetic/` and the repository-root `palette.json` are synced to `~/.gemini/config/skills/meryu-aesthetic/` by default. The installed palette is a copy for reference; when changing colors, edit the repository palette and sync again.
 
 You can set `AGY_PLUGIN_DIR` and `AGY_SKILL_DIR` for Antigravity and the Skill respectively. **Use a dedicated directory**: syncing runs `rsync --delete` and removes files in the target that are absent from the source.
 

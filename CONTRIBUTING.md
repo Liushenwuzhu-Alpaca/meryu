@@ -6,7 +6,7 @@ The repository is maintained by the Meryu contributors. Issues and pull requests
 
 ## Design and scope
 
-- The design system in [`skill/design.md`](skill/design.md) is the source of truth for color roles and visual rules. Interface usage and host limits are in [`skill/scenarios.md`](skill/scenarios.md) and the [Tern component map](tern/component-map.md).
+- The design system in [`.agents/skills/meryu-aesthetic/design.md`](.agents/skills/meryu-aesthetic/design.md) is the source of truth for color roles and visual rules. Interface usage and host limits are in [`.agents/skills/meryu-aesthetic/scenarios.md`](.agents/skills/meryu-aesthetic/scenarios.md) and the [Tern component map](tern/component-map.md).
 - Themes change appearance. Native interaction, geometry, layout, virtual lists, and user settings belong to the host and should stay intact unless a host interface explicitly supports the change.
 - Keep readability and host behavior ahead of decoration. Preserve focus, selection, hover, diff, diagnostic, and error signals. State what has not been verified instead of assuming it works.
 - The stable themes and the standalone Tern Observatory Preview are separate channels. Preview work stays in `tern-preview/` and its generator inputs under `tern/scripts/preview/`; it must not overwrite the stable `tern/` plugin or other hosts' themes.
@@ -22,7 +22,7 @@ The repository is maintained by the Meryu contributors. Issues and pull requests
 | `tern/` | Stable Tern plugin, generators, and preview generator inputs |
 | `tern-preview/` | Standalone Tern Observatory Preview plugin and generated themes |
 | `vscode/` | VS Code color themes, build, syntax mapping, and extension packaging |
-| `skill/` | Design-system Skill documents |
+| `.agents/skills/` | Meryu Aesthetic and Stellar Light Skills |
 | `scripts/` | Shared palette, identity, install, build, and preview packaging tools |
 | `*/themes/`, `antigravity/assets/*.svg`, `tern/crescent.svg`, `vscode/icon.png` | Generated outputs committed for direct installation |
 
@@ -94,4 +94,4 @@ By contributing, you confirm that you have the right to submit the change under 
 
 ## Pull requests
 
-Follow the pull request template. Keep each pull request focused on one surface or problem, describe the visual goal and what changed, note what you verified and what remains unverified, and include a short user-facing release note when the change is visible. The contributing guide, changelog, and issue forms are written in English; product documentation under `README.md`, `tern/README.md`, and `skill/` is currently in Chinese.
+Follow the pull request template. Keep each pull request focused on one surface or problem, describe the visual goal and what changed, note what you verified and what remains unverified, and include a short user-facing release note when the change is visible. The contributing guide, changelog, and issue forms are written in English; product documentation under `README.md`, `tern/README.md`, and `.agents/skills/meryu-aesthetic/` is currently in Chinese.

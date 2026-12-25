@@ -22,7 +22,7 @@ With Random selected, Tern picks a painting for each pane. Switching tabs or run
 
 File icons also come in two sets. Tern’s status badges remain visible.
 
-![Selected file icons](../skill/plates/files.png)
+![Selected file icons](../.agents/skills/meryu-aesthetic/plates/files.png)
 
 ## Harbor Return and Moon Tide
 
@@ -36,13 +36,13 @@ When a conversation starts, the opening illustration gives way to Harbor Return,
 
 A hanging chord marks the active horizontal tab, with fine ticks along the edge of the strip. In the vertical layout, a page unfolds when you switch sessions. The label and click target stay in place.
 
-![Vertical tab opening like a page](../skill/plates/page.gif)
+![Vertical tab opening like a page](../.agents/skills/meryu-aesthetic/plates/page.gif)
 
 ## Returning Chord and the Crown
 
 The file tree distinguishes the current file, keyboard focus, and hover. Move the pointer across a filename to see a fine line of light pass beneath it.
 
-![Highlight beneath a filename](../skill/plates/ripple.gif)
+![Highlight beneath a filename](../.agents/skills/meryu-aesthetic/plates/ripple.gif)
 
 Scroll to the end of a long file tree to find the crown beneath the last file.
 
@@ -62,6 +62,6 @@ The status bar uses bars for CPU usage, segments for memory, and a curve for net
 
 Star Letter covers the input field, model and reasoning effort selectors, and send key. The border lights up when the field has focus. Star Words adds details to menus and tooltips. Star Mail frames notifications, keeping Tern’s own icons for warnings and errors.
 
-![Star Mail notification animation](../skill/plates/mail.gif)
+![Star Mail notification animation](../.agents/skills/meryu-aesthetic/plates/mail.gif)
 
 The three animations on this page are browser recreations. Reduced motion disables the page turn and Star Chart transitions. In high contrast, some controls retain their native appearance. See [the six design groups](guide.md#first-light-six-design-groups) for details.

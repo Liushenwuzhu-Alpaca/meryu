@@ -2,7 +2,7 @@
 
 ![Meryu](../brand/mark-md.svg)
 
-Meryu 为 Tern 提供正式版纯配色与观测窗昼夜主题、可选的[天文钟和月相](#添加月相和天文钟)，以及独立的 **First Light** 观测窗预览版。视觉规范见 [Meryu 设计系统](../skill/design.md)和[场景规则](../skill/scenarios.md)。
+Meryu 为 Tern 提供正式版纯配色与观测窗昼夜主题、可选的[天文钟和月相](#添加月相和天文钟)，以及独立的 **First Light** 观测窗预览版。视觉规范见 [Meryu 设计系统](../.agents/skills/meryu-aesthetic/design.md)和[场景规则](../.agents/skills/meryu-aesthetic/scenarios.md)。
 
 ## 独立预览版
 

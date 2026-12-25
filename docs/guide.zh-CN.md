@@ -72,7 +72,7 @@ tern plugin install ./tern-preview --force
 
 - **Antigravity**：插件默认同步到 `~/.gemini/config/plugins/meryu/`。在插件页点击 **Apply**，夜间选 **Meryu Nocturne**，日间选 **Meryu Glacier**。
 - **Tern（正式版）**：安装脚本将 `meryu` 插件链接到本仓库的 `tern/`，请保留该目录。按 `Ctrl+Shift+M` 分别选择暗色和亮色主题。两种版本的区别和可选仪表见 [Tern 使用说明](../tern/README.md)。
-- **设计系统 Skill**：`skill/` 的全部内容和仓库根目录的 `palette.json` 默认同步到 `~/.gemini/config/skills/meryu-aesthetic/`。安装目录中的色板仅供参考，更新时修改仓库中的色板并重新同步。
+- **设计系统 Skill**：`.agents/skills/meryu-aesthetic/` 的全部内容和仓库根目录的 `palette.json` 默认同步到 `~/.gemini/config/skills/meryu-aesthetic/`。安装目录中的色板仅供参考，更新时修改仓库中的色板并重新同步。
 
 Antigravity 和 Skill 可分别用 `AGY_PLUGIN_DIR` 和 `AGY_SKILL_DIR` 指定安装目录。**请使用专用目录**，同步时 `rsync --delete` 会删除目标目录中源端没有的文件。
 

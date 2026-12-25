@@ -32,8 +32,8 @@ Meryu 为 Antigravity、Tern 和 VS Code 制作昼夜主题。仓库采用星野
 
 ## 任务入口
 
-- 设计、实现或评审界面、主题与图标：读 [Meryu 美学](skill/SKILL.md)。
-- 创作或品评插画、推敲图标与界面装饰的画法：读[星野光绘](stellar-light/SKILL.md)。初次接手星野画风或诊断画风偏差时，读[画风教材](stellar-light/references/stellar-common.md)。
+- 设计、实现或评审界面、主题与图标：读 [Meryu 美学](.agents/skills/meryu-aesthetic/SKILL.md)。
+- 创作或品评插画、推敲图标与界面装饰的画法：读[星野光绘](.agents/skills/stellar-light/SKILL.md)。初次接手星野画风或诊断画风偏差时，读[画风教材](.agents/skills/stellar-light/references/stellar-common.md)。
 - 判断三端能力、安排实机验收与性能对照、确定版本和发布范围：读[验收与发布](workflow/acceptance.md)。
 - 定位 Tern 组件：查[组件表](tern/component-map.md)，再核对当前宿主源码。查已交付行为和启用条件，读[插件说明](tern/README.md)。
 - 查构建输入、生成器与安装入口：读[仓库说明](README.zh-CN.md)。

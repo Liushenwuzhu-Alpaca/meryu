@@ -31,9 +31,9 @@ Run the command for your platform from the repository root:
 
 ## Studio
 
-I’ve collected my notes on illustration and interface design in two Skills: [Stellar Light](stellar-light/SKILL.md) and [Meryu Aesthetic](skill/SKILL.md). The collection includes 18 original SVG illustrations.
+I’ve collected my notes on illustration and interface design in two Skills: [Stellar Light](.agents/skills/stellar-light/SKILL.md) and [Meryu Aesthetic](.agents/skills/meryu-aesthetic/SKILL.md). The collection includes 18 original SVG illustrations.
 
-[Selected artwork](stellar-light/references/stellar-common.md#核心参考) · [Artist profile](art-profile/)
+[Selected artwork](.agents/skills/stellar-light/references/stellar-common.md#核心参考) · [Artist profile](art-profile/)
 
 ---
 

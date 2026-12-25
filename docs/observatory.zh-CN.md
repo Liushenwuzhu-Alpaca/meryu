@@ -22,7 +22,7 @@ First Light 是 Tern 观测窗的独立预览版。安装后按 `Ctrl+Shift+M`�
 
 文件图标也分昼夜两套。Tern 的状态角标仍然显示在图标旁边。
 
-![文件图标选集](../skill/plates/files.png)
+![文件图标选集](../.agents/skills/meryu-aesthetic/plates/files.png)
 
 ## 回港与月汐
 
@@ -36,13 +36,13 @@ First Light 是 Tern 观测窗的独立预览版。安装后按 `Ctrl+Shift+M`�
 
 横排标签下方的悬弦标出当前会话，标签栏边缘有一行细刻度。换成竖排后，切换会话时会看到薄页展开。文字和点击区域不随纸页移动。
 
-![竖排标签翻页](../skill/plates/page.gif)
+![竖排标签翻页](../.agents/skills/meryu-aesthetic/plates/page.gif)
 
 ## 回弦与《诸天加冕》
 
 文件树里，悬停、当前文件和键盘焦点各有自己的标记。指针经过文件名时，下方会闪过一道细线。
 
-![回弦的余响](../skill/plates/ripple.gif)
+![回弦的余响](../.agents/skills/meryu-aesthetic/plates/ripple.gif)
 
 把长列表滚到底，就能看到最后一个文件下方的《诸天加冕》。
 
@@ -62,6 +62,6 @@ First Light 是 Tern 观测窗的独立预览版。安装后按 `Ctrl+Shift+M`�
 
 「星笺」包括输入框、模型与推理力度选择器和发送键。输入框获得焦点时，边框会亮起。「星语」用于菜单和提示框，「星邮」用于通知。警告和错误仍沿用 Tern 原生图标。
 
-![星邮通知的悬枝与翻角](../skill/plates/mail.gif)
+![星邮通知的悬枝与翻角](../.agents/skills/meryu-aesthetic/plates/mail.gif)
 
 本页三段动图均为浏览器局部复现。开启减少动态效果后，翻页和星图过渡会停用。高对比度下部分控件保留原生样式，详见 [Tern 插件说明](../tern/README.md#六组设计)。
