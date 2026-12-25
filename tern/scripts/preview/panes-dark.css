@@ -1,0 +1,144 @@
+/* realm-panorama */
+@media (prefers-contrast: no-preference) {
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-div.col:not(.dragging) {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%207%22%20preserveAspectRatio%3D%22none%22%20fill%3D%22none%22%3E%3Cpath%20fill%3D%22%23EBCB94%22%20opacity%3D%22.40%22%20d%3D%22M0%203Q210%203%20290%202.9C450%202.5%20500%203.15%20720%203.15S1090%202.8%201440%203V4Q1230%204%201150%204.1C990%204.5%20940%203.85%20720%203.85S350%204.2%200%204Z%22%2F%3E%0A%3Cpath%20fill%3D%22%2345EAF7%22%20opacity%3D%22.45%22%20d%3D%22M0%203.5C138%203.5%20184%20.6%20254%20.6S392%203.2%20559%203.5C418%203.5%20328%201.4%20254%201.4S132%204%200%203.5Z%20M1440%203.5C1302%203.5%201256%206.4%201186%206.4S1048%203.8%20881%203.5C1022%203.5%201112%205.6%201186%205.6S1308%203%201440%203.5Z%22%2F%3E%0A%3Cpath%20fill%3D%22%23E2B268%22%20opacity%3D%22.73%22%20d%3D%22M109%204Q180%203.7%20237%202.7Q210%203.9%20109%204.6Z%20M1331%203Q1260%203.3%201203%204.3Q1230%203.1%201331%202.4Z%22%2F%3E%0A%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% clamp(0px, calc(var(--tn-gap) - 2px), 7px);
+}
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-div.row:not(.dragging) {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%207%201440%22%20preserveAspectRatio%3D%22none%22%20fill%3D%22none%22%3E%3Cg%20transform%3D%22translate%287%200%29%20rotate%2890%29%22%3E%3Cpath%20fill%3D%22%23EBCB94%22%20opacity%3D%22.40%22%20d%3D%22M0%203Q210%203%20290%202.9C450%202.5%20500%203.15%20720%203.15S1090%202.8%201440%203V4Q1230%204%201150%204.1C990%204.5%20940%203.85%20720%203.85S350%204.2%200%204Z%22%2F%3E%0A%3Cpath%20fill%3D%22%2345EAF7%22%20opacity%3D%22.45%22%20d%3D%22M0%203.5C138%203.5%20184%20.6%20254%20.6S392%203.2%20559%203.5C418%203.5%20328%201.4%20254%201.4S132%204%200%203.5Z%20M1440%203.5C1302%203.5%201256%206.4%201186%206.4S1048%203.8%20881%203.5C1022%203.5%201112%205.6%201186%205.6S1308%203%201440%203.5Z%22%2F%3E%0A%3Cpath%20fill%3D%22%23E2B268%22%20opacity%3D%22.73%22%20d%3D%22M109%204Q180%203.7%20237%202.7Q210%203.9%20109%204.6Z%20M1331%203Q1260%203.3%201203%204.3Q1230%203.1%201331%202.4Z%22%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: clamp(0px, calc(var(--tn-gap) - 2px), 7px) 100%;
+}
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-div.col.dragging {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%207%22%20preserveAspectRatio%3D%22none%22%20fill%3D%22none%22%3E%3Cpath%20fill%3D%22%2345EAF7%22%20opacity%3D%22.68%22%20d%3D%22M0%203Q280%203%20488%201.8L575%203H865L952%204.2Q1160%204%201440%203V4Q1160%204%20952%205.2L865%204H575L488%202.8Q280%204%200%204Z%22%2F%3E%0A%3Cpath%20fill%3D%22%23E2B268%22%20d%3D%22M80%203Q401%202.8%20575%20.15H683L671%202.78H576Q382%203%2080%203ZM1360%204Q1039%204.2%20865%206.85H757L769%204.22H864Q1058%204%201360%204ZM699%20.15H725L713%202.78H687ZM741%20.15H767L755%202.78H729ZM783%20.15Q942%201.6%201360%203L771%202.78ZM741%206.85H715L727%204.22H753ZM699%206.85H673L685%204.22H711ZM657%206.85Q498%205.4%2080%204L669%204.22Z%22%2F%3E%0A%3Cpath%20fill%3D%22%23EBCB94%22%20d%3D%22M0%201.2L337%202.1L236%202.8ZM1440%205.8L1103%204.9L1204%204.2Z%22%2F%3E%0A%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% clamp(0px, calc(var(--tn-gap) - 2px), 7px);
+}
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-div.row.dragging {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%207%201440%22%20preserveAspectRatio%3D%22none%22%20fill%3D%22none%22%3E%3Cg%20transform%3D%22translate%287%200%29%20rotate%2890%29%22%3E%3Cpath%20fill%3D%22%2345EAF7%22%20opacity%3D%22.68%22%20d%3D%22M0%203Q280%203%20488%201.8L575%203H865L952%204.2Q1160%204%201440%203V4Q1160%204%20952%205.2L865%204H575L488%202.8Q280%204%200%204Z%22%2F%3E%0A%3Cpath%20fill%3D%22%23E2B268%22%20d%3D%22M80%203Q401%202.8%20575%20.15H683L671%202.78H576Q382%203%2080%203ZM1360%204Q1039%204.2%20865%206.85H757L769%204.22H864Q1058%204%201360%204ZM699%20.15H725L713%202.78H687ZM741%20.15H767L755%202.78H729ZM783%20.15Q942%201.6%201360%203L771%202.78ZM741%206.85H715L727%204.22H753ZM699%206.85H673L685%204.22H711ZM657%206.85Q498%205.4%2080%204L669%204.22Z%22%2F%3E%0A%3Cpath%20fill%3D%22%23EBCB94%22%20d%3D%22M0%201.2L337%202.1L236%202.8ZM1440%205.8L1103%204.9L1204%204.2Z%22%2F%3E%0A%3C%2Fg%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: clamp(0px, calc(var(--tn-gap) - 2px), 7px) 100%;
+}
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-pane.multi.on:not(.zoomed, .pip, .glimpse):has(> .tn-body > :is(.tv, .ed, .kit-web)).headed { --realm-wing: 4px; }
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-pane.multi.on:not(.zoomed, .pip, .glimpse):has(> .tn-body > :is(.tv, .ed, .kit-web)).web:not(.headed) { --realm-wing: 3px; }
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-pane.multi.on:not(.zoomed, .pip, .glimpse):has(> .tn-body > :is(.tv, .ed, .kit-web)).headed > .tn-head::before,
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-pane.multi.on:not(.zoomed, .pip, .glimpse):has(> .tn-body > :is(.tv, .ed, .kit-web)):not(.headed) > .tn-body::before {
+    content: '';
+    position: absolute;
+    top: 1px;
+    left: 0;
+    right: 0;
+    height: var(--realm-wing, 6px);
+    z-index: 7;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20720%206%22%20preserveAspectRatio%3D%22none%22%20fill%3D%22none%22%3E%3Cpath%20fill%3D%22%2345EAF7%22%20d%3D%22M28%20.6Q240%20.1%20313%201.1Q359%201.9%20370%205.9C313%202.7%20287%201.5%2028%20.6ZM372%205.8Q380%201.1%20430%20.7L686%20.5C442%202.2%20415%203.2%20372%205.8Z%22%2F%3E%0A%3Cpath%20fill%3D%22%23E2B268%22%20d%3D%22M215%202Q300%202%20346%205.8Q269%202.9%20215%202ZM375%205.9Q421%203.2%20503%203.4L410%205.3Z%22%2F%3E%0A%3Cpath%20fill%3D%22%23EBCB94%22%20d%3D%22M340%20.3H387Q375%20.8%20371%204Q365%201.4%20340%20.3Z%22%2F%3E%0A%3C%2Fsvg%3E") center / 100% var(--realm-wing, 6px) no-repeat;
+}
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-pane.headed.multi:not(.zoomed, .pip, .glimpse):has(> .tn-body > .tv) > .tn-head {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2030%22%20fill%3D%22none%22%3E%3Cpath%20fill%3D%22%23E2B268%22%20d%3D%22M2.5%208.2Q5.7%209.5%209.5%2015Q6.9%2019.1%202.6%2020.9L7.4%2015Q5.9%2012.3%202.5%208.2Z%22%2F%3E%0A%3Cpath%20fill%3D%22%2345EAF7%22%20d%3D%22M3.4%2012.1%206%2015%203.4%2017.6%204.6%2015Z%22%2F%3E%0A%3Cpath%20fill%3D%22%23EBCB94%22%20d%3D%22M5.4%2021.5%209.9%2021%209.4%2022.4%204.5%2022.4Z%22%2F%3E%0A%3C%2Fsvg%3E");
+    background-position: left center;
+    background-size: 96px 30px;
+    background-repeat: no-repeat;
+}
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-pane.headed.multi:not(.zoomed, .pip, .glimpse):has(> .tn-body > .ed) > .tn-head {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2030%22%20fill%3D%22none%22%3E%3Cpath%20fill%3D%22%23E2B268%22%20d%3D%22M9.6%207.4Q3.9%208.8%203%2016.5L5.5%2014L2.9%2019.7L8.9%2011L3%2022Q7.4%2020.7%208.3%2016.3L6.9%2016.9Q10%2013%209.6%207.4Z%22%2F%3E%0A%3Cpath%20fill%3D%22%2345EAF7%22%20d%3D%22M7%2013Q2%2025.2%206.1%2026Q8.7%2026.8%2019%2024.4Q26%2024.1%2052%2027Q21.5%2025%2019%2025.5Q2%2027.8%203%2021Z%22%2F%3E%0A%3C%2Fsvg%3E");
+    background-position: left center;
+    background-size: 96px 30px;
+    background-repeat: no-repeat;
+}
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-pane.headed.multi:not(.zoomed, .pip, .glimpse):has(> .tn-body > .kit-web) > .tn-head {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2030%22%20fill%3D%22none%22%3E%3Cpath%20fill%3D%22%23E2B268%22%20d%3D%22M8.7%2010.2C3.8%205%201%2020.8%206%2021.9%209.6%2022.4%2010.6%2014.2%208.3%2011%209.5%2016.3%207.9%2021.8%206%2020.5%203.8%2019%204.6%208.7%208.7%2010.2Z%22%2F%3E%0A%3Cpath%20fill%3D%22%2345EAF7%22%20d%3D%22M2.1%2019.6Q3.3%2015.9%209.9%2011.7%208.7%2014.8%202.1%2019.6Z%22%2F%3E%0A%3Ccircle%20fill%3D%22%23EBCB94%22%20cx%3D%228.5%22%20cy%3D%228%22%20r%3D%221.1%22%2F%3E%0A%3C%2Fsvg%3E");
+    background-position: left center;
+    background-size: 96px 30px;
+    background-repeat: no-repeat;
+}
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-pane:is(.headed, .pip):not(.glimpse):has(> .tn-body > :is(.tv, .ed, .kit-web)):not(.pip) > .tn-head > .tn-hb.tn-pipb:not(:disabled, [aria-disabled="true"]) {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%3E%3Cpath%20fill%3D%22%23B9C7DB%22%20d%3D%22M1%205Q1%202%204.3%202H15V6.8Q13.4%206%2013.2%203.6H4.4Q2.7%203.6%202.7%205.3V12.2H6.7Q5.5%2014%201%2014Z%22%2F%3E%0A%3Cpath%20fill%3D%22%2345EAF7%22%20d%3D%22M7%207.6Q7%206.7%208.3%206.7H15V11Q15%2014%2011.6%2014H7Z%22%2F%3E%0A%3Cpath%20fill%3D%22%23B9C7DB%22%20d%3D%22M4%205H7.4Q4%205.7%204%209Z%22%2F%3E%0A%3C%2Fsvg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 13px 13px;
+}
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-pane:is(.headed, .pip):not(.glimpse):has(> .tn-body > :is(.tv, .ed, .kit-web)):not(.pip) > .tn-head > .tn-hb.tn-pipb:not(:disabled, [aria-disabled="true"]):hover {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%3E%3Cpath%20fill%3D%22%23E2B268%22%20d%3D%22M1%205Q1%202%204.3%202H15V6.8Q13.4%206%2013.2%203.6H4.4Q2.7%203.6%202.7%205.3V12.2H6.7Q5.5%2014%201%2014Z%22%2F%3E%0A%3Cpath%20fill%3D%22%2345EAF7%22%20d%3D%22M7%207.6Q7%206.7%208.3%206.7H15V11Q15%2014%2011.6%2014H7Z%22%2F%3E%0A%3Cpath%20fill%3D%22%23E2B268%22%20d%3D%22M4%205H7.4Q4%205.7%204%209Z%22%2F%3E%0A%3C%2Fsvg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 13px 13px;
+}
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-pane:is(.headed, .pip):not(.glimpse):has(> .tn-body > :is(.tv, .ed, .kit-web)):not(.pip) > .tn-head > .tn-hb.tn-pipb:not(:disabled, [aria-disabled="true"]) > .ico { opacity: 0; }
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-pane:is(.headed, .pip):not(.glimpse):has(> .tn-body > :is(.tv, .ed, .kit-web)).pip > .tn-head > .tn-hb.tn-pipb:not(:disabled, [aria-disabled="true"]) {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%3E%3Cpath%20fill%3D%22%23B9C7DB%22%20d%3D%22M1%205Q1%202%204.3%202H15V6.8Q13.4%206%2013.2%203.6H4.4Q2.7%203.6%202.7%205.3V12.2H6.7Q5.5%2014%201%2014Z%22%2F%3E%0A%3Cpath%20fill%3D%22%2345EAF7%22%20d%3D%22M4.2%205Q7.6%204.7%2010.5%205.7L7.2%206.7L10.8%2010L9.6%2011.2L6%207.9Q5.8%2010%204.6%2011Z%20M9%2013Q13%2013%2013.4%209L15%208V14H9Z%22%2F%3E%0A%3C%2Fsvg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 13px 13px;
+}
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-pane:is(.headed, .pip):not(.glimpse):has(> .tn-body > :is(.tv, .ed, .kit-web)).pip > .tn-head > .tn-hb.tn-pipb:not(:disabled, [aria-disabled="true"]):hover {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%3E%3Cpath%20fill%3D%22%23E2B268%22%20d%3D%22M1%205Q1%202%204.3%202H15V6.8Q13.4%206%2013.2%203.6H4.4Q2.7%203.6%202.7%205.3V12.2H6.7Q5.5%2014%201%2014Z%22%2F%3E%0A%3Cpath%20fill%3D%22%2345EAF7%22%20d%3D%22M4.2%205Q7.6%204.7%2010.5%205.7L7.2%206.7L10.8%2010L9.6%2011.2L6%207.9Q5.8%2010%204.6%2011Z%20M9%2013Q13%2013%2013.4%209L15%208V14H9Z%22%2F%3E%0A%3C%2Fsvg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 13px 13px;
+}
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-pane:is(.headed, .pip):not(.glimpse):has(> .tn-body > :is(.tv, .ed, .kit-web)).pip > .tn-head > .tn-hb.tn-pipb:not(:disabled, [aria-disabled="true"]) > .ico { opacity: 0; }
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-pane:is(.headed, .pip):not(.glimpse):has(> .tn-body > :is(.tv, .ed, .kit-web)) > .tn-head > .tn-hb.tn-zoomb:not(.on):not(:disabled, [aria-disabled="true"]) {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%3E%3Cpath%20fill%3D%22%23B9C7DB%22%20d%3D%22M7.1%202.1Q10.3%201.1%2015%201L14.1%208.4Q13%207.4%2012.9%204.5L7.7%208Q7.8%206.5%2011.7%203Q8.8%203.1%207.1%202.1Z%22%2F%3E%0A%3Cpath%20fill%3D%22%2345EAF7%22%20d%3D%22M8.9%2013.9Q5.7%2014.9%201%2015L1.9%207.6Q3%208.6%203.1%2011.5L8.3%208Q8.2%209.5%204.3%2013Q7.2%2012.9%208.9%2013.9Z%22%2F%3E%0A%3C%2Fsvg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 13px 13px;
+}
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-pane:is(.headed, .pip):not(.glimpse):has(> .tn-body > :is(.tv, .ed, .kit-web)) > .tn-head > .tn-hb.tn-zoomb:not(.on):not(:disabled, [aria-disabled="true"]):hover {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%3E%3Cpath%20fill%3D%22%23E2B268%22%20d%3D%22M7.1%202.1Q10.3%201.1%2015%201L14.1%208.4Q13%207.4%2012.9%204.5L7.7%208Q7.8%206.5%2011.7%203Q8.8%203.1%207.1%202.1Z%22%2F%3E%0A%3Cpath%20fill%3D%22%2345EAF7%22%20d%3D%22M8.9%2013.9Q5.7%2014.9%201%2015L1.9%207.6Q3%208.6%203.1%2011.5L8.3%208Q8.2%209.5%204.3%2013Q7.2%2012.9%208.9%2013.9Z%22%2F%3E%0A%3C%2Fsvg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 13px 13px;
+}
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-pane:is(.headed, .pip):not(.glimpse):has(> .tn-body > :is(.tv, .ed, .kit-web)) > .tn-head > .tn-hb.tn-zoomb:not(.on):not(:disabled, [aria-disabled="true"]) > .ico { opacity: 0; }
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-pane:is(.headed, .pip):not(.glimpse):has(> .tn-body > :is(.tv, .ed, .kit-web)) > .tn-head > .tn-hb.tn-zoomb.on:not(:disabled, [aria-disabled="true"]) {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%3E%3Cpath%20fill%3D%22%23B9C7DB%22%20d%3D%22M8.8%201.1Q10.2%202.2%2010.3%204.4L14.8%201Q15%202.5%2011.5%205.6L15%206.7Q11.9%207.5%208.1%207.8Z%22%2F%3E%0A%3Cpath%20fill%3D%22%2345EAF7%22%20d%3D%22M7.2%2014.9Q5.8%2013.8%205.7%2011.6L1.2%2015Q1%2013.5%204.5%2010.4L1%209.3Q4.1%208.5%207.9%208.2Z%22%2F%3E%0A%3C%2Fsvg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 13px 13px;
+}
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-pane:is(.headed, .pip):not(.glimpse):has(> .tn-body > :is(.tv, .ed, .kit-web)) > .tn-head > .tn-hb.tn-zoomb.on:not(:disabled, [aria-disabled="true"]):hover {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%3E%3Cpath%20fill%3D%22%23E2B268%22%20d%3D%22M8.8%201.1Q10.2%202.2%2010.3%204.4L14.8%201Q15%202.5%2011.5%205.6L15%206.7Q11.9%207.5%208.1%207.8Z%22%2F%3E%0A%3Cpath%20fill%3D%22%2345EAF7%22%20d%3D%22M7.2%2014.9Q5.8%2013.8%205.7%2011.6L1.2%2015Q1%2013.5%204.5%2010.4L1%209.3Q4.1%208.5%207.9%208.2Z%22%2F%3E%0A%3C%2Fsvg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 13px 13px;
+}
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-pane:is(.headed, .pip):not(.glimpse):has(> .tn-body > :is(.tv, .ed, .kit-web)) > .tn-head > .tn-hb.tn-zoomb.on:not(:disabled, [aria-disabled="true"]) > .ico { opacity: 0; }
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-pane:is(.headed, .pip):not(.glimpse):has(> .tn-body > :is(.tv, .ed, .kit-web)) > .tn-head > .tn-hb.tn-close:not(:disabled, [aria-disabled="true"]) {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%3E%3Cpath%20fill%3D%22%23B9C7DB%22%20d%3D%22M1.6%201.7Q4.5%201.9%207.2%205.7L14.5%2014.3Q12.2%2014.5%2010.1%2012.2L3.2%204.8Z%22%2F%3E%0A%3Cpath%20fill%3D%22%2345EAF7%22%20d%3D%22M1.4%2014.1Q3.3%2013.8%205.9%2010.2L11.1%203.3Q12.3%201.8%2014.7%201.6Q14.3%203.3%2011.8%205.9L6.9%2011.5Q3.9%2015%201.4%2014.1Z%22%2F%3E%0A%3C%2Fsvg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 13px 13px;
+}
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-pane:is(.headed, .pip):not(.glimpse):has(> .tn-body > :is(.tv, .ed, .kit-web)) > .tn-head > .tn-hb.tn-close:not(:disabled, [aria-disabled="true"]):hover {
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%3E%3Cpath%20fill%3D%22%23F2A65A%22%20d%3D%22M1.6%201.7Q4.5%201.9%207.2%205.7L14.5%2014.3Q12.2%2014.5%2010.1%2012.2L3.2%204.8Z%22%2F%3E%0A%3Cpath%20fill%3D%22%2345EAF7%22%20d%3D%22M1.4%2014.1Q3.3%2013.8%205.9%2010.2L11.1%203.3Q12.3%201.8%2014.7%201.6Q14.3%203.3%2011.8%205.9L6.9%2011.5Q3.9%2015%201.4%2014.1Z%22%2F%3E%0A%3C%2Fsvg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 13px 13px;
+}
+html.lay-tiles:not(.tn-phone) .tn-stage > .tn-pane:is(.headed, .pip):not(.glimpse):has(> .tn-body > :is(.tv, .ed, .kit-web)) > .tn-head > .tn-hb.tn-close:not(:disabled, [aria-disabled="true"]) > .ico { opacity: 0; }
+}
+@keyframes realmGather {
+    from { left: 6%; right: 6%; opacity: 1; }
+    to { left: 46%; right: 46%; opacity: 0; }
+}
+@media (prefers-contrast: no-preference) {
+    html.lay-tiles:not(.tn-phone) .tn-stage > .tn-pane.multi.on:not(.zoomed, .pip, .glimpse):has(> .tn-body > :is(.tv, .ed, .kit-web)):not(.bell)::after {
+        content: '';
+        position: absolute;
+        top: calc(var(--tn-card-in) + 1px);
+        height: var(--realm-wing, 6px);
+        z-index: 8;
+        pointer-events: none;
+        opacity: 0;
+        background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%206%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22%23E2B268%22%20d%3D%22M0%201Q4%200%2023%203Q5%202%200%201M100%201Q96%200%2077%203Q95%202%20100%201%22%2F%3E%3C%2Fsvg%3E") center / 100% var(--realm-wing, 6px) no-repeat;
+        animation: realmGather 280ms ease-out;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html.lay-tiles:not(.tn-phone) .tn-stage > .tn-pane.multi.on:not(.zoomed, .pip, .glimpse):has(> .tn-body > :is(.tv, .ed, .kit-web)):not(.bell)::after { animation: none; }
+}

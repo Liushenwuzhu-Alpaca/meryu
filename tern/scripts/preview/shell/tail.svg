@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="220">
+<linearGradient id="silk" x2="0" y2="1"><stop stop-color="{thread}" stop-opacity="0"/><stop offset=".85" stop-color="{thread}" stop-opacity=".68"/><stop offset="1" stop-color="{glint}" stop-opacity=".14"/></linearGradient>
+<path fill="url(#silk)" d="M30 0C25 104 32 146 29 189Q28 207 0 220Q29 208 30 189C33 145 26 101 30 0M29 144Q28 190 21 198Q27 193 29 144"/>
+</svg>

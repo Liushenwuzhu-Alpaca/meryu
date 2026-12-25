@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="200" viewBox="0 0 240 200">
+<title>诸天加冕 · 回弦</title>
+<defs>
+ <linearGradient id="thread" x2=".75" y2=".6"><stop stop-color="#738eb6" stop-opacity="0"/><stop offset=".45" stop-color="#738eb6"/><stop offset=".8" stop-color="#956337"/><stop offset="1" stop-color="#956337" stop-opacity=".1"/></linearGradient>
+ <linearGradient id="shore"><stop stop-color="#738eb6" stop-opacity="0"/><stop offset=".28" stop-color="#738eb6"/><stop offset=".45" stop-color="#956337"/><stop offset=".76" stop-color="#738eb6"/><stop offset="1" stop-color="#738eb6" stop-opacity="0"/></linearGradient>
+ <radialGradient id="air"><stop stop-color="#ffcd76"/><stop offset=".42" stop-color="#ffb693" stop-opacity=".5"/><stop offset="1" stop-color="#60b9e3" stop-opacity="0"/></radialGradient>
+ <linearGradient id="orb" x1=".75" y1="1" x2=".3" y2="0"><stop stop-color="#b76825"/><stop offset=".48" stop-color="#60b9e3"/><stop offset="1" stop-color="#60b9e3" stop-opacity="0"/></linearGradient>
+ <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#73b3d1" stop-opacity="0"/><stop offset=".57" stop-color="#73b3d1" stop-opacity=".31"/><stop offset="1" stop-color="#73b3d1" stop-opacity="0"/></linearGradient>
+ <linearGradient id="dissolve" x2="0" y2="1"><stop stop-color="white" stop-opacity="0"/><stop offset=".32" stop-color="white"/></linearGradient>
+ <mask id="edges"><rect width="240" height="130" fill="url(#dissolve)"/></mask>
+</defs>
+<g fill="none" stroke-width=".66" stroke-linecap="round" stroke-linejoin="round">
+ <ellipse cx="95" cy="106" rx="88" ry="40" fill="url(#air)" opacity=".46"/>
+ <g mask="url(#edges)">
+ <path fill="url(#orb)" opacity=".92" d="M8 36C41 143 190 129 211 4C188 124 45 141 8 36"/>
+ <path stroke="url(#thread)" d="M8 36C41 143 190 129 211 4M29 31Q63 60 95 104M82 3C83 59 117 56 95 104M154 8C148 55 96 42 95 104M229 30C167 35 190 101 95 104M243 50C166 57 194 104 95 104M240 73C181 73 163 129 95 104M95 104Q156 126 191 70M4 72Q62 76 95 104M18 58C35 59 63 113 95 104"/>
+ <path fill="url(#shore)" d="M0 20C44 21 47 96 95 104C44 99 46 24 0 20M95 104C139 102 147 12 238 12C150 14 142 102 95 104M95 104C96 64 64 47 64 7C61 50 94 63 95 104"/>
+ <path stroke="#738eb6" opacity=".72" d="M95 104C106 66 134 71 156 47S195 16 203 16M136 71Q157 61 170 40M49 57Q63 66 68 83M96 93Q115 62 138 59"/>
+ <path stroke="#956337" stroke-width="1.1" stroke-dasharray=".1 5 .3 7 .1 3" d="M34 29Q45 32 70 73M131 79Q165 58 181 31M85 55Q95 70 95 95M164 94Q199 62 215 64"/>
+ <circle cx="153" cy="57" r="9" fill="url(#orb)" stroke="#738eb6"/><ellipse cx="153" cy="57" rx="18" ry="4" transform="rotate(-33 153 57)" stroke="#956337"/>
+ <circle cx="54" cy="68" r="5.4" fill="url(#orb)"/><circle cx="189" cy="60" r="2.4" fill="#956337"/>
+ <path fill="#956337" d="M122 29Q122 35 126 35Q122 35 122 41Q122 35 118 35Q122 35 122 29M38 83Q38 87 41 87Q38 87 38 91Q38 87 35 87Q38 87 38 83"/>
+ </g>
+ <path fill="url(#mist)" d="M0 143Q30 133 45 117L62 127L77 125 91 136C142 140 163 118 184 96Q199 114 240 130V147H0Z"/>
+ <path stroke="url(#shore)" d="M1 136Q22 130 38 117L46 122 55 119Q70 134 83 132M119 134Q130 128 138 118L148 123Q170 111 184 96Q192 109 204 115L212 112Q221 122 241 127M167 114L181 102 174 114 182 110M194 111Q212 126 227 126"/>
+ <path fill="#faffff" opacity=".85" d="M146 126Q169 112 184 96L178 108 180 102 168 114 163 115ZM184 96Q190 106 198 111L189 106 190 110Z"/>
+ <path fill="url(#mist)" d="M23 146Q82 130 95 108Q113 143 181 120Q209 113 240 134Q176 141 143 138L62 150Z"/>
+ <path fill="#fff" opacity=".67" d="M99 115Q127 143 220 122Q136 148 99 115M69 138Q42 138 8 148Q30 138 69 138"/>
+ <path stroke="url(#shore)" d="M0 143Q50 142 82 130Q95 122 95 104Q95 122 108 130Q137 141 240 130M2 149Q43 148 82 135Q95 128 108 135Q154 148 239 134M4 151Q48 152 82 143V134M108 134V143Q158 153 240 139M89 145V139Q95 129 101 139V145M0 149H240M19 154Q67 150 89 152M115 152Q180 155 232 149M70 159Q114 157 159 157M9 166Q50 157 80 162M133 161Q172 164 234 156"/>
+ <path stroke="#738eb6" d="M52 137V128Q59 125 59 115Q60 125 66 128V133M55 130H64M59 131V135M74 132L76 115 78 131M84 128V122Q95 118 95 104Q96 119 105 122V128M90 124Q95 120 95 110M101 124Q96 120 95 110M115 132L118 114 120 133M149 134V125Q160 122 160 110Q161 121 171 125V132M154 125Q160 122 160 115M157 128V131M164 127V131M188 133V119L190 109 192 119V132"/>
+ <path stroke="#956337" stroke-width="1.25" stroke-dasharray=".2 3 .5 5" d="M49 142Q61 141 81 134M108 135Q144 144 187 138M87 130Q95 125 103 130"/>
+ <path fill="#b76825" d="M51 104Q93 104 94 103L95 90 96 103 138 104 96 105 95 115 94 105Z"/>
+ <ellipse cx="95" cy="162" rx="35" ry="28" fill="url(#air)" opacity=".4"/>
+ <path fill="#956337" opacity=".75" d="M76 152L115 151 92 153M84 156L105 155 91 157M67 162L120 159 95 162M83 167L110 165 101 167M72 172L104 170 91 172M93 177L114 175 103 177"/>
+ <path stroke="url(#shore)" d="M10 185Q60 165 90 175M102 174C132 170 148 188 187 183M149 173Q177 180 219 169M42 191Q72 184 107 184M116 180Q132 183 148 190"/>
+</g></svg>

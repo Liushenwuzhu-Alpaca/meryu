@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="640" viewBox="0 0 1000 640">
+<title>天海候车室 · 夜航将至</title>
+<defs>
+<radialGradient id="sky" cx="56%" cy="91%" r="88%" gradientTransform="translate(0 -.6) scale(1 1.66)"><stop stop-color="#ffe7ba"/><stop offset=".1" stop-color="#e4a28e"/><stop offset=".23" stop-color="#87779b"/><stop offset=".41" stop-color="#365983"/><stop offset=".7" stop-color="#142949"/><stop offset="1" stop-color="#080f20"/></radialGradient>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#9482a5"/><stop offset=".15" stop-color="#536895"/><stop offset=".49" stop-color="#203b62"/><stop offset="1" stop-color="#081425"/></linearGradient>
+<linearGradient id="trail" x2=".15" y2="1"><stop stop-color="#8ad9ff" stop-opacity="0"/><stop offset=".6" stop-color="#a6efff" stop-opacity=".13"/><stop offset="1" stop-color="#fffbd8" stop-opacity=".6"/></linearGradient>
+<linearGradient id="cloud" x2=".08" y2="1"><stop stop-color="#f6e3df" stop-opacity=".8"/><stop offset=".4" stop-color="#a6b5e5" stop-opacity=".24"/><stop offset="1" stop-color="#9496ce" stop-opacity="0"/></linearGradient>
+<linearGradient id="stone" x2=".1" y2="1"><stop stop-color="#162542"/><stop offset="1" stop-color="#596497" stop-opacity="0"/></linearGradient>
+<linearGradient id="iron" x2=".8" y2=".3"><stop stop-color="#090f1f"/><stop offset=".52" stop-color="#222338"/><stop offset="1" stop-color="#0a1223"/></linearGradient>
+<linearGradient id="brass"><stop stop-color="#73513e"/><stop offset=".32" stop-color="#ffe5a4"/><stop offset=".68" stop-color="#b67c4a"/><stop offset="1" stop-color="#f9cf87"/></linearGradient>
+<linearGradient id="leaf" x2=".9" y2=".4"><stop stop-color="#456591"/><stop offset=".46" stop-color="#22314c"/><stop offset="1" stop-color="#98735a"/></linearGradient>
+<linearGradient id="page" x2=".1" y2="1"><stop stop-color="#fff1bd"/><stop offset=".34" stop-color="#dba572"/><stop offset="1" stop-color="#423040"/></linearGradient>
+<radialGradient id="gold"><stop stop-color="#fff9ce"/><stop offset=".1" stop-color="#ffcd6d" stop-opacity=".91"/><stop offset=".34" stop-color="#ff9551" stop-opacity=".38"/><stop offset="1" stop-color="#ff783d" stop-opacity="0"/></radialGradient>
+<radialGradient id="mist"><stop stop-color="#b7d7ff" stop-opacity=".48"/><stop offset="1" stop-color="#9aaedd" stop-opacity="0"/></radialGradient>
+<radialGradient id="star"><stop stop-color="#fff"/><stop offset=".2" stop-color="#cefbff" stop-opacity=".6"/><stop offset="1" stop-color="#78eaff" stop-opacity="0"/></radialGradient>
+<path id="s" fill="#fff4d1" d="M0-10Q.5-.5 5 0Q.4.8 0 10Q-.5.6-5 0Q-.4-.6 0-10"/>
+<path id="spire" d="M-23 0V-16H-18L-17-43L-15-21L-9-26V-33Q-12-40-5-47L-3-52L0-99L3-52Q13-41 9-33L10-27L14-24L15-65L17-24L23-16V0Z"/>
+</defs>
+<path fill="url(#sky)" d="M0 0H1000V394H0Z"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<!-- 天河与残月 -->
+<path fill="url(#trail)" opacity=".38" d="M208 0Q710 339 1020 76V0Q762 262 344 0"/>
+<path stroke="#c6ebff" opacity=".8" stroke-width="1.65" stroke-dasharray=".1 62 .3 28 .2 14 .4 41 .1 89 .1 23" d="M251 296L534 47L993 143L503 176L414 38L658 234L893 9L802 213L529 4L378 272L860 142L522 202L957 72L813 264L490 53L672 3L695 119L345 249"/>
+<path stroke="#a5daff" stroke-width=".8" stroke-dasharray=".1 14 .1 22 .1 5 .1 50" d="M310 30Q573 231 900 149Q640 198 431 89Q737 249 903 102Q703 240 321 4"/>
+<use xlink:href="#s" x="523" y="98"/><use xlink:href="#s" x="590" y="165"/><use xlink:href="#s" x="703" y="68"/><use xlink:href="#s" x="944" y="210"/>
+<circle cx="458" cy="169" r="87" fill="url(#mist)" opacity=".48"/>
+<path fill="#fff1c9" d="M437 128A45 45 0 1 0 500 179A45 45 0 0 1 437 128" transform="rotate(-16 456 169)"/>
+<path stroke="#f7d398" stroke-width=".7" d="M413 157A48 48 0 0 0 487 207M458 222V245"/>
+<use xlink:href="#s" x="458" y="243"/>
+<!-- 远屿 -->
+<path fill="url(#cloud)" d="M0 270C153 170 262 241 314 273C384 318 465 267 515 304C453 280 415 336 303 315L0 350Z"/>
+<path stroke="#e9d9dd" opacity=".6" d="M229 238C331 254 318 310 437 290M335 293Q370 311 408 304M359 316Q421 328 488 302"/>
+<path fill="#555680" opacity=".49" d="M80 381L231 279L278 298L304 295L356 325L407 344L431 343L474 363L548 373L697 356L799 305L927 309L1000 255V392H80Z"/>
+<g fill="#464874" opacity=".78"><use xlink:href="#spire" transform="translate(497 379) scale(.77 .87)"/><use xlink:href="#spire" transform="translate(468 377) scale(.54 .42)"/><use xlink:href="#spire" transform="translate(518 378) scale(.45 .5)"/><use xlink:href="#spire" transform="translate(550 383) scale(.32)"/></g>
+<path fill="#34395d" d="M0 285Q162 248 276 332L310 339L371 362L405 363Q427 375 464 366L500 360L532 375L578 384L601 381L638 370L675 372L820 331L950 296L1000 297V392H0Z"/>
+<path stroke="#ffe0a5" d="M497 294V340M492 340Q493 335 497 334M509 331V349M478 362H489M519 351V366M469 350V367"/>
+<path stroke="#ffce8b" stroke-dasharray="1 4 2 7 1 2 2 13" stroke-width="2" d="M318 364Q404 389 502 365L542 378M393 379L506 374L547 383M617 380L825 355"/>
+<ellipse cx="554" cy="380" rx="187" ry="61" fill="url(#gold)" opacity=".76"/>
+<!-- 海光 -->
+<path fill="url(#water)" d="M0 388H1000V640H0Z"/>
+<ellipse cx="552" cy="391" rx="101" ry="206" fill="url(#gold)" opacity=".48"/>
+<path fill="#ffd994" opacity=".83" d="M410 387Q582 385 713 388L548 390ZM476 396L628 394L546 398ZM492 405L594 403L558 407ZM542 415L619 413L582 416ZM496 423L569 421L543 425ZM532 437L583 434L567 438ZM505 451L564 448L535 452ZM554 470L605 469L576 472ZM488 484L536 481L532 484ZM553 501L572 499L592 501Z"/>
+<path fill="#a4cce1" opacity=".41" d="M247 408L486 405L370 409ZM618 400L943 398L832 402ZM638 412L934 408L773 413ZM274 437Q436 429 517 432L419 435ZM430 453L512 451L472 454ZM601 442L804 440L678 445ZM302 468L524 461L437 466ZM561 457L747 453L625 458ZM620 473L1000 463L828 473ZM386 493L471 488L424 493ZM512 521L827 504L713 515ZM736 550L1000 532L919 544ZM644 597L993 571L872 593Z"/>
+<path stroke="#aec9e9" opacity=".42" d="M265 396H404M468 398H510M389 422L461 420M664 420L834 417M611 435L652 434M308 454L388 451M458 478L602 474M599 492L701 487M745 486L921 482M575 531L679 524M805 558L1006 541"/>
+<!-- 海上高架在雾里断开 -->
+<path fill="url(#stone)" d="M521 366C706 341 871 235 904-40L1001-30V442H872Q887 125 779 258Q738 304 748 415H727Q732 279 683 312Q663 325 666 392H652Q660 321 624 338Q608 348 612 384H604Q607 345 581 353L535 374Z"/>
+<path fill="#a6cbe9" opacity=".49" d="M869 432Q879 148 780 258Q881 126 881 413M724 390Q730 284 683 312Q739 272 731 406"/>
+<path fill="url(#trail)" d="M482 370C744 318 750 81 732-30H906Q855 326 482 370Z" opacity=".6"/>
+<path fill="#122642" d="M527 365C712 333 851 228 877-20H913C876 242 726 344 527 365"/>
+<path stroke="#bceeff" d="M555 361C726 328 866 215 895-18M708 315Q869 244 921-17"/>
+<path stroke="#ffdc8c" stroke-width="1.5" d="M516 367C718 330 853 224 877-20"/>
+<!-- 顺弧而行的寝台列车 -->
+<path id="train" fill="#16263b" stroke="#ffc887" d="M641 329Q651 312 676 298C755 256 829 179 849 79L866 72Q827 256 641 329Z"/>
+<path stroke="#ffb85b" opacity=".43" stroke-width="9" d="M664 313Q814 232 856 91"/>
+<path stroke="#ffe4a1" stroke-width="4" stroke-linecap="butt" stroke-dasharray="6 3 6 3 6 3 6 9" d="M664 313Q814 232 856 91"/>
+<path stroke="#fff7c7" d="M647 323L667 311M706 294Q820 220 862 86"/>
+<circle cx="644" cy="326" r="70" fill="url(#gold)"/><circle cx="644" cy="326" r="4" fill="#fffdd7"/><path fill="#fff5b8" d="M546 342L644 324L690 319L644 327Z"/>
+<ellipse cx="661" cy="375" rx="180" ry="51" fill="url(#mist)"/>
+<path fill="url(#cloud)" d="M1005 218C880 206 964 306 795 309C734 310 737 367 620 359C700 384 812 339 1000 369Z"/>
+<path fill="url(#cloud)" d="M1008 45C939 20 916 83 870 74C804 59 815 110 758 114C847 126 932 73 1001 97Z"/>
+<path stroke="#dfe8f9" opacity=".67" d="M810 96C859 34 885 114 942 63M861 91Q912 100 939 80M810 312C917 307 907 224 990 219M770 332Q887 323 914 280M854 318Q921 300 961 251M692 359C779 358 754 323 826 320"/>
+<path fill="#15203b" d="M684 395Q778 385 832 359L863 361L912 334L948 337L1003 308V411L903 406Z"/>
+<path fill="url(#stone)" d="M1000 393V474Q940 425 788 414L913 415L716 395Z"/>
+<path stroke="#f5b878" stroke-dasharray="2 5 1 2 1 14" stroke-width="2" d="M819 381L932 354L1000 356M900 381L994 377M967 394L999 391"/>
+<!-- 近处的天台 -->
+<path fill="#0a1120" d="M0 501Q283 478 485 533L420 640H0Z"/>
+<path stroke="#293449" stroke-width="5" d="M121 468L1004 470M121 479L1004 480M722 471V640M746 471V640M919 472V640M940 471V640M526 469V602M545 469V602"/>
+<path stroke="#aca1ab" d="M121 465H360M121 476H390M537 480V584M546 573Q545 485 623 478M526 548Q522 484 438 478"/>
+<path stroke="#9f92a7" d="M359 465L1000 467M390 476L1001 477M722 582Q721 488 626 478M744 592Q745 484 833 478Q918 483 921 569M755 520Q803 473 787 506Q779 515 773 506M912 526Q856 469 878 506Q886 514 891 505M731 481V639M931 480V626"/>
+<path fill="#060d1b" stroke="#45546c" d="M0 620L1000 597V645H0Z"/>
+<!-- 候车室的琉璃翼 -->
+<path fill="#080e1b" d="M0 0H640C471 31 335 81 260 178C181 151 132 228 121 328V612H0Z"/>
+<path fill="url(#leaf)" stroke="#809ab7" d="M-5 56Q114-1 373-16H644C479 21 317 82 260 178C254 104 99 44-5 56Z"/>
+<path fill="#0a1120" d="M-2 43C221 51 235 130 260 177C263 104 346 59 467-2L514-4Q286 65 260 178Q215 60-2 58Z"/>
+<path stroke="#91b7d1" d="M19 43Q170 41 259 171M72 16Q228 36 260 172M166 4Q244 26 260 164M278-8Q249 68 260 154M366-9Q274 45 261 167M431 0Q310 53 267 142M43 65Q143 56 192 6M168 80Q218 44 260 43Q295 44 330 31M201 103Q232 91 251 95L273 94Q301 93 320 81M215 122Q251 108 266 117Q285 108 303 104M320 89Q381 75 385 23M381 66Q460 43 488 7" opacity=".78"/>
+<path stroke="url(#brass)" stroke-width="2" d="M-7 60C152 56 227 111 260 178C340 73 486 27 642-1M-3 110C116 201 192 102 260 178Q127 157 128 345"/>
+<path stroke="#a98b71" d="M94 227C192 70 214 205 175 173C161 161 186 152 191 165M94 263Q115 162 226 168M81 44Q197 56 247 154M262 167Q290 49 536-2M111 338L105 496M138 423V305Q149 214 222 190M56 370V207L24 179H78L61 213V333"/>
+<path fill="url(#iron)" stroke="#b18b65" d="M59 545V269L35 181L57 193L77 209L111 177L134 176L119 192L98 276V542ZM59 259H101M71 262V513M93 263V504M62 272H97M69 231L88 249L106 197L81 228L50 199Z"/>
+<circle cx="260" cy="177" r="7" fill="#0a1120" stroke="#edbd71"/><circle cx="260" cy="177" r="3" fill="#ffe1a4"/>
+<!-- 灯火 -->
+<circle cx="260" cy="296" r="153" fill="url(#gold)" opacity=".42"/>
+<g stroke="url(#brass)" fill="#1e1a28"><path d="M258 184V231L246 249L222 260L231 270L237 330L260 349L283 330L289 270L298 260L274 249L262 231V184ZM227 260H293M231 269H289M237 330H283M245 339H275M260 349L256 356L260 367L264 356Z"/>
+<path d="M237 265Q264 255 245 238Q229 227 248 253M283 265Q256 255 275 238Q291 227 272 253"/></g>
+<path fill="url(#page)" d="M234 272H286L280 327L260 338L240 327Z"/>
+<ellipse cx="260" cy="302" rx="65" ry="82" fill="url(#gold)"/>
+<path fill="#fff7bf" d="M260 317Q244 308 260 279Q260 298 266 300Q274 310 260 317"/>
+<path stroke="#986146" d="M245 270Q261 290 249 332M275 270Q259 290 271 332M240 321Q260 340 280 321M240 280Q260 260 280 280"/>
+<path stroke="#ffdea0" d="M222 260H298M241 268H279M239 330H281M260 192V214"/>
+<!-- 一杯未凉的茶 -->
+<path fill="url(#iron)" stroke="#705448" d="M0 508Q269 479 480 533C679 589 311 671 0 649Z"/>
+<ellipse cx="244" cy="534" rx="276" ry="48" fill="url(#gold)" opacity=".43"/>
+<path stroke="url(#brass)" d="M2 511Q271 483 477 535C651 584 305 646-6 638M25 516Q220 488 428 530M394 613Q543 592 548 565"/>
+<ellipse cx="330" cy="535" rx="68" ry="11" stroke="#bd8d61" fill="#2b2132"/><ellipse cx="330" cy="532" rx="54" ry="8" stroke="#edd49e"/>
+<path stroke="#edca89" fill="url(#leaf)" d="M286 479Q290 521 310 524V530Q329 538 348 530V524Q371 516 374 479ZM369 491C402 471 398 510 359 514L362 509Q394 502 384 490L369 498Z"/>
+<ellipse cx="330" cy="480" rx="44" ry="7" fill="#cda881" stroke="#ffedbd"/><ellipse cx="331" cy="482" rx="39" ry="4.5" fill="#6f3931"/>
+<path stroke="#ebcb94" d="M289 487Q330 498 371 487M296 502Q303 490 314 503T340 501T368 500M312 524Q329 531 347 524M302 481H327"/>
+<path fill="url(#cloud)" opacity=".63" d="M338 477C285 443 362 442 319 400C371 441 295 440 338 477M329 464C283 432 344 434 293 389C354 428 291 425 329 464"/>
+<!-- 书页 -->
+<path fill="#101527" stroke="#da9a59" stroke-width="2" d="M-8 559L101 515L127 520L216 511L304 558L165 592L144 590L-8 606Z"/>
+<path fill="url(#page)" stroke="#ffde9e" d="M-8 554Q24 535 50 536Q86 533 112 524Q157 505 209 515L285 555Q193 547 159 583Q96 572 0 595M159 583L112 524"/>
+<path fill="url(#iron)" stroke="#ffd592" d="M159 583C136 542 67 561 11 540C106 553 128 511 112 457C178 496 102 534 159 583Z"/>
+<path fill="url(#page)" d="M158 580C146 537 260 548 270 507C227 542 170 484 113 524Z"/>
+<path stroke="#ffe9b5" d="M158 580C146 537 260 548 270 507C227 542 170 484 113 524M138 566Q72 541 21 565M169 581Q229 553 284 561"/>
+<path fill="#cd8450" d="M157 581Q157 619 221 622L201 635L209 657Q163 630 157 581"/>
+</g></svg>

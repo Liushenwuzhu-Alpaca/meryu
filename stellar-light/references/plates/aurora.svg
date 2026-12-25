@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="640" viewBox="0 0 1000 640">
+<title>星野奇观 · 裁缝与极光</title>
+<desc>雪岭之上，极光从整片夜空抽成一缕丝，穿过裁缝的针眼，绣进窗前的长裙。</desc>
+<defs>
+    <radialGradient id="winter" cx="58%" cy="72%" r="70%"><stop stop-color="#d38983"/><stop offset=".15" stop-color="#735982"/><stop offset=".35" stop-color="#263557"/><stop offset=".7" stop-color="#0c1c34"/><stop offset="1" stop-color="#070e1e"/></radialGradient>
+    <linearGradient id="dawn" x1=".2" y1=".18" x2=".43" y2="1"><stop stop-color="#6f75d2" stop-opacity="0"/><stop offset=".55" stop-color="#6293ed" stop-opacity=".14"/><stop offset=".89" stop-color="#67f1ce" stop-opacity=".42"/><stop offset="1" stop-color="#97ffe2" stop-opacity=".82"/></linearGradient>
+    <linearGradient id="iris" x1=".45" y1="0" x2=".55" y2="1"><stop stop-color="#888ce5" stop-opacity="0"/><stop offset=".7" stop-color="#9070ef" stop-opacity=".21"/><stop offset="1" stop-color="#efc3ff" stop-opacity=".8"/></linearGradient>
+    <linearGradient id="thread" x1=".15" y1=".9" x2=".87" y2=".3"><stop stop-color="#fff5b1"/><stop offset=".26" stop-color="#f8c9ff"/><stop offset=".56" stop-color="#a9edff"/><stop offset="1" stop-color="#90ffe4"/></linearGradient>
+    <linearGradient id="gold"><stop stop-color="#a77b4d"/><stop offset=".37" stop-color="#ffdc98"/><stop offset=".75" stop-color="#fff3c0"/><stop offset="1" stop-color="#bb8754"/></linearGradient>
+    <linearGradient id="silk" x1=".1" y1=".95" x2=".6" y2=".06"><stop stop-color="#9b88db" stop-opacity=".06"/><stop offset=".55" stop-color="#526cb0" stop-opacity=".16"/><stop offset=".9" stop-color="#74d0d8" stop-opacity=".31"/><stop offset="1" stop-color="#d0fff5" stop-opacity=".55"/></linearGradient>
+    <radialGradient id="breath"><stop stop-color="#9effe2" stop-opacity=".39"/><stop offset="1" stop-color="#67e8ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="flame"><stop stop-color="#fffed8"/><stop offset=".1" stop-color="#ffdc95" stop-opacity=".94"/><stop offset=".31" stop-color="#f9a561" stop-opacity=".4"/><stop offset="1" stop-color="#ef7553" stop-opacity="0"/></radialGradient>
+    <linearGradient id="peak" x2=".1" y2="1"><stop stop-color="#fffcf4"/><stop offset=".47" stop-color="#afc4ea" stop-opacity=".41"/><stop offset="1" stop-color="#5c7aa5" stop-opacity="0"/></linearGradient>
+    <path id="star" d="M0-10Q.5-.5 5 0Q.6.6 0 10Q-.7.6-5 0Q-.6-.5 0-10" fill="#fff2b9"/>
+    <path id="speck" d="M0-5L1-1L3 0L1 1L0 5L-1 1L-3 0L-1-1Z" fill="#d4fffb"/>
+    <g id="spool" stroke="#ebc17c" stroke-width=".88"><path fill="#111932" d="M-23 0V-5L-17-8V-45L-23-48V-53H23V-48L17-45V-8L23-5V0Q0 7-23 0Z"/><ellipse cy="-53" rx="23" ry="4" fill="#3c2e39"/><ellipse cy="-53" rx="9" ry="1.5"/><path d="M-23-48Q0-41 23-48M-23-5Q0 1 23-5M-17-13L17-25M-17-18L17-30M-17-29L17-39M-17-32L17-10M-17-40L17-19"/></g>
+</defs>
+<path fill="url(#winter)" d="M0 0H1000V640H0Z"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#c8e9fa" stroke-width="1.6" stroke-dasharray=".1 37 .1 19 .2 61 .1 13 .2 28 .1 45" d="M90 180L628 14L262 245L690 87L997 281L754 45L412 259L631 7L124 203L355 12L360 317L813 158L659 349L995 106L608 298L943 314L941-7"/>
+    <path stroke="#dce2ff" stroke-width=".85" stroke-dasharray=".2 14 .1 20 .1 7 .1 32" d="M199 162Q378 258 733 51Q509 195 353 208T201 227M482 123Q801 230 1000 24M770 372Q831 237 1000 220"/>
+    <path stroke="#d4bee1" opacity=".66" stroke-dasharray=".7 4" d="M288 158L358 200L393 146L458 131L484 76L539 103L554 55"/>
+    <use xlink:href="#star" x="358" y="200"/><use xlink:href="#star" x="484" y="76"/><use xlink:href="#speck" x="458" y="131"/><use xlink:href="#speck" x="393" y="146"/><use xlink:href="#speck" x="539" y="103"/><use xlink:href="#star" x="881" y="275"/>
+    <!-- 高空的褶光，折返处叠成一线 -->
+    <ellipse cx="801" cy="161" rx="368" ry="164" fill="url(#breath)" transform="rotate(-24 801 161)"/>
+    <path fill="url(#dawn)" d="M454-18Q477 131 568 165C685 209 895 44 822 25C774 12 680 160 679 223C679 325 886 142 1020 167V-20Z"/>
+    <path fill="url(#iris)" d="M1020-8V246C977 206 909 179 847 228C716 329 566 238 628 158C658 121 814 85 820-12Z"/>
+    <path fill="url(#dawn)" d="M585-10C740 85 579 206 628 245C698 302 815 166 891 97C920 71 962 27 992-12Z"/>
+    <path fill="url(#dawn)" d="M452 81C563 276 764 40 801 53C837 66 680 183 682 247C617 248 759 33 813 50C752 7 569 290 452 81"/>
+    <path fill="url(#iris)" d="M390 69C483 294 841 43 772 19C816 63 572 285 476 245Q404 217 390 69"/>
+    <g stroke="url(#thread)" stroke-width=".95">
+        <path d="M424 85C541 296 855 9 811 22C738 44 592 278 692 270S903 87 1020 132M466 116C573 252 817 24 776 16M485 188C593 265 725 83 678 205C640 314 851 123 1024 85"/>
+        <path d="M445 209C548 312 756 116 644 123C521 131 623 318 778 275C877 248 923 159 1009 215M1003 204Q961 153 900 198M465 242Q536 290 627 229" opacity=".66"/>
+    </g>
+    <path fill="url(#thread)" d="M449 120C582 287 832-16 831 36C830 91 602 263 696 262C789 261 893 82 1010 100C901 87 792 268 693 265C593 263 825 81 827 36C828-8 576 295 449 120"/>
+    <g stroke="#abffed" opacity=".42" stroke-width=".76">
+        <path d="M467 4Q490 94 531 156M495-8Q522 112 552 159M536 37L576 156M564 45L587 155M602-5Q604 75 614 148M632 16L629 139M654 19L648 125M689 30L668 117M718 7L687 107M734 16L706 94M761-8L729 77M834-4L815 27M858 4L807 70M886 16L776 108M910 29Q828 92 747 144M888 62L723 173M902 67L699 202M863 104L678 233M864 118L675 247M830 148L709 251M853 131L766 233M915 77L832 181M948 45L888 138M961 67L930 111M983 43L962 104"/>
+    </g>
+    <path stroke="#c3fdff" stroke-dasharray=".2 9 .1 5 .2 18 .1 23" stroke-width="2.2" d="M591 263C667 222 732 323 897 182L1005 151M577 169Q640 177 767 64M686 245Q744 260 820 178"/>
+    <use xlink:href="#star" x="735" y="257"/><use xlink:href="#speck" x="838" y="178"/><use xlink:href="#speck" x="617" y="161"/>
+    <!-- 雪岭与暮色 -->
+    <path fill="#595487" opacity=".7" d="M237 273L398 389L435 372L497 411L602 427L702 376L721 378L773 323L822 363L844 349L1001 397V473H200Z"/>
+    <path fill="#1a2947" d="M175 339L346 314L364 336L382 344L446 413L530 436L611 442L670 425L731 392L747 392L803 352L828 357L921 259L950 290L963 284L1010 320V476H175Z"/>
+    <path fill="url(#peak)" d="M646 437L731 392H747L803 352L781 395L807 384L715 438ZM828 357L921 259L905 306L912 319L891 323L843 393L865 338ZM921 259L952 297L966 288L992 312L955 304L942 317ZM716 378L773 323L756 357L737 372L777 361L707 390ZM267 339L346 314L364 336L382 344L446 413L369 364L389 394L338 330Z"/>
+    <path stroke="#d3deed" stroke-width=".85" d="M262 337L346 314L364 336L382 344L446 413L478 422M735 363L773 323L808 352M745 395L803 352L828 357L921 259L950 290L963 284L1001 313M914 288L885 331L878 328L848 363M927 278L948 325L963 329M803 360L796 377M356 340L386 370"/>
+    <path fill="#0d1a31" d="M335 389L414 401L511 437L561 449L640 444L742 414L789 420L839 399L924 342L1000 336V497H323Z"/>
+    <path stroke="#ffc47b" stroke-width="2" stroke-dasharray=".1 12 1 4 2 8 1 3" d="M411 426L549 454L648 449L731 432L823 423L977 397M688 458L801 440L883 430M848 405L956 379"/>
+    <ellipse cx="558" cy="445" rx="165" ry="54" fill="url(#flame)" opacity=".52"/>
+    <!-- 工坊的木窗 -->
+    <path fill="#080f20" stroke="#7599b1" d="M-5 0H527Q117 24 137 265V530H-4ZM-3 480L1003 458V650H0Z"/>
+    <path fill="#14213a" stroke="#7088ab" d="M0 549L342 477L1002 460V579L160 646H0Z"/>
+    <path stroke="url(#gold)" d="M0 31L304 0M35 287Q44 74 246 14M52 304Q67 119 193 56M67 306Q98 101 333 31M128 250Q111 51 435 4M115 277V364M28 218V377M39 296V464M137 397V279M74 273Q91 295 100 246Q82 264 74 273M347 490L1000 468M702 595L1007 571M749 602L1006 582"/>
+    <path stroke="#7d9abb" d="M-4 137Q146 31 208 44Q121 49 96 113Q91 140 119 132Q134 116 117 112M6 107L118 41M62 246Q22 167 5 176M115 186Q149 62 342 12M381 508L1000 482M842 551L1000 541"/>
+    <path fill="#070e1b" stroke="#ad9772" d="M975-3L945 456L962 470H1004V-2ZM963 442L987 63M951 412L996 419M950 426L993 430"/>
+    <!-- 人台和束腰 -->
+    <g stroke="url(#gold)">
+        <path fill="#11172b" d="M202 159L210 132H200V122Q225 111 249 122V132H241L244 158L282 169Q300 176 303 202L273 208L248 266L203 269L171 208L145 204Q142 167 202 159Z"/>
+        <ellipse cx="224" cy="123" rx="24" ry="5"/><path d="M217 118V111Q198 102 224 82Q249 102 231 111V118M208 130H242M204 152Q223 161 242 152M203 160Q222 187 245 160M215 170L224 197L234 170M224 86L217 102L224 112L231 102Z"/>
+    </g>
+    <path fill="#101c39" stroke="#c3dff2" d="M199 273Q192 240 156 196Q203 188 225 221Q245 183 294 194Q263 220 250 273Z"/>
+    <path fill="url(#silk)" stroke="#b5f7f0" d="M225 227C199 178 140 189 115 149Q107 220 201 244L230 274Q186 207 146 196Q190 205 225 227M225 242C251 171 306 207 344 139C349 215 303 211 250 254L236 264Q265 216 296 209Q247 219 225 242"/>
+    <path stroke="#b2d4e4" d="M122 167Q146 210 212 229M130 178Q142 215 188 224M324 173Q300 199 275 203M336 169Q321 198 273 220M168 202Q200 215 213 262M266 222L245 263M215 218Q224 236 225 265"/>
+    <!-- 裙摆卷过窗台 -->
+    <path fill="#0c1931" stroke="#badbee" d="M199 269C163 305 176 369 71 443Q-30 510-8 604C64 552 102 637 224 597C339 558 368 642 530 584C710 520 789 641 1010 526C860 551 842 480 712 508C474 566 309 418 251 267Z"/>
+    <path fill="url(#silk)" d="M199 269C162 339 216 496-16 577C91 572 131 552 181 477C129 589 28 570 122 607Q264 444 216 272M228 270Q250 514 421 598Q540 611 651 555C480 559 291 469 245 269"/>
+    <path fill="url(#dawn)" opacity=".63" d="M239 268C361 525 484 559 721 508C839 487 917 553 1000 527C836 620 650 504 537 580C395 580 253 403 239 268"/>
+    <path fill="url(#iris)" d="M212 265C246 572 25 495 56 585C185 513 195 669 360 584C275 576 228 439 212 265"/>
+    <path stroke="#adcde5" d="M198 280C175 361 141 450 39 480M190 317Q180 462 33 521M202 281C188 480 109 510 9 573M215 282C232 447 126 594 68 553M229 275C196 438 298 673 463 584M239 273Q303 517 486 563M241 275C331 542 516 548 686 518Q815 486 880 538M276 398Q332 554 478 577M493 587Q622 527 754 566M703 535C862 573 915 548 951 542"/>
+    <path stroke="#b7edff" opacity=".62" d="M205 303C213 491 182 481 86 556M230 349Q255 498 341 559M212 428Q204 544 147 590M222 461Q221 539 271 560M288 369Q407 580 717 531M757 566Q931 593 987 532"/>
+    <path fill="url(#gold)" d="M11 571C124 611 120 597 190 579C294 549 369 628 541 556C674 500 794 631 1002 525C799 640 676 498 542 559C368 632 303 552 190 581C120 599 121 613 11 571M194 258Q224 274 255 255L251 275Q220 283 197 271Z"/>
+    <path stroke="#ffdf9e" d="M190 250Q223 271 258 247M195 275Q223 291 255 277M211 275L226 309L238 276M226 302V354L220 368L226 377L232 368L226 354M217 281Q184 335 150 348M231 288Q277 363 310 365M271 425Q333 578 425 532L480 565L526 529L587 554L636 517"/>
+    <path stroke="#ece9db" stroke-width="1.7" stroke-dasharray=".1 18 .3 7 .1 30 .1 15" d="M44 558L192 407L150 581L244 478L291 537L229 544L208 476M338 549L501 578L563 529L704 549L842 568L940 543"/>
+    <use xlink:href="#star" x="226" y="263"/><use xlink:href="#star" x="425" y="532"/><use xlink:href="#star" x="526" y="529"/><use xlink:href="#star" x="161" y="502"/>
+    <!-- 针、线轴与最后一缕光 -->
+    <use xlink:href="#spool" transform="translate(850 498) scale(.75)"/><use xlink:href="#spool" transform="translate(799 503)"/>
+    <path stroke="#ffc77f" d="M815 466Q861 488 875 470C890 455 914 479 879 488S846 505 911 507Q964 509 960 482"/>
+    <path fill="#15243d" stroke="#e5be86" d="M439 504C446 475 514 475 521 500Q488 514 439 504M446 505L453 513L505 510L514 502M455 484L446 459M499 485L521 455"/>
+    <circle cx="445" cy="458" r="3" fill="#bdecf1"/><circle cx="522" cy="454" r="3" fill="#ffce78"/>
+    <circle cx="512" cy="356" r="70" fill="url(#flame)" opacity=".69"/>
+    <path stroke="url(#gold)" stroke-width="1.3" fill="#22243b" d="M472 493L506 356C512 332 525 334 518 357Z"/>
+    <path fill="url(#gold)" d="M472 493L510 369L517 357Z"/>
+    <path stroke="#ffdd92" fill="#4f3f4b" d="M509 358C513 340 519 342 515 356Q510 370 509 358"/>
+    <path fill="url(#thread)" d="M225 265C388 256 340 466 512 356C740 211 697 385 897 172C704 394 735 215 512 357C338 470 390 259 225 265"/>
+    <path stroke="url(#thread)" stroke-width="1.35" d="M305 319Q396 442 512 356C637 265 714 354 849 217M512 356C668 186 635 336 780 247M512 356C641 311 729 386 900 188"/>
+    <path fill="url(#iris)" d="M512 356C668 186 635 336 780 247C648 363 650 250 512 356"/>
+    <path fill="url(#dawn)" d="M512 356C716 251 718 371 902 187C736 396 656 297 512 356"/>
+    <use xlink:href="#star" transform="translate(495 366) scale(1.4 1.6)"/><path stroke="#fffacb" d="M461 372L518 362M505 360L519 352"/>
+</g></svg>

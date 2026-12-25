@@ -1,0 +1,6 @@
+schema = 1
+id = "meryu-preview"
+name = "Meryu Observatory Preview"
+version = "0.2.0"
+description = "初光：星野画廊、回港与月汐、悬弦与书口、回弦、星图、星仪、星笺、星语与星邮的独立昼夜预览。"
+window = "window.luau"

@@ -1,0 +1,146 @@
+name: Bug report
+description: Report broken behavior, unreadable states, or visual regressions in a Meryu theme.
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Before you post
+
+        Please keep your report reproducible with public examples or synthetic data. **Do not include**
+        API keys, tokens, passwords, account names, private repository paths or names, customer data,
+        or full screenshots of private conversations. Blur or crop usernames, hostnames, paths, and
+        message content before attaching an image. If a screenshot cannot be redacted, describe the
+        region and state instead.
+
+        For Tern Observatory issues, also say whether this is the stable **Meryu Observatory** theme,
+        the standalone **Meryu Observatory Preview** theme, or the pure-color **Meryu** theme.
+  - type: dropdown
+    id: host
+    attributes:
+      label: Host
+      description: Which application shows the problem?
+      options:
+        - Tern
+        - Antigravity
+        - VS Code
+        - Skill / design system
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: host-version
+    attributes:
+      label: Host version
+      description: Version of Tern, Antigravity, or VS Code, as shown in About / the status bar.
+      placeholder: "e.g. Tern 0.x.y"
+    validations:
+      required: true
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Theme and variant
+      description: Select the exact theme name used for this report.
+      options:
+        - Tern — Meryu (pure JSON colors)
+        - Tern — Meryu Observatory (stable CSS)
+        - Tern — Meryu Preview (preview JSON colors only)
+        - Tern — Meryu Observatory Preview
+        - Antigravity — Meryu Nocturne
+        - Antigravity — Meryu Glacier
+        - VS Code — Meryu Nocturne
+        - VS Code — Meryu Glacier
+        - Other / not sure
+    validations:
+      required: true
+  - type: input
+    id: theme-version
+    attributes:
+      label: Theme version or commit
+      description: Plugin, extension, or repository version. For the preview, include the version and commit if known.
+      placeholder: "e.g. meryu-preview 0.2.0, commit 6c413ab"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Appearance mode
+      options:
+        - Dark
+        - Light
+        - Both
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and display
+      description: OS version, window size, display scale or zoom, and any non-default font setting.
+      placeholder: "e.g. Linux, Wayland, 1440x900 at 100%, default UI font"
+    validations:
+      required: true
+  - type: checkboxes
+    id: accessibility-settings
+    attributes:
+      label: Host accessibility settings enabled
+      description: Select all that apply at the time of the problem.
+      options:
+        - label: High contrast
+        - label: Reduce motion / reduced transparency
+        - label: Screen reader or other assistive technology (please name it below)
+        - label: None
+  - type: dropdown
+    id: install
+    attributes:
+      label: How the theme was installed
+      options:
+        - Repository install script (scripts/install.sh)
+        - Manual copy of theme files / VSIX "Install from VSIX..."
+        - Package archive for the preview
+        - Other
+        - Not sure
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Use numbered steps, starting from launch. Mention the pane layout, tab orientation, and any content needed to trigger the state.
+      placeholder: |
+        1. Start Tern with ...
+        2. Enable ...
+        3. Open ...
+        4. Scroll to ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should be visible or happen? Name the state you expected to read (for example current item, keyboard focus, hover, error, selection).
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead? If text is obscured or a state is indistinguishable, say which control and state.
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or recordings (optional)
+      description: Attach cropped, redacted images. Include the theme, mode, window size, and state in the caption. Do not upload private content.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional context (optional)
+      description: Related settings, logs, or comparisons with another theme. Remove secrets and personal data first.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed secrets, personal data, private paths, and private conversation content from this report and its attachments.
+          required: true

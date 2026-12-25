@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80">
+    <path fill="{line}" d="M2 0C10 34 0 77 52 77L120 78H52C-2 78 9 34 2 0M7 18Q13 33 10 49Q11 32 7 18"/>
+    <path fill="{optic}" d="M3 37C5 71 18 74 99 73C28 77 5 76 3 37"/>
+    <path fill="{line}" d="M9 13Q10 21 14 21Q10 22 9 29Q8 22 4 21Q8 21 9 13"/>
+</svg>

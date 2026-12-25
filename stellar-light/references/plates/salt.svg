@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 1250" width="1800" height="2250" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<title>星野奇观 · 无声的正午</title>
+<desc>日轮将没，盐原上一列石碑的影子越过白花，伸出画外。</desc>
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#567590"/><stop offset=".54" stop-color="#c3d3d2"/><stop offset=".9" stop-color="#ffefc9"/><stop offset="1" stop-color="#fff5d9"/></linearGradient>
+<radialGradient id="body" gradientUnits="userSpaceOnUse" cx="-85" cy="-90" r="1000"><stop stop-color="#0b1730"/><stop offset=".52" stop-color="#192f4b"/><stop offset=".83" stop-color="#395774"/><stop offset=".96" stop-color="#57738c"/><stop offset="1" stop-color="#8197a6"/></radialGradient>
+<linearGradient id="mist" x2="0" y2="1"><stop stop-color="#d6ded4" stop-opacity="0"/><stop offset=".53" stop-color="#efe4cd" stop-opacity=".18"/><stop offset="1" stop-color="#ffefce" stop-opacity=".98"/></linearGradient>
+<radialGradient id="glare"><stop stop-color="#ffffec"/><stop offset=".08" stop-color="#fffaca" stop-opacity=".94"/><stop offset=".31" stop-color="#ffeab5" stop-opacity=".47"/><stop offset="1" stop-color="#ffce9d" stop-opacity="0"/></radialGradient>
+<linearGradient id="earth" x2=".12" y2="1"><stop stop-color="#fffbe2"/><stop offset=".46" stop-color="#f6e5c5"/><stop offset="1" stop-color="#c8bbb2"/></linearGradient>
+<linearGradient id="slate" x2=".13" y2="1"><stop stop-color="#25334a"/><stop offset="1" stop-color="#0a172c"/></linearGradient>
+<linearGradient id="penumbra"><stop stop-color="#344560"/><stop offset=".72" stop-color="#152844"/><stop offset="1" stop-color="#0a172c"/></linearGradient>
+<path id="spire" fill="url(#slate)" d="M-11 0L-9 -280L-6 -288L9 -284L12 0Z"/>
+<g id="flower" stroke="#789094" stroke-width=".92">
+<path fill="#f9f4da" d="M0 0C-6 -3 -17 -15 -12 -19Q-4 -23 0 -2C-2 -15 5 -26 9 -22Q16 -18 1 -1C12 -12 24 -13 22 -7Q20 -2 1 0C18 0 22 7 16 8Q6 8 0 1Q-6 13 -14 9Q-19 6 -1 0Q-24 4 -24 -6Q-22 -12 0 0"/>
+<path stroke="#cf9951" stroke-width="1.6" d="M0 1L-4 -6M1 0L6 -5M-2 1L-9 -2M2 0L8 2"/><circle fill="#f8c56d" r="3"/>
+</g>
+</defs>
+<path fill="url(#sky)" d="M0 0H1000V958H0Z"/>
+<circle cx="640" cy="544" r="43" fill="#ffffed"/>
+<circle fill="url(#body)" cx="-85" cy="-90" r="1000"/>
+<circle cx="-85" cy="-90" r="1000" stroke="#fff4cb" stroke-width="1.2" opacity=".74"/>
+<path fill="url(#mist)" d="M0 311H1000V952H0Z"/>
+<circle fill="url(#glare)" cx="670" cy="568" r="180" opacity=".62"/>
+<circle fill="url(#glare)" cx="670" cy="568" r="58" opacity=".76"/>
+<!-- 远处盐湖的蒸气把山脚抹掉 -->
+<path fill="#b09691" opacity=".42" d="M0 907L49 898Q58 899 70 904L122 912L144 908L227 931L379 938L460 930Q489 932 519 922L540 918L578 923L638 912L696 921L803 913L891 894Q922 893 942 881L1000 863V957H0Z"/>
+<path fill="#f9ebcc" d="M0 914Q166 930 344 939Q676 913 1000 908V958H0Z"/>
+<path fill="#757589" opacity=".46" d="M0 921L105 933L211 943H0ZM486 948Q686 942 824 921L918 908L944 888L965 891L1000 878V952Z"/>
+<path fill="url(#earth)" d="M0 947L1000 945V1250H0Z"/>
+<path fill="#ffffe8" d="M0 951L735 944L1000 949L399 953L710 956L52 957L352 954ZM501 963L894 958L1000 962L804 963Z"/>
+<!-- 柱列的间距向远处收敛 -->
+<g opacity=".56"><use xlink:href="#spire" transform="translate(71 949) scale(.11 .056)"/><use xlink:href="#spire" transform="translate(85 950) scale(.12 .076)"/><use xlink:href="#spire" transform="translate(105 951) scale(.14 .093)"/><use xlink:href="#spire" transform="translate(132 954) scale(.2 .14)"/></g>
+<path fill="#67707b" d="M136 954L0 962V960L131 953ZM179 958L0 971V968L171 957Z"/>
+<use xlink:href="#spire" transform="translate(175 958) scale(.28 .2)" opacity=".7"/>
+<path fill="#36465e" d="M241 964L0 986V981L235 962Z"/>
+<path fill="#414b61" d="M234 964L236 864L242 863L244 964Z"/>
+<path fill="#192a43" d="M332 973L0 1006V1014L346 974Z"/>
+<use xlink:href="#spire" transform="translate(339 974) scale(.68 .56)"/>
+<path fill="#13243b" d="M489 994L0 1056V1074L515 994L512 681L502 673L493 680Z"/>
+<path fill="#b3a591" d="M492 680L499 677L496 948L490 993Z"/>
+<path fill="#f8d18b" d="M516 989L511 681L501 673L513 679Z M234 964L236 864L237 906Z"/>
+<!-- 干涸多年的水痕 -->
+<path fill="#fff9d9" d="M0 1131L60 1108L149 1111L217 1082L402 1070L211 1088L155 1116L63 1111ZM486 1051L598 1049L650 1029L608 1053ZM718 1201L801 1176L960 1158L809 1181ZM888 1109L968 1091L1010 1092L998 1099L957 1097ZM386 1032L679 1008L498 1027Z"/>
+<!-- 正午只剩石碑左侧一道受光的石英 -->
+<path fill="url(#penumbra)" d="M0 1176L792 1042L860 1045L0 1254Z"/>
+<path fill="url(#slate)" d="M788 1045L795 384L803 370L804 337L811 324L845 343L845 358L852 367L859 1046Z"/>
+<path fill="#586375" d="M788 1044L795 384L803 370L804 337L811 324L806 505L803 531L800 975Z"/>
+<path fill="#ddbc85" d="M788 1044L795 384L803 370L804 337L811 324L845 343L811 328L806 341L805 371L797 385Z"/>
+<path fill="#0a182d" d="M811 334L845 347L842 472L833 451L831 586L818 599L826 433L811 423Z"/>
+<path stroke="#88909a" opacity=".52" d="M809 352L832 366L828 440M815 536L811 718L804 763M850 822L842 765L845 637M825 1041V929L832 904V869M806 839L800 1005"/>
+<path stroke="#d3ae77" d="M802 490L799 727M806 421L816 436L813 483M821 389V398M837 1001L836 1038"/>
+<path fill="#0a1b30" d="M730 1050L759 1041L772 1044L797 1031L830 1038L846 1030L872 1044L897 1047L858 1049Z"/>
+<path fill="#fff6cb" d="M710 1055L759 1039L773 1043L795 1029L775 1046L758 1042ZM876 1045L899 1047L910 1052Z"/>
+<!-- 影子刚越过花朵 -->
+<g transform="translate(192 1199)">
+<path fill="#7797a0" d="M0 0Q-18 -69 -80 -70Q-38 -61 0 0M-4 1Q-42 -44 -69 -29Q-47 -36 -4 1M2 2Q5 -51 49 -72Q23 -53 2 2M2 1Q26 -35 87 -29Q42 -22 2 1"/>
+<path stroke="#f8d391" stroke-width="2" d="M1 0Q-31 -71 -17 -120M-3 0Q-52 -30 -71 -79M0 0Q-8 -75 26 -99M3 1Q14 -40 67 -55"/>
+<use xlink:href="#flower" transform="translate(-17 -119) rotate(-23) scale(1.13)"/><use xlink:href="#flower" transform="translate(-70 -77) rotate(18) scale(.72)"/><use xlink:href="#flower" transform="translate(26 -99) rotate(27) scale(.9)"/><use xlink:href="#flower" transform="translate(68 -55) scale(.5)"/>
+<path stroke="#b0c2be" d="M-12 -14Q-51 -60 -90 -50M7 -7Q31 -76 69 -85M6 -2Q78 -52 121 -29"/>
+<path fill="#1a2a42" d="M-85 17Q-22 -5 -10 -2L-15 -12L4 -4L33 -8L53 -5L11 3Z"/>
+</g>
+</svg>

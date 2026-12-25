@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="36" viewBox="0 0 120 36" preserveAspectRatio="none">
+<defs>
+<linearGradient id="field" x2="0" y2="1"><stop stop-color="{field}" stop-opacity=".84"/><stop offset="1" stop-color="{field}" stop-opacity=".14"/></linearGradient>
+<linearGradient id="bow"><stop stop-color="{bow}" stop-opacity=".26"/><stop offset=".29" stop-color="{bow}"/><stop offset=".52" stop-color="{star}"/><stop offset=".76" stop-color="{bow}"/><stop offset="1" stop-color="{bow}" stop-opacity=".26"/></linearGradient>
+<linearGradient id="water"><stop stop-color="{water}" stop-opacity=".14"/><stop offset=".35" stop-color="{rim}"/><stop offset=".65" stop-color="{water}"/><stop offset="1" stop-color="{water}" stop-opacity=".14"/></linearGradient>
+<radialGradient id="shine"><stop stop-color="{water}" stop-opacity="{shine}"/><stop offset="1" stop-color="{water}" stop-opacity="0"/></radialGradient>
+</defs>
+<path d="M0 35C8 35 6 16 18 9Q60 1 102 9C114 16 112 35 120 35Z" fill="url(#field)" opacity=".54"/>
+<ellipse cx="60" cy="32" rx="59" ry="11" fill="url(#shine)"/>
+<path d="M0 35C21 35 32 28 60 28S99 35 120 35V36C98 36 86 29.2 60 29.2S22 36 0 36Z" fill="url(#bow)"/>
+<path transform="translate(60 28.55)" d="M-5 0Q-.4 0 0-2Q.4 0 5 0Q.4 .3 0 2.5Q-.4 .3-5 0Z" fill="{star}"/>
+<path d="M7 35.3Q28 34 52 31.9Q44 33.6 7 35.3ZM64 32.7Q79 31.8 109 35.5Q87 33.8 64 32.7Z" fill="url(#water)"/>
+<path d="M25 35L48 34L75 34.3L46 35ZM81 34.6L98 35.4L81 35.2Z" fill="{water}"/>
+<path d="M35 32.1H46M69 31.3H81M54 35.6H74M77 35.6H80" stroke="{rim}" stroke-width=".55" opacity=".84"/>
+</svg>

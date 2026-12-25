@@ -1,0 +1,79 @@
+Meryu License
+
+This repository contains several kinds of material. The licenses below apply
+only to the original Meryu material identified in each section. They do not
+apply to third-party material or to trademarks, as explained at the end of
+this file.
+
+1. Software: MIT License
+
+All original source code, build and installation scripts, tests, configuration
+files, data files without embedded artwork, and documentation in this
+repository are licensed under the MIT License. The SVG icon artwork embedded
+in stylesheets or JSON files is excluded from this section and is licensed
+under Section 2.
+
+MIT License
+
+Copyright (c) 2026 Meryu contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+2. Original visual artwork: CC BY-NC 4.0
+
+All original visual artwork in this repository is licensed under the Creative
+Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0),
+incorporated by reference. This includes original illustrations and
+wallpapers, emblems, badges, the crescent and wordmark source artwork, icon
+images, and original SVG icon artwork embedded in stylesheets or JSON files,
+together with other original graphic assets and generated reproductions of
+that artwork.
+
+License: https://creativecommons.org/licenses/by-nc/4.0/
+Legal code: https://creativecommons.org/licenses/by-nc/4.0/legalcode.en
+
+Required attribution: "Meryu contributors". When sharing or adapting the
+artwork, credit Meryu contributors, identify the license, link to the license
+above, and indicate if changes were made. The credit must not suggest that
+Meryu contributors endorse you or your use. The NonCommercial condition of
+CC BY-NC 4.0 applies. No rights in trademarks are granted by this section.
+
+3. Third-party material
+
+No third-party material in this repository or in its releases is licensed
+under the MIT License, CC BY-NC 4.0, or any other license in this file.
+Third-party material, if present, remains subject to its own license and
+copyright terms, which control over the terms above. This includes
+third-party code, icons, artwork, fonts, documentation, data, and other
+assets, whether included in files or embedded in stylesheets, images, or
+generated outputs. The MIT License and CC BY-NC 4.0 are not intended to grant
+any rights in third-party material, and the inclusion or reference of
+third-party material does not imply endorsement.
+
+4. Marks
+
+The MIT License and CC BY-NC 4.0 grant copyright permissions only; they do
+not grant trademark or other brand-identity rights. The "Meryu" name,
+crescent mark, wordmarks, badge, and associated logos are marks of the Meryu
+contributors. All rights in those marks are reserved. You may use them only
+for accurate attribution of the licensed work and to describe its origin;
+you may not use them to suggest sponsorship, endorsement, or affiliation.
+Names, logos, and other marks of third parties—including Antigravity, Tern,
+omp, Visual Studio Code, and their respective products—are the property of
+their respective owners and are not licensed by this file.

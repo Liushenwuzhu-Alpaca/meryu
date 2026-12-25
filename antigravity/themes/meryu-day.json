@@ -1,0 +1,63 @@
+// 由 scripts/build.py 派生，请勿手改
+{
+    "id": "meryu-day",
+    "label": "Meryu Glacier",
+    "mode": "light",
+    "seeds": {
+        "background": "#F4F8FC",
+        "foreground": "#0F192E",
+        "primary": "#1E3FA8",
+        "primaryForeground": "#F7FAFE",
+        "codeForeground": "#08707B",
+        "sidebar": "#EAF1F9",
+        "card": "#FFFFFFC2",
+        "homeGlow": "#0B98A61A",
+        "border": "#1E3FA824",
+        "cardBorder": "#0B98A64D",
+        "link": "#0A7380",
+        "success": "#195E43",
+        "warning": "#8A5600",
+        "error": "#A3342C",
+        "sidebarStrong": "#E1EBF6",
+        "cardStrong": "#FFFFFF",
+        "borderStrong": "#1E3FA866",
+        "cardBorderStrong": "#0B98A670"
+    },
+    "syntax": {
+        "comment": "#62769A",
+        "punctuation": "#4D6082",
+        "property": "#2E4F7A",
+        "deleted": "#A3342C",
+        "inserted": "#195E43",
+        "tag": "#1E3FA8",
+        "constant": "#8C382E",
+        "number": "#8C382E",
+        "string": "#8A5600",
+        "attrName": "#6A3E92",
+        "builtin": "#1C6A4E",
+        "operator": "#4D6082",
+        "variable": "#0F192E",
+        "attrValue": "#8A5600",
+        "keyword": "#1E3FA8",
+        "function": "#0A7380",
+        "className": "#6A3E92",
+        "regex": "#8C382E"
+    },
+    "wallpapers": {
+        "home": {
+            "src": "assets/home-day.svg",
+            "rendering": "auto",
+            "opacity": 1
+        },
+        "chat": {
+            "src": "assets/chat-day.svg",
+            "rendering": "auto",
+            "opacity": 1
+        },
+        "chatColumn": {
+            "src": "assets/column-day.svg",
+            "rendering": "auto",
+            "opacity": 1
+        }
+    }
+}

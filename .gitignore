@@ -1,0 +1,55 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 编辑器和系统临时文件
+.DS_Store
+*.swp
+*.swo
+*~
+
+# 本地环境配置
+.env
+.env.*
+
+# 独立本地实验仓
+/lab/
+
+# 本地构建的 VS Code 安装包
+/vscode/*.vsix
+
+# 默认忽略截图和图版
+*.[pP][nN][gG]
+*.[wW][eE][bB][pP]
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[gG][iI][fF]
+*.[sS][vV][gG]
+!/stellar-light/references/plates/*.svg
+!/skill/plates/*.png
+!/skill/plates/*.gif
+
+# 仅保留品牌原稿和主题所需图片
+!/brand/mark-md.svg
+!/brand/type-culmination.svg
+!/brand/type-perihelion.svg
+!/antigravity/assets/home-day.svg
+!/antigravity/assets/home-night.svg
+!/antigravity/assets/chat-day.svg
+!/antigravity/assets/chat-night.svg
+!/antigravity/assets/column-day.svg
+!/antigravity/assets/column-night.svg
+!/antigravity/assets/logo.svg
+!/antigravity/assets/src/lens-g2-mask.webp
+!/vscode/icon.png
+!/tern/crescent.svg
+!/tern/scripts/preview/desk/*.svg
+!/tern/scripts/preview/shell/*.svg
+
+!/docs/images/cover.png
+!/docs/images/horizon.png
+!/docs/images/letter.png
+!/docs/images/moor.png
+!/docs/images/crown.png
+!/docs/images/reader.png
+!/docs/images/instruments.png

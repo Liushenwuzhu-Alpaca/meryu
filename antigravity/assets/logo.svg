@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="my-glaze" cx=".34" cy=".22" r=".8">
+      <stop stop-color="#1A2740"/><stop offset=".72" stop-color="#0A1120"/>
+      <stop offset="1" stop-color="#050912"/>
+    </radialGradient>
+    <linearGradient id="my-metal" gradientUnits="userSpaceOnUse" x1="24" y1="8" x2="91" y2="121">
+      <stop stop-color="#E2B268"/><stop offset=".28" stop-color="#EBCB94"/>
+      <stop offset=".37" stop-color="#E6EDF7"/><stop offset=".52" stop-color="#E2B268"/>
+      <stop offset=".79" stop-color="#EBCB94"/><stop offset="1" stop-color="#E2B268"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="62" fill="url(#my-glaze)" stroke="url(#my-metal)" stroke-width="2"/>
+  <circle cx="64" cy="64" r="58" fill="none" stroke="#E2B268" stroke-opacity=".52" stroke-width=".7"/>
+  <g stroke="#E2B268" stroke-opacity=".72" stroke-width="1.2"><path transform="rotate(0 64 64)" d="M64 7v4"/><path transform="rotate(30 64 64)" d="M64 7v2"/><path transform="rotate(60 64 64)" d="M64 7v2"/><path transform="rotate(90 64 64)" d="M64 7v4"/><path transform="rotate(120 64 64)" d="M64 7v2"/><path transform="rotate(150 64 64)" d="M64 7v2"/><path transform="rotate(180 64 64)" d="M64 7v4"/><path transform="rotate(210 64 64)" d="M64 7v2"/><path transform="rotate(240 64 64)" d="M64 7v2"/><path transform="rotate(270 64 64)" d="M64 7v4"/><path transform="rotate(300 64 64)" d="M64 7v2"/><path transform="rotate(330 64 64)" d="M64 7v2"/></g>
+  <g transform="translate(12 14) scale(.82)">
+    <g fill="url(#my-metal)"><path d="M63 119A49 49 0 0 1 53 22.03L66 39.15A31 31 0 0 1 63 101L69 90.12A21 21 0 0 0 60 49.22L49 34.67A38 38 0 0 0 55 107.15Z" />
+    <path d="M70 12L80 3V24.04A49 49 0 0 1 112 70L101 79V70A38 38 0 0 0 70 32.65Z" />
+    <path d="M63 54C65 65 68 68 78 70C68 72 65 75 63 86C61 75 58 72 48 70C58 68 61 65 63 54Z" fill="#45EAF7" />
+</g>
+  </g>
+</svg>

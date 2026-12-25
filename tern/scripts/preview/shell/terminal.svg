@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="20" height="20">
+<defs><linearGradient id="ink" x1=".4" x2=".52" y2="1"><stop stop-color="{engraving}"/><stop offset="1" stop-color="{shade}"/></linearGradient></defs>
+<path fill="url(#ink)" d="M91 48C83 7 25 7 16 42C10 65 26 89 57 88C24 102 0 77 5 43C12 0 81 -11 91 48ZM29 31L59 51L29 70L31 58L43 51L31 43Z"/>
+<path fill="{water}" d="M52 68Q79 70 96 54L92 67Q75 77 48 75Z"/>
+</svg>

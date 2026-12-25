@@ -1,0 +1,10 @@
+schema = 1
+id = "meryu"
+name = "Meryu"
+version = "1.2.0"
+description = "Meryu 昼夜主题，附可选的离线月相估算和天文钟仪表。"
+icon = "crescent"
+window = "window.luau"
+
+[icons]
+crescent = "crescent.svg"

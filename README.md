@@ -1,0 +1,42 @@
+![Meryu](docs/images/cover.png)
+
+English · [简体中文](README.zh-CN.md)
+
+Meryu is a visual design project for everyday workspaces. It brings together light and dark color schemes, original illustrations, icons, and interface animations.
+
+Currently available for Antigravity, Tern, and VS Code.
+
+## Observatory
+
+In Tern, Observatory also styles the file tree, tabs, and command palette. The image below combines two screenshots of the Star Chart command palette, with dark mode on the left and light mode on the right.
+
+![Star Chart command palette in dark and light modes](docs/images/horizon.png)
+
+**First Light** is a standalone preview of Observatory. You can install it alongside the stable plugin. [Explore the six designs](docs/observatory.md) · [Known limitations](CHANGELOG.md)
+
+<a id="安装与更新"></a>
+
+## Installation
+
+Run the command for your platform from the repository root:
+
+| Platform | Command |
+| --- | --- |
+| Antigravity | `./scripts/install.sh --antigravity` |
+| Tern | `./scripts/install.sh --tern` |
+| VS Code | `./scripts/install.sh --vscode` |
+| Tern · First Light | `./scripts/install.sh --tern-preview` |
+
+[Requirements, setup, and updates](docs/guide.md#installation-and-update) · [Platform support](docs/guide.md#platform-and-verification)
+
+## Studio
+
+I’ve collected my notes on illustration and interface design in two Skills: [Stellar Light](stellar-light/SKILL.md) and [Meryu Aesthetic](skill/SKILL.md). The collection includes 18 original SVG illustrations.
+
+[Selected artwork](stellar-light/references/stellar-common.md#核心参考) · [Artist profile](art-profile/)
+
+---
+
+<a id="构建与校验"></a>
+
+[Development and builds](docs/guide.md#build-and-checks) · [Contributing](CONTRIBUTING.md) · [License](LICENSE) · [Credits](NOTICE)

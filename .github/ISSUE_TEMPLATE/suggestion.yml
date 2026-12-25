@@ -1,0 +1,84 @@
+name: Suggestion or visual idea
+description: Propose a visual goal, design adjustment, or usability improvement for a Meryu theme.
+title: "[Suggestion] "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Before you post
+
+        Describe the goal first: where the interface should stay readable or recognizable, and what is
+        missing today. A rough sketch or reference image helps, but only attach material you have the
+        right to share and that contains no private information. **Do not include** tokens, account
+        names, private repository paths, customer data, or private conversation content. Redact
+        screenshots of real work sessions.
+
+        If you are proposing a change to the standalone Tern Observatory Preview, say so explicitly;
+        the preview and the stable themes are reviewed separately.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Theme or surface
+      description: Where should this idea apply?
+      options:
+        - Tern — Meryu (pure JSON colors)
+        - Tern — Meryu Observatory (stable CSS)
+        - Tern — Meryu Observatory Preview / Meryu Preview
+        - Antigravity — Meryu themes
+        - VS Code — Meryu themes
+        - Design system Skill / palette
+        - Cross-host or not sure
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Visual or usability goal
+      description: What should a person be able to see, read, find, or distinguish at a glance? Keep this independent of any one implementation.
+      placeholder: "e.g. When a long file tree is scrolled, I should still be able to tell which row is selected and which row has keyboard focus."
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What happens today
+      description: Describe the current state and why it falls short. Include the scene (pane layout, night or day, window size, settings) where you see it.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed direction (optional)
+      description: A sketch, reference, or concrete change. Note whether it is a constraint (must keep) or an option to explore.
+  - type: textarea
+    id: references
+    attributes:
+      label: References or attachments (optional)
+      description: Link or attach sketches, screenshots, or prior art. Attribute sources and do not upload private or unlicensed material.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment (optional)
+      description: Host and version, theme variant, mode, OS, and window scale if the idea comes from a concrete scene.
+      placeholder: "e.g. Tern 0.x, Meryu Observatory Preview, dark, Linux, 1440x900"
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Is this a small fix or an exploration?
+      options:
+        - Small visual fix or consistency issue
+        - Improvement to an existing scene
+        - New direction or larger exploration
+        - Not sure
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy and sharing check
+      options:
+        - label: I removed secrets, personal data, private paths, and private conversation content from this report and its attachments.
+          required: true
+        - label: I have the right to share any attached reference or sketch.
+          required: true

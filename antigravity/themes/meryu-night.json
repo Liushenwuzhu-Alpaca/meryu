@@ -1,0 +1,63 @@
+// 由 scripts/build.py 派生，请勿手改
+{
+    "id": "meryu-night",
+    "label": "Meryu Nocturne",
+    "mode": "dark",
+    "seeds": {
+        "background": "#0A1120",
+        "foreground": "#E6EDF7",
+        "primary": "#E2B268",
+        "primaryForeground": "#0A1120",
+        "codeForeground": "#6FE3EC",
+        "sidebar": "#070D19",
+        "card": "#121D33C7",
+        "homeGlow": "#45EAF71F",
+        "border": "#E2B26829",
+        "cardBorder": "#45EAF73D",
+        "link": "#45EAF7",
+        "success": "#86D4AA",
+        "warning": "#F2A65A",
+        "error": "#FF8F7E",
+        "sidebarStrong": "#050912",
+        "cardStrong": "#121D33",
+        "borderStrong": "#E2B26866",
+        "cardBorderStrong": "#45EAF766"
+    },
+    "syntax": {
+        "comment": "#7083A3",
+        "punctuation": "#93A4BF",
+        "property": "#B9D3EA",
+        "deleted": "#FF8F7E",
+        "inserted": "#86D4AA",
+        "tag": "#7AA2F7",
+        "constant": "#FF9F8A",
+        "number": "#FF9F8A",
+        "string": "#E2B268",
+        "attrName": "#EBCB94",
+        "builtin": "#86D4C0",
+        "operator": "#93A4BF",
+        "variable": "#E6EDF7",
+        "attrValue": "#E2B268",
+        "keyword": "#7AA2F7",
+        "function": "#45EAF7",
+        "className": "#C6BBFF",
+        "regex": "#FF9F8A"
+    },
+    "wallpapers": {
+        "home": {
+            "src": "assets/home-night.svg",
+            "rendering": "auto",
+            "opacity": 1
+        },
+        "chat": {
+            "src": "assets/chat-night.svg",
+            "rendering": "auto",
+            "opacity": 1
+        },
+        "chatColumn": {
+            "src": "assets/column-night.svg",
+            "rendering": "auto",
+            "opacity": 1
+        }
+    }
+}
