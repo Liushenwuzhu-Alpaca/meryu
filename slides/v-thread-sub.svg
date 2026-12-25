@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 36" preserveAspectRatio="xMidYMid meet" fill="none"><defs>
+    <linearGradient id="thSub" x1="22" y1="18" x2="458" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e5c17b" stop-opacity="0"/>
+      <stop offset=".24" stop-color="#e5c17b" stop-opacity=".82"/>
+      <stop offset=".50" stop-color="#86ded8" stop-opacity=".92"/>
+      <stop offset=".76" stop-color="#e5c17b" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#e5c17b" stop-opacity="0"/>
+    </linearGradient>
+    </defs><path d="M22 18 Q138 12.5 240 18 Q342 23.5 458 18 Q342 21.5 240 16.8 Q138 14.5 22 18 Z" fill="url(#thSub)" opacity=".88"/><path d="M68 18 Q154 24 240 18 T412 18" stroke="url(#thSub)" stroke-width="0.82" stroke-linecap="round" opacity=".62"/><path d="M240 7 Q243.5 14.5 251 18 Q243.5 21.5 240 29 Q236.5 21.5 229 18 Q236.5 14.5 240 7 Z" fill="#081122" stroke="#e5c17b" stroke-width="1.0"/><path d="M240 12.8Q240.5 17.5 243.2 18Q240.5 18.5 240 23.2Q239.5 18.5 236.8 18Q239.5 17.5 240 12.8Z" fill="#86ded8" opacity="1"/></svg>

@@ -1,0 +1,44 @@
+/* book margins */
+.reveal .slides .meryu-sheet-frame {opacity:.76}
+.reveal .slides .meryu-footer {right:164px;bottom:19px;font-size:15px}
+.meryu-footer-left{max-width:71%;min-width:0}
+.meryu-footer-left>span:not(.meryu-footer-sep){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reveal .slides .meryu-cover-subtitle {max-width:34em;text-wrap:balance;font-size:26px}
+.reveal .slides .meryu-section-right h2 {text-wrap:balance;line-height:1.32}
+.reveal .slides .toc-item.is-dim {opacity:1}
+.reveal .slides .toc-desc {font-size:21px}
+.reveal .slides .toc-grid {margin-block:auto}
+.binding-plate{display:none}
+html[data-binding=academic] .reveal .slides {
+ & section:is([data-variant=cover],[data-variant=section],[data-variant=colophon],[data-variant=focus]) {background:var(--meryu-paper)!important}
+ & :is(.meryu-cover-astrolabe,.meryu-section-seam,.meryu-section-wing,[data-section-folio],.meryu-sheet-frame,.meryu-epigraph) {display:none!important}
+ & .binding-plate {display:block;position:absolute;right:0;top:0;width:40%;height:100%;pointer-events:none;color:var(--meryu-optic)}
+ & .meryu-cover-main h1{font-size:69px;line-height:1.32}
+ & .meryu-cover-main{max-width:870px}
+ & .meryu-cover-subtitle::before {background:var(--meryu-gold-pin);width:84px;height:2px;top:6px}
+ & .meryu-section-num::before{display:none}
+ & .meryu-section-num{color:var(--meryu-line);text-shadow:none;font-size:160px;font-style:normal;padding:0}
+ & .meryu-section-left{padding:0 0 56px;align-items:center}
+ & [data-variant=section]{grid-template-columns:27% 1fr!important}
+ & .meryu-section-right{padding-left:88px}
+ & .meryu-section-right:before {content:'';position:absolute;left:0;top:22%;height:56%;width:2px;background:linear-gradient(transparent,var(--meryu-gold-pin),transparent);transform:skew(-23.5deg)}
+ & .meryu-section-right p {max-width:34em;font-size:26px}
+ & [data-toc-folio] {transform:scale(.75)}
+}
+.reveal .slides .meryu-folio-corner{width:93px;height:93px;left:22px;top:17px}
+.reveal .slides .focus-rail{opacity:.63}
+.reveal .slides .focus-quote{text-wrap:balance;line-height:1.55}
+.reveal .slides .colophon-grid{column-gap:44px}
+.reveal .slides section[data-backup]>.cols-2:only-of-type {margin-block:auto}
+.reveal .slides section:not([data-variant])> :is(.cols-2,.cols-minor,.cols-major):last-of-type{margin-block:auto}
+html[data-binding=academic] .reveal .slides {
+ & section:not([data-variant]), & section:is([data-variant=toc],[data-variant=folio]) {background:var(--meryu-paper)!important}
+ & .meryu-section-right {padding-left:134px}
+ & :is(.meryu-folio-corner,.colophon-ornament,.meryu-colophon-vesper,.focus-rail){display:none!important}
+ & .focus-wrap:before, & .focus-wrap:after{content:'';display:block;width:106px;height:1px;background:var(--meryu-gold-pin);margin:26px auto}
+ & .focus-quote{font-size:44px}
+ & .colophon-wrap {gap:34px;margin:auto;max-width:1180px}
+ & .meryu-footer{bottom:29px;font-size:16px}
+ & section[data-backup] .meryu-footer-left{border-inline-start:3px solid var(--meryu-optic);padding-inline-start:16px}
+ & section:not([data-variant])>h2:first-of-type::after{opacity:.42}
+}

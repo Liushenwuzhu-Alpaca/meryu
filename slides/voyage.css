@@ -1,0 +1,1988 @@
+/* ==========================================================================
+   Meryu Slides · Voyage 星野长卷装帧（V13 · 暗色夜漆 + 白昼矿彩宣纸封顶精修）
+   单一真相源（SSoT）：暗色（v-*.svg）与亮色（vl-*.svg + vl-scene-*.svg）共用同一套几何布局，
+   严守安全版心、去气刷平头、等高数字排版，并在夜漆掐丝与白昼青金石矿彩宣纸之间无损切换。
+   ========================================================================== */
+
+html[data-binding="voyage"] .reveal {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* 守住 ?print-pdf 模式下全部内容/特殊/附录页的安全内边距，防止 Reveal 打印规则把 padding 冲为 0 */
+html.print-pdf[data-binding="voyage"] .reveal .slides .pdf-page > section:not([data-variant="section"]) {
+  padding: var(--meryu-pad-top, 64px) var(--meryu-pad-right, var(--meryu-pad-x, 88px)) var(--meryu-pad-bottom, 70px) var(--meryu-pad-left, var(--meryu-pad-x, 88px)) !important;
+  box-sizing: border-box !important;
+}
+
+html[data-binding="voyage"] .reveal .slides {
+  --weft: linear-gradient(100deg, #b884a4, #8884dc 42%, #3cc7c4 74%, #ecc98a);
+
+  & :is(
+    .meryu-sheet-frame svg,
+    .meryu-cover-astrolabe,
+    .meryu-epigraph,
+    .meryu-section-seam,
+    .meryu-section-wing,
+    [data-section-folio],
+    .meryu-colophon-vesper,
+    .colophon-ornament,
+    .meryu-folio-corner
+  ) {
+    display: none !important;
+  }
+
+  & [data-variant="cover"] { --scene: var(--v-scene-1); }
+  & [data-variant="section"] { --scene: var(--v-scene-4); }
+  & [data-variant="section"]:nth-child(even) { --scene: var(--v-scene-2); }
+  & section:is([data-variant="section"], [data-variant="cover"]) {
+    --meryu-ink: var(--v-scene-meryu-ink);
+    --meryu-ink-soft: var(--v-scene-meryu-ink-soft);
+    --meryu-line: var(--v-scene-meryu-line);
+    --meryu-gold-pin: var(--v-scene-meryu-gold-pin);
+    --meryu-optic: var(--v-scene-meryu-optic);
+    --meryu-optic-ink: var(--v-scene-meryu-optic-ink);
+    background: var(--v-scene-veil), var(--scene) center / cover !important;
+    color: var(--v-cover-ink);
+  }
+  & section:is([data-variant="section"], [data-variant="cover"]) .meryu-sheet-frame {
+    display: none;
+  }
+  & section[data-variant="section"] .meryu-section-num::before {
+    display: none !important;
+  }
+  & .meryu-cover-main { max-width: 640px; margin: auto 0; padding: 0 0 90px; }
+  & .meryu-cover-main h1 { font-size: 76px; color: var(--v-cover-h1); line-height: 1.28; }
+  & .meryu-cover-subtitle { color: var(--v-cover-sub); font-size: 25px; line-height: 1.6; }
+  & .meryu-cover-bottom { position: absolute; left: 100px; bottom: 214px; color: var(--v-cover-meta); }
+  & .meryu-cover-bottom > * { color: inherit; }
+  & .meryu-section-left { position: absolute; left: 110px; top: 110px; padding: 0; height: auto; width: auto; }
+  & .meryu-section-num { color: var(--v-sec-num); font: italic 76px Georgia; padding: 0; text-shadow: none; }
+  & .meryu-section-right { position: absolute; left: 110px; top: 232px; width: 650px; height: auto; display: block; padding: 0; }
+  & .meryu-section-right h2 { color: var(--v-sec-h2); font-size: 64px; line-height: 1.3; }
+  & .meryu-section-right p { color: var(--v-sec-p); text-wrap: pretty; }
+
+  & [data-toc-folio] { background: var(--v-spindle) center / contain no-repeat; aspect-ratio: 1; }
+  & [data-toc-folio] > * { visibility: hidden; }
+  & .toc-num { font-style: italic; color: var(--meryu-optic-ink); }
+  & .focus-rail { display: block !important; background: var(--v-thread) center / contain no-repeat !important; width: 560px; height: 56px; opacity: 1; }
+  & .focus-rail.is-bottom { background: var(--v-thread-sub) center / contain no-repeat !important; width: 460px; height: 34px; }
+  & .focus-rail > *,
+  & .focus-rail::before,
+  & .focus-rail::after { display: none !important; }
+  & .colophon-wrap { margin: auto; gap: 26px; padding-bottom: 70px; }
+  & .colophon-title::after { content: ""; display: block; margin-top: 10px; background: var(--v-thread-sub) center / contain no-repeat; height: 36px; }
+}
+
+/* ==========================================================================
+   1. 双态变量表（Dark 哑光夜漆矿彩 / Light 白昼青金石矿彩宣纸）
+   ========================================================================== */
+html[data-mode="dark"][data-binding="voyage"] {
+  --v-scene-1: url(1.svg);
+  --v-scene-2: url(2.svg);
+  --v-scene-4: url(4.svg);
+  --v-scene-veil: linear-gradient(90deg, rgba(8, 17, 34, 0.86) 0%, rgba(11, 21, 40, 0.66) 44%, transparent 68%);
+  --v-cover-ink: #fff4d6;
+  --v-cover-h1: #fff6e2;
+  --v-cover-sub: #d8f6fa;
+  --v-cover-meta: #ffebc9;
+  --v-sec-num: #ffdc95;
+  --v-sec-h2: #fff3dd;
+  --v-sec-p: #def0ff;
+  --v-scene-meryu-ink: #f6efe2;
+  --v-scene-meryu-ink-soft: #d8e8f4;
+  --v-scene-meryu-line: #e5c17b;
+  --v-scene-meryu-gold-pin: #f4d696;
+  --v-scene-meryu-optic: #82dcd6;
+  --v-scene-meryu-optic-ink: #9beae2;
+
+  --v-sheet-bg: linear-gradient(176deg, #071020 0%, #0a152a 58%, #0c1830 100%);
+  --v-sanctuary-bg: linear-gradient(176deg, #060e1d 0%, #0a162c 54%, #081224 100%);
+  --v-pad-bg: #091326;
+  --v-pad-border: rgba(229, 193, 123, 0.28);
+
+  --v-paper: #091326;
+  --v-card: #10203c;
+  --v-well: #081224;
+  --v-silver: #9eb4cc;
+  --v-silver-hi: #b8cbe0;
+  --v-silver-soft: #6f89a6;
+  --v-ink: #f3ede0;
+  --v-ink-title: #f6efe2;
+  --v-ink-h3: #f4e6c8;
+  --v-ink-body: #d5e0ec;
+  --v-ink-soft: #cfdbe6;
+  --v-ink-muted: #b4c6d8;
+  --v-ink-faint: #9bb0c6;
+  --v-gold: #e5c17b;
+  --v-gold-hi: #f6dca2;
+  --v-gold-pin: #f3d696;
+  --v-gold-strong: #f0d49e;
+  --v-gold-rgb: 229, 193, 123;
+  --v-optic: #82dcd6;
+  --v-optic-ink: #9beae2;
+  --v-optic-rgb: 134, 222, 216;
+  --v-seal: #e6978a;
+  --v-seal-hi: #f4b7a6;
+  --v-seal-rgb: 220, 143, 133;
+  --v-silver-rgb: 158, 180, 204;
+
+  --v-crest-1-ink: #d6eaef;
+  --v-crest-2-ink: #e4e2f2;
+  --v-crest-3-ink: #f2e2c6;
+  --v-crest-4-ink: #f8e2b2;
+  --v-crest-active-ink: #fff5d6;
+
+  --v-plaque-bg: #0e1b35;
+  --v-plaque-seal-bg: #19142b;
+  --v-plaque-shadow: 0 14px 28px -18px rgba(2, 6, 14, 0.85);
+  --v-plaque-h3-rule: linear-gradient(90deg, #5eaeb2, #8c784e 52%, transparent 86%);
+  --v-plaque-seal-h3-rule: linear-gradient(90deg, #b87169, #8c784e 52%, transparent 86%);
+
+  --v-diptych-prior-bg: #161328;
+  --v-diptych-prior-title: #f2e4dc;
+  --v-diptych-shadow: 0 12px 24px -18px rgba(2, 6, 14, 0.80);
+
+  --v-theorem-wash: linear-gradient(90deg, rgba(14, 27, 53, 0.72) 0%, rgba(12, 24, 47, 0.62) 76%, rgba(11, 22, 43, 0) 100%);
+  --v-code-inline-bg: #10203a;
+  --v-code-inline-border: rgba(130, 220, 214, 0.34);
+  --v-code-seal-bg: #221a32;
+  --v-code-seal-ink: #f4c0b4;
+  --v-code-seal-border: rgba(220, 143, 133, 0.38);
+  --v-tag-optic-bg: rgba(134, 222, 216, 0.11);
+  --v-tag-seal-bg: rgba(220, 143, 133, 0.13);
+  --v-kbd-ink: #f4dca8;
+  --v-kbd-bg: #122038;
+  --v-kbd-border: #8a734a;
+  --v-kbd-shadow: 0 2px 0 #070e1d;
+
+  --v-quad-bg: #091428;
+  --v-quad-tag-bg: rgba(9, 20, 40, 0.88);
+  --v-quad-ours-bg: rgba(9, 20, 40, 0.92);
+  --v-quad-axis-bg: rgba(9, 20, 40, 0.82);
+
+  --v-vernier-base: linear-gradient(90deg, #213a59 0%, #6f8fab 72%, #b8cbe0 100%);
+  --v-vernier-base-sh: inset 0 1px rgba(229, 193, 123, 0.46), inset 0 -1px rgba(10, 20, 38, 0.85);
+  --v-vernier-curr: linear-gradient(90deg, #d9b36c 0%, #86ded8 64%, #f4d696 100%);
+  --v-vernier-curr-sh: inset 0 1px #f8e4b6, inset 0 -1px #1e5766;
+
+  --v-thead-bg: #0d1a33;
+  --v-tr-curr-bg: #112242;
+  --v-col-ours-bg: #102240;
+
+  --v-code-bg: #081224;
+  --v-code-ln: #8fa7c2;
+  --v-code-hi-bg: linear-gradient(90deg, #112344 0%, #102642 66%, rgba(16, 38, 66, 0.22) 100%);
+  --v-math-wash: linear-gradient(90deg, rgba(9, 20, 40, 0) 0%, rgba(9, 20, 40, 0.84) 12%, rgba(9, 20, 40, 0.84) 88%, rgba(9, 20, 40, 0) 100%);
+  --v-diag-group: rgba(16, 34, 64, 0.52);
+  --v-diag-node: rgba(14, 28, 54, 0.72);
+  --v-diag-node-stroke: rgba(158, 180, 204, 0.28);
+  --v-diag-ours: #132a4a;
+  --v-diag-ours-ink: #f6dca2;
+  --v-diag-edge: #8fa6bf;
+  --v-diag-edge-active: #86ded8;
+
+  --v-callout-wash: linear-gradient(90deg, rgba(16, 32, 60, 0.78) 0%, rgba(16, 32, 60, 0.24) 70%, transparent 100%);
+  --v-toc-slip: linear-gradient(90deg, #10203d 0%, rgba(16, 32, 61, 0.54) 72%, transparent 100%);
+  --v-colophon-wash: linear-gradient(90deg, transparent, rgba(14, 27, 53, 0.62) 10%, rgba(14, 27, 53, 0.62) 90%, transparent);
+  --v-backup-bg: #081224;
+  --v-epigraph-ink: #d9b87a;
+
+  /* 暗色 SVG 资产表 */
+  --v-atlas: url(v-atlas.svg);
+  --v-atlas-quiet: url(v-atlas-quiet.svg);
+  --v-focus-sky: url(v-focus-sky.svg);
+  --v-colophon-sky: url(v-colophon-sky.svg);
+  --v-spindle: url(v-spindle.svg);
+  --v-thread: url(v-thread.svg);
+  --v-thread-sub: url(v-thread-sub.svg);
+  --v-h2-ruler: url(v-h2-ruler.svg);
+  --v-orbit-rail: url(v-orbit-rail.svg);
+  --v-crest-1: url(v-crest-1.svg);
+  --v-crest-2: url(v-crest-2.svg);
+  --v-crest-3: url(v-crest-3.svg);
+  --v-crest-4: url(v-crest-4.svg);
+  --v-crest-active: url(v-crest-active.svg);
+  --v-step-pin: url(v-step-pin.svg);
+  --v-step-pin-active: url(v-step-pin-active.svg);
+  --v-bullet: url(v-bullet.svg);
+  --v-bullet-seal: url(v-bullet-seal.svg);
+  --v-hr-bridge: url(v-hr-bridge.svg);
+  --v-epigram-quote: url(v-epigram-quote.svg);
+  --v-epigram-rule: url(v-epigram-rule.svg);
+  --v-takeaway-rule: url(v-takeaway-rule.svg);
+  --v-c-n-tl: url(v-c-normal-tl.svg);
+  --v-c-n-tr: url(v-c-normal-tr.svg);
+  --v-c-n-bl: url(v-c-normal-bl.svg);
+  --v-c-n-br: url(v-c-normal-br.svg);
+  --v-c-s-tl: url(v-c-seal-tl.svg);
+  --v-c-s-tr: url(v-c-seal-tr.svg);
+  --v-c-s-bl: url(v-c-seal-bl.svg);
+  --v-c-s-br: url(v-c-seal-br.svg);
+  --v-gem-n: url(v-gem-normal.svg);
+  --v-gem-s: url(v-gem-seal.svg);
+  --v-pip-s: url(v-pip-silver.svg);
+  --v-theorem-head: url(v-theorem-head.svg);
+  --v-theorem-foot: url(v-theorem-foot.svg);
+  --v-theorem-note: url(v-theorem-note-rule.svg);
+  --v-diptych-axis: url(v-diptych-axis.svg);
+  --v-diptych-prior: url(v-diptych-prior-rule.svg);
+  --v-diptych-ours: url(v-diptych-ours-rule.svg);
+  --v-chronicle-axis: url(v-chronicle-axis.svg);
+  --v-chronicle-active: url(v-chronicle-active-rule.svg);
+  --v-mini-tl: url(v-mini-tl.svg);
+  --v-mini-tr: url(v-mini-tr.svg);
+  --v-mini-bl: url(v-mini-bl.svg);
+  --v-mini-br: url(v-mini-br.svg);
+  --v-quad-sky: url(v-quadrant-sky.svg);
+  --v-quad-ours: url(v-quadrant-ours.svg);
+  --v-dial-arc: url(v-dial-arc.svg);
+  --v-dial-wake: url(v-dial-wake.svg);
+  --v-vernier-s: url(v-vernier-silver.svg);
+  --v-vernier-g: url(v-vernier-gold.svg);
+  --v-vernier-seal: url(v-vernier-seal.svg);
+  --v-code-edge: url(v-code-edge.svg);
+  --v-math-l: url(v-math-brace-l.svg);
+  --v-math-r: url(v-math-brace-r.svg);
+  --v-caption-rule: url(v-caption-rule.svg);
+  --v-citation-rule: url(v-citation-rule.svg);
+  --v-star-full: url(v-star-full.svg);
+  --v-star-half: url(v-star-half.svg);
+  --v-star-none: url(v-star-none.svg);
+  --v-split-axis: url(v-split-axis.svg);
+  --v-footer-tip: url(v-footer-tip.svg);
+}
+
+html[data-mode="light"][data-binding="voyage"] {
+  --v-scene-1: url(vl-scene-1.svg);
+  --v-scene-2: url(vl-scene-2.svg);
+  --v-scene-4: url(vl-scene-4.svg);
+  --v-scene-veil: linear-gradient(90deg, rgba(250, 248, 241, 0.94) 0%, rgba(250, 248, 241, 0.78) 42%, rgba(250, 248, 241, 0) 68%);
+  --v-cover-ink: #122745;
+  --v-cover-h1: #102442;
+  --v-cover-sub: #0d5c68;
+  --v-cover-meta: #324a68;
+  --v-sec-num: #a06116;
+  --v-sec-h2: #102442;
+  --v-sec-p: #264060;
+  --v-scene-meryu-ink: #102442;
+  --v-scene-meryu-ink-soft: #2e4564;
+  --v-scene-meryu-line: #a46720;
+  --v-scene-meryu-gold-pin: #9a5d19;
+  --v-scene-meryu-optic: #0d7b87;
+  --v-scene-meryu-optic-ink: #07636e;
+
+  --v-sheet-bg: linear-gradient(176deg, #fbfaf4 0%, #f7f8f3 58%, #f1f6f9 100%);
+  --v-sanctuary-bg: linear-gradient(176deg, #fcfbf5 0%, #f6f8f4 54%, #eff5f9 100%);
+  --v-pad-bg: #f7f8f3;
+  --v-pad-border: rgba(164, 103, 32, 0.28);
+
+  --v-paper: #faf9f3;
+  --v-card: #edf4f8;
+  --v-well: #eef4fa;
+  --v-silver: #4c6c8e;
+  --v-silver-hi: #345478;
+  --v-silver-soft: #6f8aa8;
+  --v-ink: #122745;
+  --v-ink-title: #102442;
+  --v-ink-h3: #1a355c;
+  --v-ink-body: #203654;
+  --v-ink-soft: #2b4260;
+  --v-ink-muted: #344c6b;
+  --v-ink-faint: #425c7d;
+  --v-gold: #a46720;
+  --v-gold-hi: #8c5212;
+  --v-gold-pin: #9a5d19;
+  --v-gold-strong: #874e12;
+  --v-gold-rgb: 164, 103, 32;
+  --v-optic: #0d7b87;
+  --v-optic-ink: #07636e;
+  --v-optic-rgb: 13, 123, 135;
+  --v-seal: #b03f36;
+  --v-seal-hi: #9a3028;
+  --v-seal-rgb: 176, 63, 54;
+  --v-silver-rgb: 76, 108, 142;
+
+  --v-crest-1-ink: #17365e;
+  --v-crest-2-ink: #2c386b;
+  --v-crest-3-ink: #6d4214;
+  --v-crest-4-ink: #7d4810;
+  --v-crest-active-ink: #fff8e6;
+
+  --v-plaque-bg: #edf4f8;
+  --v-plaque-seal-bg: #fbf5f2;
+  --v-plaque-shadow: 0 12px 24px -18px rgba(18, 39, 69, 0.16);
+  --v-plaque-h3-rule: linear-gradient(90deg, #0d7b87, #a46720 52%, transparent 86%);
+  --v-plaque-seal-h3-rule: linear-gradient(90deg, #b03f36, #a46720 52%, transparent 86%);
+
+  --v-diptych-prior-bg: #fbf5f2;
+  --v-diptych-prior-title: #452120;
+  --v-diptych-shadow: 0 10px 22px -16px rgba(18, 39, 69, 0.14);
+
+  --v-theorem-wash: linear-gradient(90deg, rgba(235, 243, 249, 0.88) 0%, rgba(239, 245, 249, 0.72) 76%, rgba(247, 248, 243, 0) 100%);
+  --v-code-inline-bg: #e8f2f6;
+  --v-code-inline-border: rgba(13, 123, 135, 0.28);
+  --v-code-seal-bg: #f3e9e4;
+  --v-code-seal-ink: #8f2d26;
+  --v-code-seal-border: rgba(176, 63, 54, 0.30);
+  --v-tag-optic-bg: rgba(13, 123, 135, 0.09);
+  --v-tag-seal-bg: rgba(176, 63, 54, 0.09);
+  --v-kbd-ink: #6a4012;
+  --v-kbd-bg: #f4efe2;
+  --v-kbd-border: #b89156;
+  --v-kbd-shadow: 0 2px 0 #dcd0b8;
+
+  --v-quad-bg: #f3f7fb;
+  --v-quad-tag-bg: rgba(243, 247, 251, 0.90);
+  --v-quad-ours-bg: rgba(243, 247, 251, 0.94);
+  --v-quad-axis-bg: rgba(243, 247, 251, 0.86);
+
+  --v-vernier-base: linear-gradient(90deg, #9eb4ca 0%, #5b7b9e 72%, #355476 100%);
+  --v-vernier-base-sh: inset 0 1px rgba(255, 255, 255, 0.65), inset 0 -1px rgba(26, 52, 84, 0.35);
+  --v-vernier-curr: linear-gradient(90deg, #138a96 0%, #1c5f94 62%, #234a80 100%);
+  --v-vernier-curr-sh: inset 0 1px rgba(255, 246, 224, 0.60), inset 0 -1px rgba(16, 40, 74, 0.36);
+
+  --v-thead-bg: #e9f1f7;
+  --v-tr-curr-bg: #e0eff3;
+  --v-col-ours-bg: #e3f1f5;
+
+  --v-code-bg: #eef4fa;
+  --v-code-ln: #627999;
+  --v-code-hi-bg: linear-gradient(90deg, #dcebf4 0%, #e1f1f4 66%, rgba(225, 241, 244, 0.25) 100%);
+  --v-math-wash: linear-gradient(90deg, rgba(235, 243, 249, 0) 0%, rgba(235, 243, 249, 0.86) 12%, rgba(235, 243, 249, 0.86) 88%, rgba(235, 243, 249, 0) 100%);
+  --v-diag-group: rgba(218, 234, 246, 0.52);
+  --v-diag-node: rgba(250, 251, 248, 0.92);
+  --v-diag-node-stroke: rgba(76, 108, 142, 0.34);
+  --v-diag-ours: #e0eff3;
+  --v-diag-ours-ink: #075f6a;
+  --v-diag-edge: #4c6c8e;
+  --v-diag-edge-active: #0d7b87;
+
+  --v-callout-wash: linear-gradient(90deg, rgba(231, 241, 246, 0.92) 0%, rgba(231, 241, 246, 0.34) 70%, transparent 100%);
+  --v-toc-slip: linear-gradient(90deg, #e4f0f4 0%, rgba(228, 240, 244, 0.56) 72%, transparent 100%);
+  --v-colophon-wash: linear-gradient(90deg, transparent, rgba(235, 243, 248, 0.78) 10%, rgba(235, 243, 248, 0.78) 90%, transparent);
+  --v-backup-bg: #f6f4ec;
+  --v-epigraph-ink: #7d470e;
+
+  /* 白昼 SVG 资产表 */
+  --v-atlas: url(vl-atlas.svg);
+  --v-atlas-quiet: url(vl-atlas-quiet.svg);
+  --v-focus-sky: url(vl-focus-sky.svg);
+  --v-colophon-sky: url(vl-colophon-sky.svg);
+  --v-spindle: url(vl-spindle.svg);
+  --v-thread: url(vl-thread.svg);
+  --v-thread-sub: url(vl-thread-sub.svg);
+  --v-h2-ruler: url(vl-h2-ruler.svg);
+  --v-orbit-rail: url(vl-orbit-rail.svg);
+  --v-crest-1: url(vl-crest-1.svg);
+  --v-crest-2: url(vl-crest-2.svg);
+  --v-crest-3: url(vl-crest-3.svg);
+  --v-crest-4: url(vl-crest-4.svg);
+  --v-crest-active: url(vl-crest-active.svg);
+  --v-step-pin: url(vl-step-pin.svg);
+  --v-step-pin-active: url(vl-step-pin-active.svg);
+  --v-bullet: url(vl-bullet.svg);
+  --v-bullet-seal: url(vl-bullet-seal.svg);
+  --v-hr-bridge: url(vl-hr-bridge.svg);
+  --v-epigram-quote: url(vl-epigram-quote.svg);
+  --v-epigram-rule: url(vl-epigram-rule.svg);
+  --v-takeaway-rule: url(vl-takeaway-rule.svg);
+  --v-c-n-tl: url(vl-c-normal-tl.svg);
+  --v-c-n-tr: url(vl-c-normal-tr.svg);
+  --v-c-n-bl: url(vl-c-normal-bl.svg);
+  --v-c-n-br: url(vl-c-normal-br.svg);
+  --v-c-s-tl: url(vl-c-seal-tl.svg);
+  --v-c-s-tr: url(vl-c-seal-tr.svg);
+  --v-c-s-bl: url(vl-c-seal-bl.svg);
+  --v-c-s-br: url(vl-c-seal-br.svg);
+  --v-gem-n: url(vl-gem-normal.svg);
+  --v-gem-s: url(vl-gem-seal.svg);
+  --v-pip-s: url(vl-pip-silver.svg);
+  --v-theorem-head: url(vl-theorem-head.svg);
+  --v-theorem-foot: url(vl-theorem-foot.svg);
+  --v-theorem-note: url(vl-theorem-note-rule.svg);
+  --v-diptych-axis: url(vl-diptych-axis.svg);
+  --v-diptych-prior: url(vl-diptych-prior-rule.svg);
+  --v-diptych-ours: url(vl-diptych-ours-rule.svg);
+  --v-chronicle-axis: url(vl-chronicle-axis.svg);
+  --v-chronicle-active: url(vl-chronicle-active-rule.svg);
+  --v-mini-tl: url(vl-mini-tl.svg);
+  --v-mini-tr: url(vl-mini-tr.svg);
+  --v-mini-bl: url(vl-mini-bl.svg);
+  --v-mini-br: url(vl-mini-br.svg);
+  --v-quad-sky: url(vl-quadrant-sky.svg);
+  --v-quad-ours: url(vl-quadrant-ours.svg);
+  --v-dial-arc: url(vl-dial-arc.svg);
+  --v-dial-wake: url(vl-dial-wake.svg);
+  --v-vernier-s: url(vl-vernier-silver.svg);
+  --v-vernier-g: url(vl-vernier-gold.svg);
+  --v-vernier-seal: url(vl-vernier-seal.svg);
+  --v-code-edge: url(vl-code-edge.svg);
+  --v-math-l: url(vl-math-brace-l.svg);
+  --v-math-r: url(vl-math-brace-r.svg);
+  --v-caption-rule: url(vl-caption-rule.svg);
+  --v-citation-rule: url(vl-citation-rule.svg);
+  --v-star-full: url(vl-star-full.svg);
+  --v-star-half: url(vl-star-half.svg);
+  --v-star-none: url(vl-star-none.svg);
+  --v-split-axis: url(vl-split-axis.svg);
+  --v-footer-tip: url(vl-footer-tip.svg);
+}
+
+/* ==========================================================================
+   2. 整页画布层（正文页、目录、聚焦、图版、尾页、附录与 1:1 展台）
+   ========================================================================== */
+html[data-binding="voyage"] .reveal .slides section:not([data-variant]) {
+  --meryu-pad-top: 64px;
+  --meryu-pad-right: 90px;
+  --meryu-pad-bottom: 70px;
+  --meryu-pad-left: 88px;
+
+  background: var(--v-sheet-bg) !important;
+
+  & .meryu-sheet-frame {
+    inset: 0;
+    opacity: 1;
+    background: var(--v-atlas) center / 100% 100% no-repeat;
+  }
+  & > h2:first-of-type {
+    padding: 0 265px 24px 0;
+  }
+
+  /* M10. 问答附录页：改用静谧底图（零右上极光抢镜），卷标安放于左上净空题眉位 */
+  &[data-backup] .meryu-sheet-frame {
+    background: var(--v-atlas-quiet) center / 100% 100% no-repeat;
+  }
+  &[data-backup] > h2:first-of-type {
+    padding: 0 48px 24px 0;
+  }
+  &[data-backup] > .backup-badge {
+    position: absolute;
+    top: 20px;
+    left: 88px;
+    right: auto;
+    padding: 2px 12px 3px 9px;
+    background: var(--v-backup-bg);
+    border: 1px solid rgba(var(--v-gold-rgb), 0.48);
+    color: var(--v-gold-pin);
+    font-size: 14.5px;
+    letter-spacing: 0.10em;
+  }
+  &[data-backup] > .backup-badge::before {
+    width: 13px;
+    height: 13px;
+    background: var(--v-gem-n) center / contain no-repeat;
+  }
+
+  & .meryu-footer {
+    left: 88px;
+    right: 112px;
+    bottom: 24px;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+/* M04. 观测目录页（toc） */
+html[data-binding="voyage"] .reveal .slides section[data-variant="toc"] {
+  --meryu-pad-top: 64px;
+  --meryu-pad-x: 88px;
+  --meryu-pad-bottom: 70px;
+  background: var(--v-sheet-bg) !important;
+
+  & .meryu-sheet-frame {
+    inset: 0;
+    opacity: 1;
+    background: var(--v-atlas-quiet) center / 100% 100% no-repeat;
+  }
+  & > h2:first-of-type {
+    color: var(--v-ink-title);
+    font-size: 42px;
+    line-height: 1.26;
+    letter-spacing: 0.026em;
+    padding: 0 0 24px 0;
+    margin-bottom: 22px;
+    background: var(--v-h2-ruler) left bottom / 100% 24px no-repeat !important;
+  }
+  & .toc-list::before {
+    left: 15px;
+    top: 16px;
+    bottom: 16px;
+    width: 24px;
+    opacity: 1;
+    background: var(--v-chronicle-axis) center / 24px 100% no-repeat;
+  }
+  & .toc-list::after {
+    display: none;
+  }
+  & .toc-item::before,
+  & ul.toc-list > li.toc-item::before,
+  & ol.toc-list > li.toc-item::before {
+    left: 27px;
+    width: 14px;
+    height: 14px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--v-pip-s) center / contain no-repeat;
+  }
+  & .toc-item.is-active,
+  & ul.toc-list > li.toc-item.is-active,
+  & ol.toc-list > li.toc-item.is-active {
+    background:
+      linear-gradient(90deg, rgba(var(--v-gold-rgb), 0.72), rgba(var(--v-optic-rgb), 0.42) 52%, transparent 94%) 44px top / calc(100% - 44px) 1px no-repeat,
+      linear-gradient(90deg, rgba(var(--v-gold-rgb), 0.56), transparent 86%) 44px bottom / calc(100% - 44px) 1px no-repeat,
+      var(--v-toc-slip) 44px 0 / calc(100% - 44px) 100% no-repeat;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  & .toc-item.is-active::before,
+  & ul.toc-list > li.toc-item.is-active::before,
+  & ol.toc-list > li.toc-item.is-active::before {
+    display: none;
+  }
+  & .toc-item.is-active::after {
+    left: 27px;
+    width: 30px;
+    height: 30px;
+    background: var(--v-quad-ours) center / contain no-repeat;
+  }
+  & .toc-item.is-dim {
+    opacity: 0.88;
+  }
+  & .toc-num {
+    color: var(--v-ink-muted);
+  }
+  & .toc-item.is-active .toc-num {
+    color: var(--v-gold-hi);
+  }
+  & .toc-title {
+    color: var(--v-ink-body);
+  }
+  & .toc-item.is-active .toc-title {
+    color: var(--v-ink-title);
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+  & .toc-item.is-active .toc-title::after {
+    display: none !important;
+  }
+  & .toc-desc {
+    color: var(--v-ink-muted);
+  }
+  & .toc-plates {
+    color: var(--v-optic-ink);
+  }
+  & .meryu-footer {
+    left: 88px;
+    right: 112px;
+    bottom: 24px;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+/* M07. 单句聚焦页（focus） */
+html[data-binding="voyage"] .reveal .slides section[data-variant="focus"] {
+  background:
+    var(--v-focus-sky) center / 100% 100% no-repeat,
+    var(--v-sanctuary-bg) !important;
+
+  & .meryu-sheet-frame {
+    display: none;
+  }
+  & .focus-eyebrow {
+    color: var(--v-gold-pin);
+  }
+  & .focus-quote {
+    color: var(--v-ink-title);
+    font-size: 43px;
+    line-height: 1.48;
+  }
+  & .focus-sub {
+    color: var(--v-ink-soft);
+  }
+  & .meryu-footer {
+    left: 88px;
+    right: 112px;
+    bottom: 24px;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+/* M08. 图版装帧页（folio） */
+html[data-binding="voyage"] .reveal .slides section[data-variant="folio"] {
+  background: var(--v-sheet-bg) !important;
+
+  & .meryu-sheet-frame {
+    inset: 0;
+    opacity: 1;
+    background: var(--v-atlas-quiet) center / 100% 100% no-repeat;
+  }
+  & h2 {
+    color: var(--v-ink-title);
+  }
+  & .meryu-footer {
+    left: 88px;
+    right: 112px;
+    bottom: 24px;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+/* M09. 书籍牌记致谢尾页（colophon） */
+html[data-binding="voyage"] .reveal .slides section[data-variant="colophon"] {
+  background:
+    var(--v-colophon-sky) center / 100% 100% no-repeat,
+    var(--v-sanctuary-bg) !important;
+
+  & .meryu-sheet-frame {
+    display: none;
+  }
+  & .colophon-title {
+    color: var(--v-ink-title);
+  }
+  & .colophon-grid {
+    background:
+      linear-gradient(90deg, transparent, var(--v-gold) 22%, var(--v-optic) 50%, var(--v-gold) 78%, transparent) left top / 100% 1.2px no-repeat,
+      linear-gradient(90deg, transparent, rgba(var(--v-gold-rgb), 0.54) 22%, rgba(var(--v-gold-rgb), 0.54) 78%, transparent) left bottom / 100% 1px no-repeat,
+      var(--v-colophon-wash);
+  }
+  & .colophon-cell {
+    border-left-color: rgba(var(--v-gold-rgb), 0.30);
+  }
+  & .colophon-cell :is(strong, h3) {
+    color: var(--v-gold-hi);
+  }
+  & .colophon-cell :is(strong, h3)::before {
+    color: var(--v-optic-ink);
+  }
+  & .colophon-cell :is(p, span) {
+    color: var(--v-ink-soft);
+  }
+  & .colophon-imprint {
+    color: var(--v-ink-faint);
+  }
+  & .colophon-imprint .meryu-epigraph {
+    display: inline !important;
+    color: var(--v-epigraph-ink);
+    letter-spacing: 0.06em;
+  }
+  & .meryu-footer {
+    left: 88px;
+    right: 112px;
+    bottom: 24px;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+/* components.html 1:1 真实组件展示台底座 */
+html[data-binding="voyage"] .reveal.catalog-pad {
+  background: var(--v-pad-bg) !important;
+  border-color: var(--v-pad-border);
+
+  & > h2:first-of-type {
+    padding: 0 0 24px 0;
+  }
+  & .catalog-footer-demo {
+    background: var(--v-pad-bg);
+    border-color: var(--v-pad-border);
+  }
+}
+
+/* ==========================================================================
+   3. 可复用组件层（双态同源覆盖全本页面与 components.html 1:1 展台）
+   ========================================================================== */
+html[data-binding="voyage"] :is(.reveal .slides section:not([data-variant="cover"]):not([data-variant="section"]), .reveal.catalog-pad) {
+  --meryu-paper: var(--v-paper);
+  --meryu-card: var(--v-card);
+  --meryu-well: var(--v-well);
+  --meryu-silver: var(--v-silver);
+  --meryu-silver-soft: var(--v-silver-soft);
+  --meryu-ink: var(--v-ink);
+  --meryu-ink-soft: var(--v-ink-soft);
+  --meryu-ink-faint: var(--v-ink-faint);
+  --meryu-line: var(--v-gold);
+  --meryu-gold-pin: var(--v-gold-pin);
+  --meryu-optic: var(--v-optic);
+  --meryu-optic-ink: var(--v-optic-ink);
+  --meryu-seal: var(--v-seal);
+  --meryu-math-brace-l-svg: var(--v-math-l);
+  --meryu-math-brace-r-svg: var(--v-math-r);
+
+  /* M11. 卷首题铭微拱书法星规尺与子节标题 */
+  &:not([data-variant="focus"]):not([data-variant="folio"]):not([data-variant="colophon"]) > h2:first-of-type {
+    color: var(--v-ink-title);
+    font-size: 42px;
+    line-height: 1.26;
+    letter-spacing: 0.026em;
+    margin-bottom: 16px;
+    background: var(--v-h2-ruler) left bottom / 100% 24px no-repeat !important;
+    text-shadow: none;
+  }
+  & h3 {
+    color: var(--v-ink-h3);
+    letter-spacing: 0.032em;
+  }
+
+  /* M16. 四步流程：微拱刻痕星轨 + 微内凹月相星牌（○ → ◐ → ◕ → ●） */
+  & .orbit-steps {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    padding: 0 0 8px;
+    margin: 0 0 20px;
+    isolation: isolate;
+  }
+  & .orbit-steps::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 28px;
+    height: 48px;
+    background: var(--v-orbit-rail) center / 100% 48px no-repeat;
+    opacity: 1;
+    z-index: 0;
+    pointer-events: none;
+  }
+  & .orbit-steps::after {
+    display: none;
+  }
+  & .orbit-step {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 12px 15px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  & .orbit-step:nth-child(4n+2),
+  & .orbit-step:nth-child(4n+3) {
+    transform: translateY(-4px);
+  }
+  & .orbit-step::before {
+    display: none;
+  }
+  & .orbit-step::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 164px;
+    height: 12px;
+    background: var(--v-step-pin) center / contain no-repeat;
+    pointer-events: none;
+  }
+  & .orbit-step .orbit-node {
+    position: relative;
+    width: 78px;
+    height: 92px;
+    margin: 0 0 8px;
+    padding-top: 16px;
+    box-sizing: border-box;
+    border: 0;
+    outline: 0;
+    border-radius: 0;
+    background: var(--v-crest-1) center / 78px 92px no-repeat;
+    font: italic 600 22px/1 "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, serif;
+    color: var(--v-crest-1-ink);
+    letter-spacing: 0.02em;
+    box-shadow: none;
+  }
+  & .orbit-step .orbit-node::before,
+  & .orbit-step .orbit-node::after {
+    display: none;
+  }
+  & .orbit-step:nth-child(4n+2) .orbit-node {
+    background-image: var(--v-crest-2);
+    color: var(--v-crest-2-ink);
+  }
+  & .orbit-step:nth-child(4n+3) .orbit-node {
+    background-image: var(--v-crest-3);
+    color: var(--v-crest-3-ink);
+  }
+  & .orbit-step:nth-child(4n+4) .orbit-node {
+    background-image: var(--v-crest-4);
+    color: var(--v-crest-4-ink);
+  }
+  & .orbit-step strong {
+    font: 600 23px/1.36 var(--meryu-font-serif);
+    letter-spacing: 0.04em;
+    color: var(--v-ink-title);
+    margin: 0 0 5px;
+  }
+  & .orbit-step span:not(.orbit-node) {
+    font-size: 17.5px;
+    line-height: 1.48;
+    color: var(--v-ink-muted);
+    max-width: 19em;
+    text-wrap: balance;
+  }
+  & .orbit-step:is(.is-active, .current-fragment) {
+    background: none;
+  }
+  & .orbit-step:is(.is-active, .current-fragment)::after {
+    width: 210px;
+    height: 14px;
+    background-image: var(--v-step-pin-active);
+  }
+  & .orbit-step:is(.is-active, .current-fragment) .orbit-node {
+    background-image: var(--v-crest-active);
+    color: var(--v-crest-active-ink);
+    font-weight: 700;
+    text-shadow: none;
+  }
+  & .orbit-step:is(.is-active, .current-fragment) strong {
+    color: var(--v-gold-hi);
+  }
+  & .orbit-step:is(.is-active, .current-fragment) span:not(.orbit-node) {
+    color: var(--v-ink-body);
+  }
+
+  /* 主次双栏 */
+  & .cols-major {
+    gap: 48px;
+    grid-template-columns: minmax(0, 1.30fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  /* M12. 正文列表（ul / ol）、潮汐星桥分隔丝（hr）、行内代码与键帽 */
+  & ul:not(ul ul) {
+    margin: 6px 0 0;
+  }
+  & ul:not(ul ul) > li {
+    padding-left: 30px;
+    margin-bottom: 12px;
+    line-height: 1.64;
+    color: var(--v-ink-body);
+  }
+  & ul:not(ul ul) > li::before {
+    content: "";
+    left: 0;
+    top: 0.36em;
+    width: 18px;
+    height: 18px;
+    mask: none;
+    background: var(--v-bullet) center / contain no-repeat;
+  }
+  & :is(.plaque-seal, .diptych-pane.is-prior) ul:not(ul ul) > li::before {
+    background-image: var(--v-bullet-seal);
+  }
+  & :is(ul, ol) strong {
+    color: var(--v-gold-strong);
+    font-weight: 650;
+  }
+  & ul ul {
+    margin-top: 7px;
+  }
+  & ul ul > li {
+    font-size: 0.93em;
+    line-height: 1.60;
+    margin-bottom: 6px;
+    padding-left: 22px;
+    color: var(--v-ink-soft);
+  }
+  & ul ul > li::before {
+    width: 6.5px;
+    height: 6.5px;
+    top: 0.64em;
+    left: 4px;
+    border-radius: 0;
+    background: transparent;
+    border: 1.2px solid var(--v-optic);
+    transform: rotate(45deg);
+    mask: none;
+  }
+  & ol:not(.toc-list) {
+    margin: 6px 0 0;
+  }
+  & ol:not(.toc-list) > li {
+    padding-left: 46px;
+    margin-bottom: 12px;
+    line-height: 1.64;
+    color: var(--v-ink-body);
+  }
+  & ol:not(.toc-list) > li::before {
+    left: 0;
+    top: 0.14em;
+    width: 30px;
+    padding-right: 9px;
+    font: italic 600 19px/1.38 "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, serif;
+    color: var(--v-gold-pin);
+    border-right: 0;
+    background:
+      linear-gradient(180deg, transparent, rgba(var(--v-gold-rgb), 0.72) 28%, rgba(var(--v-optic-rgb), 0.45) 72%, transparent) right center / 1px 86% no-repeat;
+  }
+  & hr {
+    height: 24px;
+    margin: 18px 0;
+    background: var(--v-hr-bridge) center / min(100%, 600px) 24px no-repeat !important;
+  }
+  & :not(pre) > code {
+    color: var(--v-optic-ink);
+    background: var(--v-code-inline-bg);
+    border: 1px solid var(--v-code-inline-border);
+    border-radius: 2px;
+    padding: 0.02em 0.30em;
+    box-shadow: none;
+    font-size: 0.89em;
+  }
+  & :is(.plaque-seal, .diptych-pane.is-prior) :not(pre) > code {
+    color: var(--v-code-seal-ink);
+    background: var(--v-code-seal-bg);
+    border-color: var(--v-code-seal-border);
+  }
+  & table:not(.hljs-ln) :not(pre) > code {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: var(--v-ink-title);
+    font-weight: 550;
+  }
+  & kbd {
+    padding: 0.03em 0.36em;
+    color: var(--v-kbd-ink);
+    background: var(--v-kbd-bg);
+    border: 1px solid var(--v-kbd-border);
+    border-radius: 2px;
+    box-shadow: var(--v-kbd-shadow);
+  }
+
+  /* M14. 引文：金箔双弯月题记 + 微拱刻痕星枝尺 */
+  & blockquote {
+    position: relative;
+    margin: 22px 0 0;
+    padding: 16px 12px 10px 58px;
+    border: 0;
+    border-image: none;
+    border-radius: 0;
+    background:
+      linear-gradient(90deg, rgba(var(--v-gold-rgb), 0.45), rgba(var(--v-optic-rgb), 0.22) 48%, transparent 80%) 58px 0 / calc(100% - 58px) 1px no-repeat,
+      linear-gradient(180deg, rgba(var(--v-gold-rgb), 0.48), rgba(var(--v-optic-rgb), 0.24) 68%, transparent) 24px 44px / 1px calc(100% - 48px) no-repeat;
+    box-shadow: none;
+  }
+  & blockquote::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 4px;
+    width: 44px;
+    height: 38px;
+    background: var(--v-epigram-quote) left top / contain no-repeat;
+  }
+  & blockquote p {
+    margin: 0;
+    font-size: 21.5px;
+    line-height: 1.62;
+    color: var(--v-ink);
+  }
+  & blockquote:has(cite) p {
+    margin: 0 0 28px;
+  }
+  & blockquote:not(:has(cite))::after {
+    display: none;
+  }
+  & blockquote:has(cite)::after {
+    content: "";
+    position: absolute;
+    left: auto;
+    right: 12px;
+    bottom: 36px;
+    height: 18px;
+    width: min(464px, 84%);
+    opacity: 0.96;
+    background: var(--v-epigram-rule) right center / 100% 18px no-repeat;
+  }
+  & blockquote cite {
+    font-size: 16.5px;
+    font-style: normal;
+    color: var(--v-ink-muted);
+    padding-top: 6px;
+  }
+  & blockquote cite::before {
+    color: var(--v-gold);
+  }
+
+  /* M15. 收束批注（.takeaway） */
+  & .takeaway {
+    padding: 12px 18px 28px 40px;
+    font-size: 20.5px;
+    line-height: 1.52;
+    color: var(--v-ink);
+    background:
+      linear-gradient(90deg, rgba(var(--v-gold-rgb), 0.36), rgba(var(--v-optic-rgb), 0.18) 44%, transparent 76%) 40px 0 / calc(100% - 40px) 1px no-repeat;
+  }
+  & .takeaway strong {
+    color: var(--v-gold-hi);
+    font-weight: 650;
+  }
+  & .takeaway::before {
+    left: 10px;
+    top: 18px;
+    width: 17px;
+    height: 17px;
+    background: var(--v-gem-n) center / contain no-repeat;
+  }
+  & .takeaway::after {
+    left: 4px;
+    right: 0;
+    bottom: 2px;
+    height: 20px;
+    opacity: 0.96;
+    background: var(--v-takeaway-rule) left center / min(100%, 100%) 20px no-repeat;
+  }
+
+  /* M13. 星野暗绣内凹弧角漆版（.plaque & .plaque-seal） */
+  & .plaque {
+    position: relative;
+    padding: 22px 28px 22px 30px;
+    border-radius: 0;
+    border: 0;
+    border-image: none;
+    background:
+      var(--v-c-n-tl) left top / 32px 32px no-repeat,
+      var(--v-c-n-tr) right top / 32px 32px no-repeat,
+      var(--v-c-n-bl) left bottom / 32px 32px no-repeat,
+      var(--v-c-n-br) right bottom / 32px 32px no-repeat,
+      linear-gradient(90deg, rgba(var(--v-gold-rgb), 0.82), rgba(var(--v-optic-rgb), 0.48) 54%, rgba(var(--v-gold-rgb), 0.82)) 32px 0.5px / calc(100% - 64px) 1px no-repeat,
+      linear-gradient(90deg, rgba(var(--v-gold-rgb), 0.54) 0%, rgba(var(--v-gold-rgb), 0.14) 42%, transparent 56%, rgba(var(--v-optic-rgb), 0.24) 72%, rgba(var(--v-gold-rgb), 0.56) 100%) 32px calc(100% - 0.5px) / calc(100% - 64px) 1px no-repeat,
+      linear-gradient(180deg, rgba(var(--v-gold-rgb), 0.72) 0%, rgba(var(--v-gold-rgb), 0.12) 55%, rgba(var(--v-gold-rgb), 0.56) 100%) 0.5px 32px / 1px calc(100% - 64px) no-repeat,
+      linear-gradient(180deg, rgba(var(--v-gold-rgb), 0.72) 0%, transparent 58%, rgba(var(--v-gold-rgb), 0.52) 100%) calc(100% - 0.5px) 32px / 1px calc(100% - 64px) no-repeat,
+      var(--v-plaque-bg);
+    box-shadow: var(--v-plaque-shadow);
+    overflow: hidden;
+  }
+  & .plaque::before,
+  & .plaque::after {
+    display: none;
+  }
+  & .plaque h3 {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--v-optic-ink);
+    font: 600 22.5px/1.35 var(--meryu-font-serif);
+    letter-spacing: 0.044em;
+    margin: 0 0 12px;
+    padding: 0 0 10px;
+    border-bottom: 0;
+    background: var(--v-plaque-h3-rule) left bottom / 100% 1px no-repeat;
+  }
+  & .plaque h3::before {
+    content: "";
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    background: var(--v-gem-n) center / contain no-repeat;
+  }
+  & .plaque h3::after {
+    display: none;
+  }
+  & .plaque p {
+    font-size: 19.5px;
+    line-height: 1.66;
+    color: var(--v-ink-body);
+  }
+  & .plaque + .plaque {
+    margin-top: 22px;
+  }
+  & :is(.cols-2, .cols-major, .cols-minor) > .plaque + .plaque {
+    margin-top: 0;
+  }
+  & .plaque.plaque-seal {
+    background:
+      var(--v-c-s-tl) left top / 32px 32px no-repeat,
+      var(--v-c-s-tr) right top / 32px 32px no-repeat,
+      var(--v-c-s-bl) left bottom / 32px 32px no-repeat,
+      var(--v-c-s-br) right bottom / 32px 32px no-repeat,
+      linear-gradient(90deg, rgba(var(--v-seal-rgb), 0.82), rgba(var(--v-gold-rgb), 0.48) 54%, rgba(var(--v-seal-rgb), 0.82)) 32px 0.5px / calc(100% - 64px) 1px no-repeat,
+      linear-gradient(90deg, rgba(var(--v-seal-rgb), 0.56) 0%, rgba(var(--v-seal-rgb), 0.14) 42%, transparent 56%, rgba(var(--v-gold-rgb), 0.24) 72%, rgba(var(--v-seal-rgb), 0.56) 100%) 32px calc(100% - 0.5px) / calc(100% - 64px) 1px no-repeat,
+      linear-gradient(180deg, rgba(var(--v-seal-rgb), 0.74) 0%, rgba(var(--v-seal-rgb), 0.14) 55%, rgba(var(--v-seal-rgb), 0.58) 100%) 0.5px 32px / 1px calc(100% - 64px) no-repeat,
+      linear-gradient(180deg, rgba(var(--v-seal-rgb), 0.74) 0%, transparent 58%, rgba(var(--v-seal-rgb), 0.52) 100%) calc(100% - 0.5px) 32px / 1px calc(100% - 64px) no-repeat,
+      var(--v-plaque-seal-bg);
+  }
+  & .plaque.plaque-seal h3 {
+    color: var(--v-seal-hi);
+    background: var(--v-plaque-seal-h3-rule) left bottom / 100% 1px no-repeat;
+  }
+  & .plaque.plaque-seal h3::before {
+    background-image: var(--v-gem-s);
+  }
+
+  /* M19. 古典星野天文专著命题匣（.theorem） */
+  & .theorem {
+    position: relative;
+    margin: 10px 0 14px;
+    padding: 8px 18px 36px 14px;
+    border: 0;
+    border-image: none;
+    background: var(--v-theorem-wash) 0 28px / 100% calc(100% - 48px) no-repeat;
+    box-shadow: none;
+  }
+  & .theorem::before {
+    display: none;
+  }
+  & .theorem::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 28px;
+    opacity: 1;
+    background: var(--v-theorem-foot) right center / 100% 28px no-repeat;
+  }
+  & .theorem-badge {
+    position: static;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    margin: 0 0 10px;
+    background: none;
+    border: 0;
+    font: italic 600 17px/1.2 "Cormorant Garamond Variable", "Cormorant Garamond", var(--meryu-font-serif);
+    letter-spacing: 0.10em;
+    color: var(--v-gold-hi);
+  }
+  & .theorem-badge::before {
+    content: "";
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    background: var(--v-gem-n) center / contain no-repeat;
+  }
+  & .theorem-badge::after {
+    content: "";
+    flex: 1;
+    height: 18px;
+    background: var(--v-theorem-head) left center / 100% 18px no-repeat;
+  }
+  & .theorem-title {
+    color: var(--v-ink-title);
+    font-size: 23px;
+    line-height: 1.34;
+    letter-spacing: 0.025em;
+    margin: 2px 0 10px;
+  }
+  & .theorem-body,
+  & .theorem-body p {
+    color: var(--v-ink-body);
+    font-size: 19.5px;
+    line-height: 1.62;
+  }
+  & .theorem-note {
+    position: relative;
+    margin-top: 14px;
+    padding: 12px 24px 0 0;
+    font-size: 16.5px;
+    line-height: 1.54;
+    color: var(--v-ink-muted);
+  }
+  & .theorem-note::before {
+    height: 10px;
+    top: -1px;
+    background: var(--v-theorem-note) left center / min(560px, 100%) 10px no-repeat;
+  }
+
+  /* M18. 23.5° 斜轴枢纽双联对照（.diptych） */
+  & .diptych:has(> .diptych-axis) {
+    grid-template-columns: minmax(0, 1fr) 58px minmax(0, 1fr);
+    gap: 12px;
+  }
+  & .diptych-axis {
+    min-height: 176px;
+    opacity: 1;
+    background: var(--v-diptych-axis) center / 56px 100% no-repeat;
+  }
+  & .diptych-pane {
+    border: 0;
+    border-image: none;
+    padding: 18px 22px 18px 24px;
+    background:
+      var(--v-c-s-tl) left top / 28px 28px no-repeat,
+      var(--v-c-s-tr) right top / 28px 28px no-repeat,
+      var(--v-c-s-bl) left bottom / 28px 28px no-repeat,
+      var(--v-c-s-br) right bottom / 28px 28px no-repeat,
+      linear-gradient(90deg, rgba(var(--v-seal-rgb), 0.74), rgba(var(--v-seal-rgb), 0.24) 54%, rgba(var(--v-seal-rgb), 0.62)) 28px 0.5px / calc(100% - 56px) 1px no-repeat,
+      linear-gradient(90deg, rgba(var(--v-seal-rgb), 0.50), transparent 52%, rgba(var(--v-seal-rgb), 0.50)) 28px calc(100% - 0.5px) / calc(100% - 56px) 1px no-repeat,
+      linear-gradient(180deg, rgba(var(--v-seal-rgb), 0.66), rgba(var(--v-seal-rgb), 0.16) 55%, rgba(var(--v-seal-rgb), 0.52)) 0.5px 28px / 1px calc(100% - 56px) no-repeat,
+      linear-gradient(180deg, rgba(var(--v-seal-rgb), 0.54), transparent 58%, rgba(var(--v-seal-rgb), 0.44)) calc(100% - 0.5px) 28px / 1px calc(100% - 56px) no-repeat,
+      var(--v-diptych-prior-bg);
+    box-shadow: var(--v-diptych-shadow);
+    overflow: hidden;
+  }
+  & .diptych-pane.is-ours {
+    background:
+      var(--v-c-n-tl) left top / 28px 28px no-repeat,
+      var(--v-c-n-tr) right top / 28px 28px no-repeat,
+      var(--v-c-n-bl) left bottom / 28px 28px no-repeat,
+      var(--v-c-n-br) right bottom / 28px 28px no-repeat,
+      linear-gradient(90deg, rgba(var(--v-gold-rgb), 0.78), rgba(var(--v-optic-rgb), 0.44) 54%, rgba(var(--v-gold-rgb), 0.78)) 28px 0.5px / calc(100% - 56px) 1px no-repeat,
+      linear-gradient(90deg, rgba(var(--v-gold-rgb), 0.52), transparent 52%, rgba(var(--v-gold-rgb), 0.52)) 28px calc(100% - 0.5px) / calc(100% - 56px) 1px no-repeat,
+      linear-gradient(180deg, rgba(var(--v-gold-rgb), 0.68), rgba(var(--v-gold-rgb), 0.14) 55%, rgba(var(--v-gold-rgb), 0.54)) 0.5px 28px / 1px calc(100% - 56px) no-repeat,
+      linear-gradient(180deg, rgba(var(--v-gold-rgb), 0.68), transparent 58%, rgba(var(--v-gold-rgb), 0.52)) calc(100% - 0.5px) 28px / 1px calc(100% - 56px) no-repeat,
+      var(--v-plaque-bg);
+  }
+  & .diptych-head {
+    padding-bottom: 18px;
+    margin-bottom: 4px;
+  }
+  & .diptych-head::after {
+    height: 18px;
+    background: var(--v-diptych-ours) left center / 100% 18px no-repeat;
+  }
+  & .diptych-pane.is-prior .diptych-head::after {
+    background-image: var(--v-diptych-prior);
+  }
+  & .diptych-label {
+    font-size: 16px;
+    letter-spacing: 0.08em;
+    gap: 8px;
+  }
+  & .diptych-label::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    background: var(--v-gem-n) center / contain no-repeat;
+  }
+  & .diptych-pane.is-prior .diptych-label {
+    color: var(--v-seal-hi);
+  }
+  & .diptych-pane.is-prior .diptych-label::before {
+    background-image: var(--v-gem-s);
+  }
+  & .diptych-pane.is-ours .diptych-label {
+    color: var(--v-optic-ink);
+  }
+  & .diptych-title {
+    color: var(--v-diptych-prior-title);
+    font-size: 22px;
+  }
+  & .diptych-pane.is-ours .diptych-title {
+    color: var(--v-gold-hi);
+  }
+  & .diptych-pane ul li {
+    font-size: 18px;
+    line-height: 1.56;
+    margin-bottom: 8px;
+  }
+
+  /* M20. 星野天文坐标四象限天区（.quadrant） */
+  & .quadrant-stage {
+    border: 0;
+    border-image: none;
+    box-shadow: none;
+    background:
+      var(--v-mini-tl) left top / 18px 18px no-repeat,
+      var(--v-mini-tr) right top / 18px 18px no-repeat,
+      var(--v-mini-bl) left bottom / 18px 18px no-repeat,
+      var(--v-mini-br) right bottom / 18px 18px no-repeat,
+      linear-gradient(90deg, rgba(var(--v-gold-rgb), 0.56), rgba(var(--v-optic-rgb), 0.28) 52%, rgba(var(--v-gold-rgb), 0.56)) 18px 0.5px / calc(100% - 36px) 1px no-repeat,
+      linear-gradient(90deg, rgba(var(--v-gold-rgb), 0.42), transparent 48%, rgba(var(--v-gold-rgb), 0.42)) 18px calc(100% - 0.5px) / calc(100% - 36px) 1px no-repeat,
+      linear-gradient(180deg, rgba(var(--v-gold-rgb), 0.44), transparent 54%, rgba(var(--v-gold-rgb), 0.36)) 0.5px 18px / 1px calc(100% - 36px) no-repeat,
+      linear-gradient(180deg, rgba(var(--v-gold-rgb), 0.44), transparent 54%, rgba(var(--v-gold-rgb), 0.36)) calc(100% - 0.5px) 18px / 1px calc(100% - 36px) no-repeat,
+      var(--v-quad-sky) center / 100% 100% no-repeat,
+      var(--v-quad-bg);
+  }
+  & .quadrant-stage::before {
+    --axis: rgba(var(--v-gold-rgb), 0.56);
+  }
+  & .quadrant-axis-x,
+  & .quadrant-axis-y {
+    color: var(--v-ink-soft);
+    font-size: 16.5px;
+    background: var(--v-quad-axis-bg);
+    padding: 0 6px;
+  }
+  & .quadrant-zone {
+    color: var(--v-ink-faint);
+    font-size: 16px;
+  }
+  & .quadrant-zone.is-tr {
+    color: var(--v-optic-ink);
+    font-size: 16.5px;
+    background: linear-gradient(90deg, var(--v-gold), rgba(var(--v-optic-rgb), 0.54) 58%, transparent 94%) left bottom / 100% 1px no-repeat;
+  }
+  & .quadrant-zone.is-tr::before {
+    width: 14px;
+    height: 14px;
+    background: var(--v-gem-n) center / contain no-repeat;
+  }
+  & .quadrant-dot {
+    width: 13px;
+    height: 13px;
+    background: var(--v-quad-bg);
+    border: 2px solid var(--v-silver-hi);
+  }
+  & .quadrant-tag {
+    color: var(--v-ink-body);
+    font-size: 16.5px;
+    background: var(--v-quad-tag-bg);
+    padding: 1px 8px 2px;
+  }
+  & .quadrant-point.is-ours .quadrant-dot {
+    width: 32px;
+    height: 32px;
+    background: var(--v-quad-ours) center / contain no-repeat;
+  }
+  & .quadrant-point.is-ours .quadrant-tag {
+    color: var(--v-gold-hi);
+    font-weight: 650;
+    padding: 2px 10px 4px;
+    background:
+      linear-gradient(90deg, transparent, var(--v-gold) 22%, var(--v-optic) 78%, transparent) center bottom / 92% 1px no-repeat,
+      var(--v-quad-ours-bg);
+  }
+
+  /* M21. 星野六分仪大读数（.dial-stat） */
+  & .dial-stat {
+    padding: 38px 16px 14px;
+    background: var(--v-dial-arc) center top / 260px 34px no-repeat;
+    border: 0;
+    box-shadow: none;
+  }
+  & .dial-value {
+    color: var(--v-gold-hi);
+    font-size: 52px;
+    padding-bottom: 14px;
+    background: var(--v-dial-wake) center bottom / 156px 10px no-repeat;
+  }
+  & .dial-unit {
+    color: var(--v-optic-ink);
+    font-size: 20px;
+    margin-left: 6px;
+  }
+  & .dial-label {
+    color: var(--v-ink);
+    margin-top: 9px;
+    font-size: 17.5px;
+    letter-spacing: 0.03em;
+  }
+  & .dial-delta {
+    color: var(--v-optic-ink);
+    margin-top: 6px;
+    font-size: 16.5px;
+  }
+
+  /* M22. 星历矿彩刻尺游标对比条（.vernier-bars） */
+  & .cols-2:has(> div > table) .vernier-bars::before {
+    --tick: rgba(var(--v-silver-rgb), 0.56);
+    background:
+      linear-gradient(var(--v-gold) 0 0) 0 0 / 100% 1px no-repeat,
+      linear-gradient(90deg, var(--v-gold-pin) 1.4px, transparent 1.4px) top left / 25% 18px repeat-x,
+      linear-gradient(90deg, var(--tick) 1px, transparent 1px) top left / 5% 9px repeat-x,
+      linear-gradient(90deg, var(--tick) 1px, transparent 1px) top left / 2.5% 4px repeat-x;
+    box-shadow: 1px 0 var(--v-gold-pin);
+  }
+  & .vernier-bars .vernier-label {
+    color: var(--v-ink-soft);
+    font-size: 18.5px;
+  }
+  & .vernier-bars .vernier-row .vernier-track {
+    --tick: rgba(var(--v-silver-rgb), 0.44);
+    background: linear-gradient(var(--tick) 0 0) 0 10px / 100% 1px no-repeat;
+  }
+  & .vernier-bars .vernier-row.is-current .vernier-track {
+    --tick: rgba(var(--v-gold-rgb), 0.62);
+    background: linear-gradient(var(--tick) 0 0) 0 10px / 100% 1px no-repeat;
+  }
+  & .vernier-bars .vernier-row.is-overflow .vernier-track {
+    --tick: rgba(var(--v-seal-rgb), 0.48);
+    background: linear-gradient(var(--tick) 0 0) 0 10px / 100% 1px no-repeat;
+  }
+  & .vernier-bars .vernier-row:not(.is-overflow) .vernier-fill {
+    top: 7px;
+    height: 6px;
+    background: var(--v-vernier-base);
+    box-shadow: var(--v-vernier-base-sh);
+  }
+  & .vernier-bars .vernier-row .vernier-fill::after {
+    width: 28px;
+    height: 28px;
+    right: -14px;
+    background: var(--v-vernier-s) center / contain no-repeat;
+    animation: none !important;
+    filter: none !important;
+  }
+  & .vernier-bars .vernier-row.is-current .vernier-label {
+    padding-left: 22px;
+    color: var(--v-ink-title);
+    font-weight: 600;
+  }
+  & .vernier-bars .vernier-row.is-current .vernier-label::before {
+    width: 14px;
+    height: 14px;
+    background: var(--v-gem-n) center / contain no-repeat;
+  }
+  & .vernier-bars .vernier-row.is-current .vernier-fill {
+    top: 6px;
+    height: 8px;
+    background: var(--v-vernier-curr);
+    box-shadow: var(--v-vernier-curr-sh);
+  }
+  & .vernier-bars .vernier-row.is-current .vernier-fill::after {
+    width: 30px;
+    height: 30px;
+    right: -15px;
+    background: var(--v-vernier-g) center / contain no-repeat;
+  }
+  & .vernier-bars .vernier-row.is-current .vernier-val {
+    color: var(--v-gold-hi);
+    font-weight: 650;
+  }
+  & .vernier-bars .vernier-row.is-overflow .vernier-fill {
+    top: 8.5px;
+    height: 3px;
+    background: repeating-linear-gradient(90deg, var(--v-seal) 0 8px, transparent 8px 13px);
+    box-shadow: none;
+  }
+  & .vernier-bars .vernier-row.is-overflow .vernier-fill::after {
+    width: 28px;
+    height: 28px;
+    right: -14px;
+    background: var(--v-vernier-seal) center / contain no-repeat;
+  }
+  & .vernier-bars .vernier-row.is-overflow .vernier-val {
+    color: var(--v-seal-hi);
+    font-weight: 600;
+  }
+  & .vernier-bars .vernier-val {
+    color: var(--v-ink-body);
+  }
+
+  /* M23. 古典天文历书数据表（table）与矿彩旁注微签（.tag） */
+  & table:not(.hljs-ln, .star-matrix) {
+    border-top: 1.5px solid var(--v-gold);
+    border-bottom: 1.2px solid rgba(var(--v-gold-rgb), 0.56);
+    background: var(--v-paper);
+  }
+  & table:not(.hljs-ln, .star-matrix) thead {
+    background:
+      linear-gradient(90deg, rgba(var(--v-gold-rgb), 0.62), rgba(var(--v-optic-rgb), 0.34) 56%, rgba(var(--v-gold-rgb), 0.56)) left 3.5px / 100% 0.8px no-repeat,
+      var(--v-thead-bg);
+  }
+  & table:not(.hljs-ln, .star-matrix) thead th {
+    color: var(--v-gold-hi);
+    font: 600 19px/1.35 var(--meryu-font-serif);
+    letter-spacing: 0.04em;
+    padding: 14px 12px 12px;
+    border-bottom: 1px solid rgba(var(--v-gold-rgb), 0.48);
+    background: none;
+  }
+  & table:not(.hljs-ln, .star-matrix) thead th[align="center"] {
+    text-align: center;
+  }
+  & table:not(.hljs-ln, .star-matrix) thead th[align="right"] {
+    text-align: right;
+  }
+  & table:not(.hljs-ln, .star-matrix) tbody td,
+  & table:not(.hljs-ln, .star-matrix) tbody th {
+    padding: 12px 12px;
+    color: var(--v-ink-body);
+    border-bottom: 1px solid rgba(var(--v-silver-rgb), 0.20);
+  }
+  & table:not(.hljs-ln, .star-matrix) tbody tr:last-child :is(td, th) {
+    border-bottom: 0;
+  }
+  & table:not(.hljs-ln, .star-matrix) tr.is-current {
+    background: var(--v-tr-curr-bg);
+    border-top: 1px solid rgba(var(--v-gold-rgb), 0.72);
+    border-bottom: 1px solid rgba(var(--v-optic-rgb), 0.58);
+  }
+  & table:not(.hljs-ln, .star-matrix) tr.is-current td {
+    color: var(--v-ink-title);
+    font-weight: 600;
+  }
+  & table:not(.hljs-ln, .star-matrix) tr.is-current td:first-child {
+    padding-left: 30px;
+  }
+  & table:not(.hljs-ln, .star-matrix) tr.is-current td:first-child::before {
+    left: 8px;
+    width: 15px;
+    height: 15px;
+    background: var(--v-gem-n) center / contain no-repeat;
+  }
+  & table:not(.hljs-ln, .star-matrix) :is(td.is-best, .accent) {
+    color: var(--v-optic-ink);
+    font-weight: 700;
+  }
+  & table:not(.hljs-ln, .star-matrix) :is(td.is-second, .accent-gold) {
+    color: var(--v-gold-hi);
+    font-weight: 700;
+  }
+  & .tag {
+    color: var(--v-ink-soft);
+    background: none;
+    padding: 1px 4px;
+    gap: 6px;
+  }
+  & .tag::before {
+    width: 12px;
+    height: 12px;
+    background: var(--v-pip-s) center / contain no-repeat;
+  }
+  & .tag-optic {
+    color: var(--v-optic-ink);
+    background: var(--v-tag-optic-bg);
+    padding: 2px 9px 2px 7px;
+    border-radius: 2px;
+  }
+  & .tag-optic::before {
+    width: 13px;
+    height: 13px;
+    background-image: var(--v-gem-n);
+  }
+  & .tag-seal {
+    color: var(--v-seal-hi);
+    background: var(--v-tag-seal-bg);
+    padding: 2px 9px 2px 7px;
+    border-radius: 2px;
+  }
+  & .tag-seal::before {
+    width: 13px;
+    height: 13px;
+    background-image: var(--v-gem-s);
+  }
+
+  /* M24. 天文手稿代码槽（pre[data-lang]） */
+  & pre {
+    border: 0;
+    border-image: none;
+    box-shadow: none;
+    background:
+      var(--v-code-edge) 0 center / 14px 100% no-repeat,
+      linear-gradient(90deg, var(--v-gold) 0%, rgba(var(--v-optic-rgb), 0.56) 42%, rgba(var(--v-gold-rgb), 0.34) 100%) left top / 100% 1px no-repeat,
+      linear-gradient(90deg, rgba(var(--v-gold-rgb), 0.54), rgba(var(--v-optic-rgb), 0.24) 55%, transparent 94%) left bottom / 100% 1px no-repeat,
+      var(--v-code-bg);
+  }
+  & pre::before {
+    left: -2px;
+    top: -7px;
+    width: 15px;
+    height: 15px;
+    background: var(--v-gem-n) center / contain no-repeat;
+  }
+  & pre[data-lang]::after {
+    top: -12px;
+    right: 22px;
+    padding: 0 10px;
+    font: italic 600 15.5px/1.35 "Cormorant Garamond Variable", "Cormorant Garamond", var(--meryu-font-serif);
+    letter-spacing: 0.08em;
+    color: var(--v-gold-hi);
+    background: var(--v-code-bg);
+    border-left: 1px solid rgba(var(--v-gold-rgb), 0.44);
+    border-right: 1px solid rgba(var(--v-gold-rgb), 0.44);
+  }
+  & pre code.hljs {
+    padding: 20px 18px 18px 34px;
+  }
+  & pre code table.hljs-ln td.hljs-ln-numbers {
+    color: var(--v-code-ln);
+    border-right: 1px solid rgba(var(--v-silver-rgb), 0.30);
+  }
+  & pre code.has-highlights tr.highlight-line {
+    background: var(--v-code-hi-bg);
+  }
+  & pre code.has-highlights tr.highlight-line td.hljs-ln-numbers {
+    color: var(--v-gold-hi);
+    border-right: 2px solid var(--v-gold);
+  }
+  & pre tr.highlight-line:not(.highlight-line + tr) td.hljs-ln-numbers::before {
+    left: -14px;
+    background: var(--v-gold-pin);
+  }
+
+  /* M25. 星野算稿公式托匣（.math-plate） */
+  & .math-plate {
+    border: 0;
+    border-image: none;
+    box-shadow: none;
+    padding: 12px 10px 10px;
+    background:
+      linear-gradient(90deg, transparent, rgba(var(--v-gold-rgb), 0.46) 24%, rgba(var(--v-optic-rgb), 0.34) 50%, rgba(var(--v-gold-rgb), 0.46) 76%, transparent) center top / 92% 1px no-repeat,
+      linear-gradient(90deg, transparent, rgba(var(--v-gold-rgb), 0.36) 28%, rgba(var(--v-gold-rgb), 0.36) 72%, transparent) center bottom / 88% 1px no-repeat,
+      var(--v-math-wash);
+  }
+  & .math-plate .math-num {
+    color: var(--v-gold-hi);
+    font-style: italic;
+  }
+  & .math-plate .dim {
+    color: var(--v-ink-faint);
+  }
+  & .math-plate .accent {
+    color: var(--v-optic-ink);
+  }
+  & .math-plate .accent-gold {
+    color: var(--v-gold-hi);
+  }
+  & .math-plate .math-gloss {
+    border-top: 0;
+    border-image: none;
+    background: linear-gradient(90deg, transparent, rgba(var(--v-gold-rgb), 0.36) 24%, rgba(var(--v-optic-rgb), 0.28) 50%, rgba(var(--v-gold-rgb), 0.36) 76%, transparent) center top / 88% 1px no-repeat;
+    color: var(--v-ink-soft);
+  }
+
+  /* M26. 星轨引线架构图（.diagram-frame / svg.meryu-diagram） */
+  & .diagram-frame {
+    padding: 12px 10px 8px;
+    background:
+      linear-gradient(90deg, transparent, rgba(var(--v-gold-rgb), 0.34) 24%, rgba(var(--v-optic-rgb), 0.24) 50%, rgba(var(--v-gold-rgb), 0.34) 76%, transparent) center top / 92% 1px no-repeat,
+      linear-gradient(90deg, transparent, rgba(var(--v-gold-rgb), 0.28) 24%, rgba(var(--v-gold-rgb), 0.28) 76%, transparent) center bottom / 88% 1px no-repeat;
+    border: 0;
+    box-shadow: none;
+  }
+  & .meryu-diagram .diag-group {
+    fill: var(--v-diag-group);
+  }
+  & .meryu-diagram .diag-group-title {
+    fill: var(--v-gold-hi);
+  }
+  & .meryu-diagram .diag-node > rect {
+    fill: var(--v-diag-node);
+    stroke: var(--v-diag-node-stroke);
+    stroke-width: 0.75;
+  }
+  & .meryu-diagram .diag-node.is-ours > rect:first-of-type {
+    fill: var(--v-diag-ours);
+  }
+  & .meryu-diagram .diag-node.is-ours > text:first-of-type {
+    fill: var(--v-diag-ours-ink);
+  }
+  & .meryu-diagram .diag-edge {
+    stroke: var(--v-diag-edge);
+  }
+  & .meryu-diagram .diag-edge-active {
+    stroke: var(--v-diag-edge-active);
+  }
+  & .diagram-legend {
+    padding-top: 12px;
+    border-top: 0;
+    background: linear-gradient(90deg, transparent, rgba(var(--v-gold-rgb), 0.30) 20%, rgba(var(--v-gold-rgb), 0.30) 80%, transparent) center top / 90% 1px no-repeat;
+    color: var(--v-ink-soft);
+  }
+  & .diagram-legend .legend-swatch.is-ours {
+    background: var(--v-gem-n) center / contain no-repeat;
+    border: 0;
+    mask: none;
+  }
+
+  /* M17. 纵向子午线推演时间轴（.chronicle） */
+  & .chronicle {
+    gap: 16px;
+    padding: 4px 0;
+  }
+  & .chronicle::before {
+    left: 15px;
+    top: 26px;
+    bottom: 54px;
+    width: 24px;
+    opacity: 1;
+    background: var(--v-chronicle-axis) center / 24px 100% no-repeat;
+  }
+  & .chronicle::after {
+    display: none;
+  }
+  & .chronicle-item {
+    grid-template-columns: 54px minmax(0, 1fr);
+    column-gap: 20px;
+    align-items: start;
+  }
+  & .chronicle-pin {
+    border: 0;
+    outline: 0;
+    width: 54px;
+    height: 64px;
+    padding-top: 11px;
+    box-sizing: border-box;
+    background: var(--v-crest-1) center / 54px 64px no-repeat;
+    font: italic 600 17px/1 "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, serif;
+    color: var(--v-crest-1-ink);
+  }
+  & .chronicle-pin::before,
+  & .chronicle-pin::after {
+    display: none;
+  }
+  & .chronicle-item:nth-child(4n+2) .chronicle-pin {
+    background-image: var(--v-crest-2);
+    color: var(--v-crest-2-ink);
+  }
+  & .chronicle-item:nth-child(4n+3) .chronicle-pin {
+    background-image: var(--v-crest-3);
+    color: var(--v-crest-3-ink);
+  }
+  & .chronicle-item:nth-child(4n+4) .chronicle-pin {
+    background-image: var(--v-crest-4);
+    color: var(--v-crest-4-ink);
+  }
+  & .chronicle-item:is(.is-active, .current-fragment) .chronicle-pin {
+    background-image: var(--v-crest-active);
+    color: var(--v-crest-active-ink);
+    font-weight: 700;
+  }
+  & .chronicle-content {
+    padding: 6px 8px 6px 0;
+    gap: 5px;
+  }
+  & .chronicle-item.fragment .chronicle-content {
+    padding-bottom: 18px;
+  }
+  & .chronicle-item:is(.is-active, .current-fragment) .chronicle-content {
+    padding: 6px 8px 18px 0;
+    background: var(--v-chronicle-active) left bottom / min(280px, 86%) 14px no-repeat;
+  }
+  & .chronicle-title {
+    color: var(--v-ink-title);
+    font-size: 20.5px;
+    letter-spacing: 0.025em;
+  }
+  & .chronicle-item:is(.is-active, .current-fragment) .chronicle-title {
+    color: var(--v-gold-hi);
+  }
+  & .chronicle-desc {
+    color: var(--v-ink-muted);
+    font-size: 17.5px;
+    line-height: 1.52;
+  }
+  & .chronicle-item:is(.is-active, .current-fragment) .chronicle-desc {
+    color: var(--v-ink-body);
+  }
+
+  /* M27. 插画与实验图托架（figure.plate-mount / is-dual / .plate-callout） */
+  & figure.plate-mount {
+    padding: 16px 18px 12px;
+    border: 0;
+    box-shadow: none;
+    background:
+      var(--v-mini-tl) left top / 18px 18px no-repeat,
+      var(--v-mini-tr) right top / 18px 18px no-repeat,
+      var(--v-mini-bl) left bottom / 18px 18px no-repeat,
+      var(--v-mini-br) right bottom / 18px 18px no-repeat,
+      linear-gradient(90deg, rgba(var(--v-gold-rgb), 0.44), transparent 36%, transparent 64%, rgba(var(--v-gold-rgb), 0.44)) 18px 0.5px / calc(100% - 36px) 1px no-repeat,
+      linear-gradient(90deg, rgba(var(--v-gold-rgb), 0.38), transparent 36%, transparent 64%, rgba(var(--v-gold-rgb), 0.38)) 18px calc(100% - 0.5px) / calc(100% - 36px) 1px no-repeat;
+  }
+  & figure.plate-mount.is-dual {
+    padding: 14px 14px 12px;
+    background:
+      linear-gradient(90deg, transparent, rgba(var(--v-gold-rgb), 0.48) 18%, rgba(var(--v-optic-rgb), 0.34) 50%, rgba(var(--v-gold-rgb), 0.48) 82%, transparent) center top / 96% 1px no-repeat,
+      linear-gradient(90deg, transparent, rgba(var(--v-gold-rgb), 0.42) 20%, rgba(var(--v-gold-rgb), 0.42) 80%, transparent) center bottom / 92% 1px no-repeat,
+      var(--v-paper);
+  }
+  & figure.plate-mount figcaption {
+    padding-top: 22px;
+    color: var(--v-ink-muted);
+    background: var(--v-caption-rule) center top / min(420px, 100%) 16px no-repeat;
+  }
+  & .plate-pair {
+    background: linear-gradient(180deg, transparent 8%, rgba(var(--v-gold-rgb), 0.46) 32%, rgba(var(--v-optic-rgb), 0.36) 68%, transparent 92%) center center / 1px 100% no-repeat;
+  }
+  & .plate-subcap {
+    color: var(--v-ink-title);
+  }
+  & .plate-callout {
+    padding: 12px 18px 12px 34px;
+    color: var(--v-ink-body);
+    border-top: 0;
+    background:
+      linear-gradient(90deg, rgba(var(--v-gold-rgb), 0.62), rgba(var(--v-optic-rgb), 0.38) 52%, transparent 92%) left top / 100% 1px no-repeat,
+      var(--v-callout-wash);
+  }
+  & .plate-callout strong {
+    color: var(--v-gold-hi);
+  }
+  & .plate-callout::before {
+    left: 10px;
+    width: 15px;
+    height: 15px;
+    background: var(--v-gem-n) center / contain no-repeat;
+  }
+
+  /* M28. 跳转书签与页底口径栏 */
+  & a.backup-ref {
+    padding: 2px 6px 5px 2px;
+    gap: 8px;
+    color: var(--v-optic-ink);
+    background: linear-gradient(90deg, rgba(var(--v-optic-rgb), 0.68), rgba(var(--v-gold-rgb), 0.36) 64%, transparent 96%) left bottom / 100% 1px no-repeat;
+    border: 0;
+  }
+  & a.backup-ref::before {
+    width: 14px;
+    height: 14px;
+    background: var(--v-gem-n) center / contain no-repeat;
+  }
+  & a.backup-ref:hover {
+    color: var(--v-gold-hi);
+    background: linear-gradient(90deg, var(--v-gold), rgba(var(--v-optic-rgb), 0.45) 70%, transparent 98%) left bottom / 100% 1px no-repeat;
+  }
+  & .footnote-rail {
+    color: var(--v-ink-faint);
+    font-size: 14.5px;
+  }
+  & .footnote-rail::before {
+    width: min(300px, 46%);
+    background: linear-gradient(90deg, var(--v-gold), rgba(var(--v-optic-rgb), 0.44) 52%, transparent);
+  }
+
+  /* M29. 星等真值矩阵（table.star-matrix） */
+  & table.star-matrix {
+    border-top: 1.5px solid var(--v-gold);
+    border-bottom: 0;
+    background: var(--v-paper);
+  }
+  & table.star-matrix thead {
+    background:
+      linear-gradient(90deg, rgba(var(--v-gold-rgb), 0.62), rgba(var(--v-optic-rgb), 0.34) 56%, rgba(var(--v-gold-rgb), 0.56)) left 3.5px / 100% 0.8px no-repeat,
+      var(--v-thead-bg);
+  }
+  & table.star-matrix thead th {
+    color: var(--v-gold-hi);
+    font: 600 19px/1.35 var(--meryu-font-serif);
+    padding: 14px 12px 12px;
+    border-bottom: 1px solid rgba(var(--v-gold-rgb), 0.48);
+    background: none;
+  }
+  & table.star-matrix thead th:last-child {
+    color: var(--v-optic-ink);
+  }
+  & table.star-matrix tbody th {
+    color: var(--v-ink-body);
+    border-bottom: 1px solid rgba(var(--v-silver-rgb), 0.20);
+  }
+  & table.star-matrix tbody td {
+    border-bottom: 1px solid rgba(var(--v-silver-rgb), 0.20);
+  }
+  & table.star-matrix tbody tr:last-child :is(th, td) {
+    border-bottom: 1.4px solid rgba(var(--v-gold-rgb), 0.62);
+  }
+  & .star-matrix col.is-ours {
+    background: var(--v-col-ours-bg);
+  }
+  & .star-matrix caption {
+    color: var(--v-ink-muted);
+    padding-top: 14px;
+  }
+  & .star-state[aria-label="支持"] {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 0;
+    mask: none;
+    background: var(--v-star-full) center / contain no-repeat;
+  }
+  & .star-state[aria-label="部分支持"] {
+    width: 22px;
+    height: 22px;
+    margin-inline: 3px;
+    border: 0;
+    border-radius: 0;
+    mask: none;
+    background: var(--v-star-half) center / contain no-repeat;
+  }
+  & .star-state[aria-label="不支持"] {
+    width: 20px;
+    height: 20px;
+    margin-inline: 4px;
+    border: 0;
+    border-radius: 0;
+    mask: none;
+    background: var(--v-star-none) center / contain no-repeat;
+  }
+
+  /* M30. 演进撕裂双栏（.split-plate） */
+  & .split-plate {
+    background: none;
+    gap: 80px;
+    align-items: stretch;
+  }
+  & .split-plate > figure {
+    display: flex;
+    flex-direction: column;
+  }
+  & .split-plate > figure > pre {
+    flex: 1;
+  }
+  & .split-plate::before {
+    display: none;
+  }
+  & .split-plate::after {
+    width: 64px;
+    height: 100%;
+    mask: none;
+    background: var(--v-split-axis) center / 64px min(360px, 100%) no-repeat;
+  }
+  & .split-plate > figure:first-child {
+    filter: saturate(0.64) brightness(0.96);
+  }
+  & .split-plate figcaption {
+    color: var(--v-ink-body);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    background: linear-gradient(90deg, rgba(var(--v-seal-rgb), 0.56), transparent 86%) left bottom / 100% 1px no-repeat;
+  }
+  & .split-plate figcaption em {
+    color: var(--v-seal-hi);
+  }
+  & .split-plate > figure:last-child figcaption {
+    color: var(--v-ink-title);
+    background: linear-gradient(90deg, var(--v-gold), rgba(var(--v-optic-rgb), 0.52) 56%, transparent 94%) left bottom / 100% 1px no-repeat;
+  }
+  & .split-plate > figure:last-child figcaption em {
+    color: var(--v-gold-hi);
+  }
+
+  /* M31. 文献星签脚注条（aside.citation-ribbon） */
+  & .citation-ribbon {
+    padding-top: 18px;
+    background: var(--v-citation-rule) left top / min(420px, 68%) 12px no-repeat;
+  }
+  & .citation-ribbon cite {
+    padding-left: 20px;
+    background: var(--v-gem-n) left 0.34em / 13px 13px no-repeat;
+    color: var(--v-ink-muted);
+  }
+  & .citation-ribbon em {
+    color: var(--v-gold-hi);
+  }
+
+  /* M02. 页脚视觉：干爽 1px 古金星菱导丝 */
+  & .meryu-footer :is(.meryu-footer-deck, .meryu-footer-chapter, .meryu-page-prefix, .meryu-page-total) {
+    color: var(--v-ink-faint);
+    font-size: 15.5px;
+    letter-spacing: 0.03em;
+  }
+  & .meryu-footer-sep {
+    background: var(--v-gold);
+  }
+  & .meryu-page-num {
+    font-family: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--v-gold-hi);
+  }
+  & .meryu-footer-rail {
+    height: 14px;
+    background:
+      var(--v-footer-tip) right center / 180px 14px no-repeat,
+      linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(var(--v-optic-rgb), 0.28) 24%,
+        rgba(var(--v-gold-rgb), 0.58) calc(100% - 178px),
+        rgba(var(--v-gold-rgb), 0.68) 100%
+      ) left 6.5px / calc(100% - 176px) 1px no-repeat;
+  }
+}

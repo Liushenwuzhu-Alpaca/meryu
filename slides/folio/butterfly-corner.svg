@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title>蝶仪 · 页角</title>
+<path d="M14 47V14H47M22 14V18M14 22H18" stroke="#8eabc9" stroke-width="1.1" opacity="0.85"/>
+<path d="M13 67V121M69 11H125" stroke="#8eabc9" stroke-width="0.9" opacity="0.62"/>
+<g transform="translate(33 35) rotate(-43)">
+<circle cx="0" cy="0" r="6" stroke="#e2b268" stroke-width="1.2"/>
+<path d="M0 -18V-7M0 7V13L-2 16L0 20L2 16L0 13" stroke="#e2b268" stroke-width="1.3" opacity="1"/>
+<path d="M0 -3L2 0L0 3L-2 0Z" stroke="#a9eef4" stroke-width="1.1" opacity="1"/>
+</g>
+<path d="M29 42C6 67 28 91 12 142Q35 131 39 95Q45 63 33 43M37 62Q55 66 52 90Q58 87 62 83Q60 102 40 108L37 106" stroke="#c9dfef" stroke-width="1.85" opacity="1"/>
+<path d="M32 46C29 82 39 102 16 136M29 81Q19 98 33 112M31 64L20 82M32 92L39 79M33 104L38 101M39 74L50 83M40 98Q48 90 47 75" stroke="#c9dfef" stroke-width="1.2" opacity="1"/>
+<path d="M39 30Q75 10 137 19Q121 50 80 55Q55 58 41 36M42 32L140 17M54 46Q91 61 131 24M78 24Q88 39 80 54M55 29Q64 37 63 44" stroke="#e2b268" stroke-width="1.5" opacity="1"/>
+<circle cx="140" cy="17" r="2" stroke="#e2b268" stroke-width="1.2"/>
+<path d="M57 32L69 40L89 33L107 34" stroke="#8eabc9" stroke-width="1" opacity="1"/>
+<circle cx="69" cy="40" r="2" stroke="#a9eef4" stroke-width="1.2"/>
+<circle cx="89" cy="33" r="1.6" stroke="#a9eef4" stroke-width="1.2"/>
+<g transform="translate(75 19.352) rotate(-9.450000000000001)">
+<path d="M0 0v5" stroke="#e2b268" stroke-width="1" opacity="1"/>
+</g>
+<g transform="translate(79 18.728) rotate(-8.100000000000001)">
+<path d="M0 0v3" stroke="#e2b268" stroke-width="1" opacity="1"/>
+</g>
+<g transform="translate(83 18.2) rotate(-6.75)">
+<path d="M0 0v3" stroke="#e2b268" stroke-width="1" opacity="1"/>
+</g>
+<g transform="translate(87 17.768) rotate(-5.4)">
+<path d="M0 0v3" stroke="#e2b268" stroke-width="1" opacity="1"/>
+</g>
+<g transform="translate(91 17.432) rotate(-4.050000000000001)">
+<path d="M0 0v7" stroke="#e2b268" stroke-width="1" opacity="1"/>
+</g>
+<g transform="translate(95 17.192) rotate(-2.7)">
+<path d="M0 0v3" stroke="#e2b268" stroke-width="1" opacity="1"/>
+</g>
+<g transform="translate(99 17.048) rotate(-1.35)">
+<path d="M0 0v3" stroke="#e2b268" stroke-width="1" opacity="1"/>
+</g>
+<g transform="translate(103 17) rotate(0)">
+<path d="M0 0v3" stroke="#e2b268" stroke-width="1" opacity="1"/>
+</g>
+<g transform="translate(107 17.048) rotate(1.35)">
+<path d="M0 0v7" stroke="#e2b268" stroke-width="1" opacity="1"/>
+</g>
+<g transform="translate(111 17.192) rotate(2.7)">
+<path d="M0 0v3" stroke="#e2b268" stroke-width="1" opacity="1"/>
+</g>
+<g transform="translate(115 17.432) rotate(4.050000000000001)">
+<path d="M0 0v3" stroke="#e2b268" stroke-width="1" opacity="1"/>
+</g>
+<g transform="translate(119 17.768) rotate(5.4)">
+<path d="M0 0v3" stroke="#e2b268" stroke-width="1" opacity="1"/>
+</g>
+<g transform="translate(123 18.2) rotate(6.75)">
+<path d="M0 0v7" stroke="#e2b268" stroke-width="1" opacity="1"/>
+</g>
+</svg>

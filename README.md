@@ -33,7 +33,7 @@ From the repository root, use Python 3.12+ (`python`, `python3`, or `py -3`):
 
 I’ve collected my notes on illustration and interface design in two Skills: [Stellar Light](.agents/skills/stellar-light/SKILL.md) and [Meryu Aesthetic](.agents/skills/meryu-aesthetic/SKILL.md). The collection includes 18 original SVG illustrations.
 
-[Selected artwork](.agents/skills/stellar-light/references/stellar-common.md#核心参考) · [Artist profile](art-profile/)
+[Selected artwork](.agents/skills/stellar-light/references/stellar-common.md#核心参考) · [Artist profile](art-profile/) · [Meryu Slides — Reveal.js theme and templates](slides/)
 
 ---
 

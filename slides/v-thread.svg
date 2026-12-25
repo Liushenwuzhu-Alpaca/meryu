@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 56" preserveAspectRatio="xMidYMid meet" fill="none"><defs>
+    <linearGradient id="thMain" x1="18" y1="28" x2="542" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7d78c8" stop-opacity="0"/>
+      <stop offset=".16" stop-color="#7d78c8" stop-opacity=".86"/>
+      <stop offset=".42" stop-color="#34b8ba" stop-opacity=".95"/>
+      <stop offset=".68" stop-color="#86ded8" stop-opacity=".90"/>
+      <stop offset=".86" stop-color="#e5c17b" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#e5c17b" stop-opacity="0"/>
+    </linearGradient>
+    </defs><path d="M18 28 Q154 14 280 28 Q406 42 542 28 Q406 39 280 26.5 Q154 17 18 28 Z" fill="url(#thMain)" opacity=".90"/><path d="M42.0 28 Q154 18 280 28 T518.0 28" stroke="url(#thMain)" stroke-width="0.7" stroke-linecap="round" opacity="0.4"/><path d="M34.8 28 Q154 22.5 280 28 T525.2 28" stroke="url(#thMain)" stroke-width="1.1" stroke-linecap="round" opacity="0.7"/><path d="M33.2 28 Q154 32.5 280 28 T526.8 28" stroke="url(#thMain)" stroke-width="1.1" stroke-linecap="round" opacity="0.7"/><path d="M40.4 28 Q154 37 280 28 T519.6 28" stroke="url(#thMain)" stroke-width="0.7" stroke-linecap="round" opacity="0.4"/><path d="M280 12 Q284.5 23 295 28 Q284.5 33 280 44 Q275.5 33 265 28 Q275.5 23 280 12 Z" fill="#081122" stroke="#f8e4b6" stroke-width="1.10"/><path d="M280 16Q281.1 26.9 286.8 28Q281.1 29.1 280 40Q278.9 29.1 273.2 28Q278.9 26.9 280 16Z" fill="#f8e4b6" opacity="1"/><circle cx="280" cy="28" r="2.2" fill="#ffffff"/><path d="M174 19.8Q174.4 23.6 176.5 24Q174.4 24.4 174 28.2Q173.6 24.4 171.5 24Q173.6 23.6 174 19.8Z" fill="#86ded8" opacity="0.9"/><path d="M386 27.8Q386.4 31.6 388.5 32Q386.4 32.4 386 36.2Q385.6 32.4 383.5 32Q385.6 31.6 386 27.8Z" fill="#e5c17b" opacity="0.9"/></svg>

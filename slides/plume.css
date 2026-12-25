@@ -1,0 +1,38 @@
+/* 羽茎：主标题与列表用同一根中脉，分枝只在近看时显露 */
+.reveal .slides section:not([data-variant])>h2:first-of-type {letter-spacing:.018em;line-break:strict}
+.reveal .slides :is(h3,.plaque h3,.diptych-title,.chronicle-title){text-wrap:balance;line-break:strict}
+.reveal .slides :is(li,p,.takeaway){text-wrap:pretty;line-break:strict}
+.reveal .slides ul:not(ul ul)>li::before {width:22px;height:16px;left:-2px;top:.42em;background:var(--meryu-line);mask:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'><path d='M1 15Q9 7 22 1Q14 7 1 15M4 10Q6 2 22 1L11 5L8 5L9 6ZM6 13Q14 12 20 4L15 7L13 10L13 8Z'/></svg>") center/contain no-repeat}
+.reveal .slides .plaque-seal ul>li::before {background:var(--meryu-seal)}
+.plaque:has(+.plaque),.plaque+.plaque{padding:10px 16px 14px 54px;background-size:151px 130px}
+.reveal .slides .plaque h3 {letter-spacing:.044em;margin-bottom:9px}
+.reveal .slides blockquote cite {font-size:18px;color:var(--meryu-ink-soft);font-style:normal}
+.reveal .slides blockquote:has(cite)::after {opacity:.55}
+.reveal .slides .takeaway {font-size:22px;line-height:1.43}
+.reveal .slides .takeaway::after {opacity:.6}
+/* 经线上的分度指针：开口双弧与切线 */
+.orbit-steps,.chronicle {--needle:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path fill='none' stroke='black' stroke-width='1.25' d='M9 35A23 23 0 0 1 43 12M55 29A23 23 0 0 1 21 52M13 21l-5 -3M19 14l-3 -4M45 50l3 4M51 43l5 3'/><path d='M32 0L34 9L32 16L30 9ZM32 64L30 55L32 49L34 55Z'/></svg>")}
+.orbit-steps .orbit-node,.chronicle .chronicle-pin {font-size:18px;color:var(--meryu-ink);border-color:color-mix(in srgb,var(--meryu-line) 50%,transparent)}
+.orbit-steps .orbit-node::before,.chronicle .chronicle-pin::before {content:'';position:absolute;inset:-12px;background:var(--meryu-line);mask:var(--needle) center/contain no-repeat}
+.chronicle .chronicle-pin::before{transform:rotate(90deg)}
+.orbit-steps .orbit-step{padding-inline:13px 3px}
+.orbit-step span:not(.orbit-node), .chronicle .chronicle-desc {color:var(--meryu-ink-soft);font-size:18px;text-wrap:balance;line-height:1.45}
+.orbit-steps .orbit-step strong{font-size:23px;margin-top:5px;text-wrap:balance}
+.orbit-steps:has(>:nth-child(5)){gap:8px}
+.orbit-steps:has(>:nth-child(5)) strong{font-size:20px}
+.orbit-steps:has(>:nth-child(5)) span:not(.orbit-node){font-size:17px}
+.diptych .diptych-pane{min-width:0}.diptych .diptych-label {font-size:17px;letter-spacing:.1em}
+.diptych .diptych-axis{opacity:.76}
+.theorem .theorem-note {font-size:18px;color:var(--meryu-ink-soft);line-height:1.5}
+.theorem .theorem-title {letter-spacing:.025em;text-wrap:balance}
+/* 图面横纵刻线：保持原有十字原点 */
+.quadrant-stage::before{display:block;content:'';position:absolute;inset:0;pointer-events:none;--axis:color-mix(in srgb,var(--meryu-ink-soft) 64%,transparent);background:linear-gradient(90deg,transparent,var(--axis) 10% 90%,transparent) center/96% 1.4px no-repeat, linear-gradient(transparent,var(--axis) 12% 88%,transparent) center/1.4px 95% no-repeat,repeating-linear-gradient(90deg,var(--axis) 0 1px,transparent 1px 5%) center/90% 6px no-repeat}
+.quadrant-stage :is(.quadrant-axis-x,.quadrant-axis-y,.quadrant-zone,.quadrant-tag){font-size:18px;color:var(--meryu-ink);font-style:normal}
+.quadrant-stage .quadrant-zone.is-tr{color:var(--meryu-optic-ink)}
+.dial-stat .dial-delta{font:500 17px/1.4 var(--meryu-font-serif);text-wrap:balance}
+.dial-stat .dial-label{color:var(--meryu-ink);letter-spacing:.03em}
+.dial-stat .dial-unit{font-size:21px;white-space:nowrap;letter-spacing:0}
+.dial-stat .dial-value{font-variant-numeric:lining-nums tabular-nums}
+.reveal .slides .takeaway {text-wrap:balance;font-size:21px}
+.chronicle .chronicle-item {column-gap:26px}
+:is(.chronicle-item,.orbit-step):is(.is-active,.current-fragment) :is(.chronicle-pin,.orbit-node)::before {background:var(--meryu-optic-ink)}

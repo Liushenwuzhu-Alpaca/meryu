@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>长序列注意力在线分块校准 · 访存与数值观测报告</title>
+    <link rel="icon" href="../antigravity/assets/logo.svg">
+    <link rel="stylesheet" href="./vendor/reveal/dist/reset.css">
+    <link rel="stylesheet" href="./vendor/reveal/dist/reveal.css">
+    <link rel="stylesheet" href="./meryu.css">
+</head>
+<body>
+    <nav class="meryu-lab-pill" data-meryu-pill aria-label="演示视图切换">
+        <a href="./starter.html">起步母版</a>
+        <a href="./components.html">模块总览</a>
+        <div class="meryu-seg" role="radiogroup" aria-label="昼夜模式">
+            <label><input type="radio" name="meryu-mode" value="dark" checked>夜色</label>
+            <label><input type="radio" name="meryu-mode" value="light">昼色</label>
+        </div>
+        <select data-action="select-suite" aria-label="博物志纹样">
+            <option value="">场景专属插画（默认）</option>
+            <option value="celestial-vault">悬穹星录（内置三尺度）</option>
+            <option value="butterfly">蝶仪</option>
+            <option value="booktide">书中潮</option>
+            <option value="phonobloom">花间留声</option>
+            <option value="whaleship">浮鲸夜航</option>
+            <option value="none">撤去插画看底板</option>
+        </select>
+        <a href="?print-pdf" data-action="print-pdf" target="_blank" rel="noopener">打印视图</a>
+    </nav>
+
+    <div class="reveal" data-deck-title="长序列注意力在线分块校准">
+        <div class="slides">
+
+            <!-- Plate I · 星图扉页 -->
+            <section data-variant="cover">
+                <div class="meryu-cover-top">
+                    <div data-meryu-brand></div>
+                </div>
+
+                <div class="meryu-cover-main">
+                    <h1>长序列注意力在线分块校准</h1>
+                    <p class="meryu-cover-subtitle">
+                        面向 32K 至 128K 上下文的片上流式归约、误差上界推导与单卡实测报告
+                    </p>
+                </div>
+
+                <div class="meryu-cover-bottom">
+                    <span>系统与推理架构组 · 2026 年观测报告（按 M 键切换昼夜）</span>
+                    <span class="meryu-epigraph">lLYNkAkE Ameryu_lyuma ess olo/.</span>
+                </div>
+            </section>
+
+            <!-- Plate II · 报告目录 -->
+            <section data-variant="toc">
+                <h2>观测目录</h2>
+                <div class="toc-grid">
+                    <ol class="toc-list">
+                        <li class="toc-item is-active">
+                            <span class="toc-num">I</span>
+                            <div class="toc-body">
+                                <div class="toc-title" data-plates="图版 III - VII">问题根源与在线分块原理</div>
+                                <div class="toc-desc">剖析标准两趟归约的显存带宽瓶颈，给出单趟流式重标定流程与数值误差界。</div>
+                            </div>
+                        </li>
+                        <li class="toc-item">
+                            <span class="toc-num">II</span>
+                            <div class="toc-body">
+                                <div class="toc-title" data-plates="图版 VIII - XI">核函数流水线与定量评估</div>
+                                <div class="toc-desc">展示双缓冲片上数据流、十二行核心归约实现，以及 4K 至 128K 实测吞吐与显存数据。</div>
+                            </div>
+                        </li>
+                        <li class="toc-item is-dim">
+                            <span class="toc-num">III</span>
+                            <div class="toc-body">
+                                <div class="toc-title" data-plates="图版 XII - XIV">实验归档规范与部署清单</div>
+                                <div class="toc-desc">说明长周期基准留档方式、纯文本配置核对表及附录中的证明与消融矩阵。</div>
+                            </div>
+                        </li>
+                    </ol>
+                    <div data-toc-folio="toc-meridian"></div>
+                </div>
+            </section>
+
+            <!-- Plate III · 第一章斜切扉页 -->
+            <section data-variant="section">
+                <div class="meryu-section-left">
+                    <div class="meryu-section-num">I</div>
+                    <div data-section-folio="section-crest"></div>
+                </div>
+                <div class="meryu-section-right">
+                    <h2>问题根源与在线分块原理</h2>
+                    <p>
+                        长序列自注意力的主要开销并不在乘加运算，而在中间概率矩阵反复穿越高带宽显存。本章梳理这一访存失衡并给出片上单趟归约的数学依据。
+                    </p>
+                </div>
+            </section>
+
+            <!-- Plate IV · 动机与相关工作对比 -->
+            <section>
+                <h2>两趟归约受困于显存带宽，在线分块将中间矩阵留在片上</h2>
+
+                <div class="diptych" style="margin-bottom: 16px;">
+                    <div class="diptych-pane is-prior">
+                        <div class="diptych-head">
+                            <span class="diptych-label">已有瓶颈</span>
+                            <h3 class="diptych-title">全局分数矩阵反复写回显存</h3>
+                        </div>
+                        <ul>
+                            <li>标准实现需先把 <code>N x N</code> 得分矩阵落盘，再读回计算归一化权重，32K 序列在 80 GB 显卡上直接溢出。</li>
+                            <li>梯度检查点虽把显存压至 31.4 GB，但反向重算导致单卡 A100 吞吐停留在 74.2 TFLOP/s。</li>
+                        </ul>
+                    </div>
+
+                    <div class="diptych-axis" aria-hidden="true"></div>
+
+                    <div class="diptych-pane is-ours">
+                        <div class="diptych-head">
+                            <span class="diptych-label">本文方案</span>
+                            <h3 class="diptych-title">片上分块单趟流式校准</h3>
+                        </div>
+                        <ul>
+                            <li>沿键值维切分为 <code>64</code> 长度分块，在片上 SRAM 内即时更新局部最大值与缩放分母，零全局概率矩阵落盘。</li>
+                            <li>单卡 A100 实测吞吐升至 178.9 TFLOP/s（较检查点基线提升 2.41×），显存降至 11.3 GB。</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="quadrant">
+                    <div class="quadrant-stage" style="height: 318px;" aria-label="长序列注意力设计空间定位图">
+                        <div class="quadrant-axis-x">片上复用率与实测吞吐（高）</div>
+                        <div class="quadrant-axis-y">数值精确度（高）</div>
+
+                        <div class="quadrant-zone is-tl">高精度 · 访存受限</div>
+                        <div class="quadrant-zone is-tr">高精度 · 算力充分释放</div>
+                        <div class="quadrant-zone is-bl">近似损失 · 带宽受限</div>
+                        <div class="quadrant-zone is-br">高吞吐 · 存在近似偏差</div>
+
+                        <div class="quadrant-point" style="--x: 18%; --y: 82%;">
+                            <span class="quadrant-dot"></span>
+                            <span class="quadrant-tag">标准两趟实现</span>
+                        </div>
+                        <div class="quadrant-point" style="--x: 42%; --y: 78%;">
+                            <span class="quadrant-dot"></span>
+                            <span class="quadrant-tag">梯度检查点</span>
+                        </div>
+                        <div class="quadrant-point" style="--x: 74%; --y: 34%;">
+                            <span class="quadrant-dot"></span>
+                            <span class="quadrant-tag">稀疏滑窗近似</span>
+                        </div>
+                        <div class="quadrant-point is-ours" style="--x: 84%; --y: 80%;">
+                            <span class="quadrant-dot"></span>
+                            <span class="quadrant-tag">在线分块校准</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footnote-rail">
+                    对比口径：单卡 NVIDIA A100 80 GB SXM4，BF16 输入与 FP32 累加，序列长度 32K，批大小 4，头维度 128。
+                </div>
+            </section>
+
+            <!-- Plate V · 流式管线与约束边界 -->
+            <section id="slide-pipeline">
+                <h2>单趟流式归约按四步推进，同时严守片上容量边界</h2>
+
+                <div class="orbit-steps" aria-label="在线分块校准四步流程">
+                    <div class="orbit-step fragment" data-fragment-index="0">
+                        <span class="orbit-node">I</span>
+                        <strong>键值分块载入</strong>
+                        <span>按 64 列切块预取至片上缓存</span>
+                    </div>
+                    <div class="orbit-step fragment" data-fragment-index="1">
+                        <span class="orbit-node">II</span>
+                        <strong>局部极值校准</strong>
+                        <span>即时合并新旧最大值避免溢出</span>
+                    </div>
+                    <div class="orbit-step fragment" data-fragment-index="2">
+                        <span class="orbit-node">III</span>
+                        <strong>累加器重标定</strong>
+                        <span>单次指数缩放修正历史输出</span>
+                    </div>
+                    <div class="orbit-step fragment" data-fragment-index="3">
+                        <span class="orbit-node">IV</span>
+                        <strong>终态写回显存</strong>
+                        <span>扫描完毕后仅执行一次归一化</span>
+                    </div>
+                </div>
+
+                <div class="cols-major">
+                    <div class="stack-v">
+                        <ul>
+                            <li><strong>访存与算力解耦</strong>：将原本需要两次全序列扫描的归一化运算压缩进单次分块循环内：
+                                <ul>
+                                    <li>外循环常驻查询块 <code>Q_i</code>，内循环流式滑过键值块 <code>K_j</code> 与 <code>V_j</code>；</li>
+                                    <li>仅写出最终输出与每行对数和，反向传播时按块重建权重而不存储全局矩阵。</li>
+                                </ul>
+                            </li>
+                            <li>现场复核时可按 <kbd>M</kbd> 切换昼夜观察曲线对比，按 <kbd>O</kbd> 浏览整套图版缩略图，按 <kbd>S</kbd> 调出讲者备注。</li>
+                        </ul>
+
+                        <blockquote>
+                            <p>在现代加速器上，减少一次高带宽显存往返所换回的时间，往往足以覆盖数倍的片上浮点重算。</p>
+                            <cite>分块归约核函数设计手记 · 访存屋顶线测算</cite>
+                        </blockquote>
+                    </div>
+
+                    <div class="stack-v">
+                        <div class="plaque">
+                            <h3>核心不变量</h3>
+                            <p>任意时刻片上 SRAM 仅保留单个 <code>64 x 64</code> 分数块与行级状态向量，<code>N x N</code> 中间概率矩阵永不写入 HBM。</p>
+                        </div>
+
+                        <div class="plaque plaque-seal">
+                            <h3>适用边界与退化条件</h3>
+                            <p>当单头维度超过 <code>256</code> 或存在不规则稀疏掩码时，共享内存占用逼近硬件上限，需自动退回 <code>32</code> 列半块调度。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Plate VI · 形式化误差界与展开步骤 -->
+            <section id="slide-theorem">
+                <h2>递推重标定保持数值等价，三步展开即可消除全局扫描</h2>
+
+                <div class="cols-major">
+                    <div class="stack-v">
+                        <div class="theorem">
+                            <span class="theorem-badge">命题 I</span>
+                            <h3 class="theorem-title">在线归一化累加器的有限精度等价界</h3>
+                            <div class="theorem-body">
+                                <p>
+                                    设查询行与键值块按列划分为有序块集合，采用 BF16 乘加配合 FP32 累加器维护局部极值与缩放分母。当按递推式同步更新历史统计量时，单趟结果与双趟精确参考值保持一致：
+                                </p>
+                            </div>
+                            <div class="math-plate">
+                                <div class="math-plate-stage">
+                                    <div class="math-plate-expr">
+                                        $$\ell^{(j)} = \htmlClass{dim}{\ell^{(j-1)}} \cdot \htmlClass{accent}{e^{m^{(j-1)} - m^{(j)}}} + \sum_{i \in B^{(j)}} e^{x_i - \htmlClass{accent-gold}{m^{(j)}}}$$
+                                    </div>
+                                    <span class="math-num">（式 I）</span>
+                                </div>
+                                <div class="math-gloss">
+                                    <span class="math-gloss-item dim"><span class="math-gloss-dot"></span>历史分块累加分母</span>
+                                    <span class="math-gloss-item accent"><span class="math-gloss-dot"></span>单步指数重标定衰减因子</span>
+                                    <span class="math-gloss-item accent-gold"><span class="math-gloss-dot"></span>合并后当前全局行极值</span>
+                                </div>
+                            </div>
+                            <div class="theorem-note">
+                                在 32K 序列、头维度 128、块大小 64 条件下，相对 FP64 参考值的最大误差实测为 1.4e-4，严格低于 1.8e-4 的理论紧界。
+                            </div>
+                        </div>
+
+                        <div>
+                            <a class="backup-ref" href="#/backup-proof">附录 B1 · 误差证明</a>
+                        </div>
+                    </div>
+
+                    <div class="chronicle" aria-label="单块递推三步展开">
+                        <div class="chronicle-item fragment" data-fragment-index="0">
+                            <span class="chronicle-pin">I</span>
+                            <div class="chronicle-content">
+                                <div class="chronicle-title">计算当前块得分与局部极值</div>
+                                <div class="chronicle-desc">对载入的键值分块执行矩阵乘并求出行内最大值，避免直接求指数触发浮点上溢。</div>
+                            </div>
+                        </div>
+
+                        <div class="chronicle-item fragment" data-fragment-index="1">
+                            <span class="chronicle-pin">II</span>
+                            <div class="chronicle-content">
+                                <div class="chronicle-title">同步重标定历史分母与输出</div>
+                                <div class="chronicle-desc">取新旧最大值的较大者作为统一基准，以单一衰减因子将历史累加器平滑折算到当前尺度。</div>
+                            </div>
+                        </div>
+
+                        <div class="chronicle-item fragment" data-fragment-index="2">
+                            <span class="chronicle-pin">III</span>
+                            <div class="chronicle-content">
+                                <div class="chronicle-title">累加新块贡献并推进指针</div>
+                                <div class="chronicle-desc">叠加当前块加权值后释放该块缓存；全部分块结束后仅在写回前执行一次除法归一化。</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <aside class="citation-ribbon" aria-label="参考文献">
+                    <cite>Milakov &amp; Gimelshein, <em>arXiv 2018</em> · Online normalizer calculation for softmax</cite>
+                    <cite>Dao et al., <em>NeurIPS 2022</em> · FlashAttention: Fast and memory-efficient exact attention</cite>
+                </aside>
+            </section>
+
+            <!-- Plate VII · 中场单句核心收束 -->
+            <section data-variant="focus">
+                <div class="focus-wrap">
+                    <div class="focus-eyebrow">阶段小结</div>
+                    <p class="focus-quote">
+                        省去一次全局显存往返并不以牺牲数值精度为代价，关键在于把指数缩放前移到片上累加器。
+                    </p>
+                    <p class="focus-sub">
+                        单趟分块归约把 32K 序列的注意力显存复杂度由二次降为线性，接下来考察双缓冲核函数的流水实现与实测收益。
+                    </p>
+                </div>
+            </section>
+
+            <!-- Plate VIII · 第二章斜切扉页 -->
+            <section data-variant="section">
+                <div class="meryu-section-left">
+                    <div class="meryu-section-num">II</div>
+                    <div data-section-folio="section-crest"></div>
+                </div>
+                <div class="meryu-section-right">
+                    <h2>核函数流水线与定量评估</h2>
+                    <p>
+                        展示改造前后的核函数片上数据流与精简参考实现，并在单卡 A100 80 GB 上汇报 4K 至 128K 序列的实测吞吐、显存与消融结果。
+                    </p>
+                </div>
+            </section>
+
+            <!-- Plate IX · 架构图与核心代码 -->
+            <section id="slide-kernel">
+                <h2>双缓冲流水掩盖访存延迟，核心校准循环仅占十二行</h2>
+
+                <div class="cols-2">
+                    <div class="diagram-frame">
+                        <svg class="meryu-diagram" viewBox="0 0 680 390" role="img" aria-label="双缓冲片上分块校准核函数星轨引线图">
+                            <defs>
+                                <path id="idxDiagStar" d="M0 -8.5Q.45 -.48 5.6 0Q.45 .48 0 8.5Q-.45 .48 -5.6 0Q-.45 -.48 0 -8.5Z"/>
+                                <marker id="meryuArrowMuted" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+                                    <path d="M1.8 2 L8.2 5 L1.8 8" fill="none" stroke="var(--meryu-silver)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                </marker>
+                                <marker id="meryuArrowActive" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.6" markerHeight="6.6" orient="auto">
+                                    <path d="M1.8 1.8 L8.5 5 L1.8 8.2" fill="none" stroke="var(--meryu-optic-ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                                </marker>
+                            </defs>
+
+                            <!-- 片上 SRAM 天球断弧归约域（零多边形机甲舱） -->
+                            <ellipse class="diag-group" cx="348" cy="198" rx="154" ry="164"/>
+                            <path d="M236 48 A162 172 0 0 0 236 348 M460 48 A162 172 0 0 1 460 348" fill="none" stroke="var(--meryu-silver)" stroke-opacity="0.38" stroke-width="1" stroke-linecap="round"/>
+                            <path d="M470 92 A152 160 0 0 1 480 258" fill="none" stroke="var(--meryu-gold-pin)" stroke-opacity="0.48" stroke-width="0.9" stroke-linecap="round"/>
+                            <path d="M474 112L480 110M482 142L487 141M485 174L492 174M483 206L488 207M477 238L483 240" stroke="var(--meryu-gold-pin)" stroke-opacity="0.46" stroke-width="0.8" stroke-linecap="round"/>
+                            <path d="M214 268 Q348 216 484 120" fill="none" stroke="var(--meryu-gold-pin)" stroke-opacity="0.18" stroke-width="0.85" stroke-dasharray="9 5 1.5 5"/>
+                            <text class="diag-group-title" x="348" y="46" text-anchor="middle">片上 SRAM 双缓冲归约域</text>
+
+                            <!-- 左侧 HBM 细引线与空心银星环（沿用） -->
+                            <g class="diag-node is-muted">
+                                <text x="132" y="100" text-anchor="end">HBM 读取 Q</text>
+                                <text class="diag-label" x="132" y="123" text-anchor="end">常驻寄存器块</text>
+                                <line x1="18" y1="108" x2="140" y2="108" stroke="var(--meryu-silver-soft)" stroke-opacity="0.44" stroke-width="0.9"/>
+                                <circle cx="144" cy="108" r="3.8" fill="var(--meryu-paper)" stroke="var(--meryu-silver)" stroke-width="1.2"/>
+                            </g>
+                            <g class="diag-node is-muted">
+                                <text x="132" y="248" text-anchor="end">HBM 预取 K / V</text>
+                                <text class="diag-label" x="132" y="271" text-anchor="end">异步双缓冲队列</text>
+                                <line x1="18" y1="256" x2="140" y2="256" stroke="var(--meryu-silver-soft)" stroke-opacity="0.44" stroke-width="0.9"/>
+                                <circle cx="144" cy="256" r="3.8" fill="var(--meryu-paper)" stroke="var(--meryu-silver)" stroke-width="1.2"/>
+                            </g>
+
+                            <!-- 片上核心算子无框签叶与叶签底笔 -->
+                            <g class="fragment" data-fragment-index="0">
+                                <g class="diag-node">
+                                    <rect x="228" y="78" width="240" height="56" rx="2"/>
+                                    <path d="M236 134 Q348 133 460 134" fill="none" stroke="var(--meryu-silver-soft)" stroke-opacity="0.44" stroke-width="0.9"/>
+                                    <text x="348" y="102" text-anchor="middle">分块点积 S_ij = Q_i K_j^T</text>
+                                    <text class="diag-label" x="348" y="122" text-anchor="middle">64 x 64 局部块 · 不落盘</text>
+                                    <circle cx="228" cy="106" r="3.4" fill="var(--meryu-paper)" stroke="var(--meryu-silver)" stroke-width="1.15"/>
+                                </g>
+                                <path class="diag-edge" d="M148 108 C178 108, 196 106, 221 106" marker-end="url(#meryuArrowMuted)"/>
+                                <path class="diag-edge" d="M148 253 C190 246, 182 114, 221 114" marker-end="url(#meryuArrowMuted)"/>
+                            </g>
+                            <g class="fragment" data-fragment-index="1">
+                                <g class="diag-node is-ours">
+                                    <rect x="224" y="170" width="248" height="64" rx="2"/>
+                                    <path d="M226 234Q260 232.2 348 233.3L470 233.9L342 234.5Q258 234.2 226 234Z"/>
+                                    <text x="348" y="196" text-anchor="middle">在线极值与分母重标定</text>
+                                    <text class="diag-label" x="348" y="218" text-anchor="middle">m_new = max(m, rowmax) · alpha 缩放</text>
+                                </g>
+                                <g class="diag-node is-ours">
+                                    <rect x="224" y="270" width="248" height="64" rx="2"/>
+                                    <path d="M226 334Q260 332.2 348 333.3L470 333.9L342 334.5Q258 334.2 226 334Z"/>
+                                    <text x="348" y="296" text-anchor="middle">FP32 累加器流式更新</text>
+                                    <text class="diag-label" x="348" y="318" text-anchor="middle">acc = acc * alpha + P_ij V_j</text>
+                                </g>
+                                <path class="diag-edge" d="M148 259 C180 264, 192 302, 220 302" marker-end="url(#meryuArrowMuted)"/>
+                                <path class="diag-edge-active" d="M348 134 V160" marker-end="url(#meryuArrowActive)"/>
+                                <path class="diag-edge-active" d="M348 234 V260" marker-end="url(#meryuArrowActive)"/>
+                                <path d="M354.5 164.5 A7.4 7.4 0 1 0 354.5 175.5" fill="none" stroke="var(--meryu-gold-pin)" stroke-opacity="0.76" stroke-width="0.9"/>
+                                <use href="#idxDiagStar" x="348" y="170" fill="var(--meryu-gold-pin)"/>
+                                <circle cx="348" cy="170" r="1.15" fill="var(--meryu-optic)"/>
+                                <use href="#idxDiagStar" x="348" y="270" fill="var(--meryu-gold-pin)"/>
+                                <circle cx="348" cy="270" r="1.15" fill="var(--meryu-optic)"/>
+                            </g>
+                            <!-- 右侧 HBM 写回引线与空心银星环（沿用） -->
+                            <g class="fragment" data-fragment-index="2">
+                                <g class="diag-node is-muted">
+                                    <circle cx="548" cy="302" r="3.8" fill="var(--meryu-paper)" stroke="var(--meryu-silver)" stroke-width="1.2"/>
+                                    <line x1="552" y1="302" x2="664" y2="302" stroke="var(--meryu-silver-soft)" stroke-opacity="0.44" stroke-width="0.9"/>
+                                    <text x="560" y="294" text-anchor="start">写回输出 O</text>
+                                    <text class="diag-label" x="560" y="317" text-anchor="start">终态单次归一化</text>
+                                </g>
+                                <path class="diag-edge-active" d="M478 302 H540" marker-end="url(#meryuArrowActive)"/>
+                                <use href="#idxDiagStar" x="472" y="302" fill="var(--meryu-gold-pin)"/>
+                                <circle cx="472" cy="302" r="1.15" fill="var(--meryu-optic)"/>
+                            </g>
+                        </svg>
+
+                        <div class="diagram-legend">
+                            <span class="legend-item"><span class="legend-swatch is-muted"></span>沿用外部访存通路</span>
+                            <span class="legend-item"><span class="legend-swatch is-ours"></span>新增片上校准算子</span>
+                            <span class="legend-item"><span class="legend-swatch is-flow"></span>片上主归约流</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <pre data-lang="Python"><code class="language-python" data-trim data-fragment-index="0" data-line-numbers="1-4|6-7|8-13|15">
+def online_tile_attention(q_blk, kv_tiles, scale):
+    rows = q_blk.rows
+    acc = zeros_fp32(q_blk.shape)
+    m_i, l_i = full_neg_inf(rows), zeros_fp32(rows)
+
+    for k_blk, v_blk in kv_tiles:
+        scores = (q_blk @ k_blk.T) * scale
+        m_new = maximum(m_i, row_max(scores))
+        alpha = exp(m_i - m_new)
+        p_blk = exp(scores - m_new)
+        l_i = l_i * alpha + row_sum(p_blk)
+        acc = acc * alpha + p_blk @ v_blk
+        m_i = m_new
+
+    return acc / l_i, m_i + log(l_i)
+                        </code></pre>
+                        <a class="backup-ref" href="#/backup-split">附录 B4 · 核函数对照</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Plate X · 定量指标、游标条与星历表 -->
+            <section id="slide-eval">
+                <h2>32K 序列实测吞吐提升 2.41 倍，峰值显存削减 64%</h2>
+
+                <div class="cols-3" style="margin-bottom: 18px;">
+                    <div class="dial-stat">
+                        <div class="dial-value">178.9<span class="dial-unit">TFLOP/s</span></div>
+                        <div class="dial-label">32K 序列单卡实测吞吐</div>
+                        <span class="dial-delta">较检查点基线 74.2 提升 2.41×</span>
+                    </div>
+                    <div class="dial-stat">
+                        <div class="dial-value">11.3<span class="dial-unit">GB</span></div>
+                        <div class="dial-label">单卡峰值显存占用</div>
+                        <span class="dial-delta">较 31.4 GB 基线降低 64.0%</span>
+                    </div>
+                    <div class="dial-stat">
+                        <div class="dial-value">1.4e-4<span class="dial-unit">相对误差</span></div>
+                        <div class="dial-label">BF16 对齐 FP64 参考值</div>
+                        <span class="dial-delta">单卡 A100 80 GB，头维度 128</span>
+                    </div>
+                </div>
+
+                <div class="cols-2">
+                    <div class="stack-v">
+                        <div class="vernier-bars" aria-label="32K 序列峰值显存占用对比">
+                            <div class="vernier-row is-overflow fragment" data-fragment-index="0">
+                                <span class="vernier-label">标准两趟实现</span>
+                                <div class="vernier-track"><div class="vernier-fill" style="--pct: 100%;"></div></div>
+                                <span class="vernier-val">&gt; 80.0 GB</span>
+                            </div>
+                            <div class="vernier-row is-baseline fragment" data-fragment-index="1">
+                                <span class="vernier-label">梯度检查点</span>
+                                <div class="vernier-track"><div class="vernier-fill" style="--pct: 39.25%;"></div></div>
+                                <span class="vernier-val">31.4 GB</span>
+                            </div>
+                            <div class="vernier-row is-baseline fragment" data-fragment-index="2">
+                                <span class="vernier-label">32 列静态分块</span>
+                                <div class="vernier-track"><div class="vernier-fill" style="--pct: 23.25%;"></div></div>
+                                <span class="vernier-val">18.6 GB</span>
+                            </div>
+                            <div class="vernier-row is-current fragment" data-fragment-index="3">
+                                <span class="vernier-label">在线分块校准</span>
+                                <div class="vernier-track"><div class="vernier-fill" style="--pct: 14.125%;"></div></div>
+                                <span class="vernier-val">11.3 GB</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <a class="backup-ref" href="#/backup-ablation">附录 B2 · 消融矩阵</a>
+                            <a class="backup-ref" href="#/backup-matrix" style="margin-left: 16px;">附录 B3 · 星等真值矩阵</a>
+                        </div>
+                    </div>
+
+                    <div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>访存策略</th>
+                                    <th>状态</th>
+                                    <th align="right">峰值显存</th>
+                                    <th align="right">吞吐 (TFLOP/s)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="dim fragment" data-fragment-index="0">
+                                    <td>标准两趟实现</td>
+                                    <td><span class="tag tag-seal">显存溢出</span></td>
+                                    <td align="right">&gt; 80.0 GB</td>
+                                    <td align="right">未完成</td>
+                                </tr>
+                                <tr class="dim fragment" data-fragment-index="1">
+                                    <td>梯度检查点</td>
+                                    <td><span class="tag">基线</span></td>
+                                    <td align="right">31.4 GB</td>
+                                    <td align="right">74.2</td>
+                                </tr>
+                                <tr class="dim fragment" data-fragment-index="2">
+                                    <td>32 列静态分块</td>
+                                    <td><span class="tag">次优</span></td>
+                                    <td align="right">18.6 GB</td>
+                                    <td align="right">131.5</td>
+                                </tr>
+                                <tr class="is-current fragment" data-fragment-index="3">
+                                    <td>在线分块校准</td>
+                                    <td><span class="tag tag-optic">当前方案</span></td>
+                                    <td align="right"><span class="accent">11.3 GB</span></td>
+                                    <td align="right"><span class="accent-gold">178.9</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="takeaway">
+                    <strong>实测结论：</strong>在单卡 A100 80 GB、BF16 精度、批大小 4 与 32K 序列条件下，在线分块校准将吞吐由 74.2 提升至 178.9 TFLOP/s，显存由 31.4 GB 降至 11.3 GB。
+                </div>
+            </section>
+
+            <!-- Plate XI · 双图并置实验曲线与诊断批注 -->
+            <section>
+                <h2>序列扩展至 128K 时吞吐稳定在平台，FP32 累加压住误差漂移</h2>
+
+                <figure class="plate-mount is-dual">
+                    <div class="plate-pair">
+                        <div class="plate-sub">
+                            <svg viewBox="0 0 560 280" role="img" aria-label="不同序列长度下的实测算力吞吐曲线">
+                                <defs>
+                                    <path id="idxPlotStarA" d="M0 -6.8Q.36 -.38 4.6 0Q.36 .38 0 6.8Q-.36 .38 -4.6 0Q-.36 -.38 0 -6.8Z"/>
+                                    <linearGradient id="idxVeilA" x1="0" y1="58" x2="0" y2="228" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0" stop-color="var(--meryu-optic)" stop-opacity="0.08"/>
+                                        <stop offset="1" stop-color="var(--meryu-optic)" stop-opacity="0"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- 退后的极淡刻度网格 -->
+                                <g stroke="var(--meryu-rule)" stroke-opacity="0.55" stroke-width="0.9" stroke-dasharray="2 5">
+                                    <line x1="64" y1="42" x2="532" y2="42"/>
+                                    <line x1="64" y1="98" x2="532" y2="98"/>
+                                    <line x1="64" y1="154" x2="532" y2="154"/>
+                                    <line x1="64" y1="210" x2="532" y2="210"/>
+                                </g>
+                                <path d="M64 30 V228 M64 228 H534" fill="none" stroke="var(--meryu-silver-soft)" stroke-opacity="0.48" stroke-width="0.95" stroke-linecap="round"/>
+
+                                <!-- Y 轴与 X 轴刻度标签 -->
+                                <g fill="var(--meryu-ink-faint)" font-family="var(--meryu-font-mono)" font-size="13">
+                                    <text x="54" y="46" text-anchor="end">200</text>
+                                    <text x="54" y="102" text-anchor="end">140</text>
+                                    <text x="54" y="158" text-anchor="end">80</text>
+                                    <text x="54" y="214" text-anchor="end">20</text>
+                                    <text x="94" y="250" text-anchor="middle">4K</text>
+                                    <text x="198" y="250" text-anchor="middle">16K</text>
+                                    <text x="302" y="250" text-anchor="middle">32K</text>
+                                    <text x="406" y="250" text-anchor="middle">64K</text>
+                                    <text x="510" y="250" text-anchor="middle">128K</text>
+                                </g>
+
+                                <!-- 基线曲线：梯度检查点 -->
+                                <path d="M94 146 C129 149, 163 151.8, 198 154 C233 156, 267 157.4, 302 159 C337 160.6, 371 162.2, 406 164 C441 165.8, 475 167.8, 510 170" fill="none" stroke="var(--meryu-ink-faint)" stroke-width="1.85" stroke-dasharray="6 4" stroke-linecap="round"/>
+                                <!-- 标准两趟实现（32K 溢出标记） -->
+                                <path d="M94 116 C129 124, 163 132, 198 142" fill="none" stroke="var(--meryu-seal)" stroke-width="1.75" stroke-linecap="round"/>
+                                <path d="M198 142 C234 154, 268 170, 296 186" fill="none" stroke="var(--meryu-seal)" stroke-opacity="0.5" stroke-width="1.25" stroke-dasharray="3 4" stroke-linecap="round"/>
+                                <g stroke="var(--meryu-seal)" stroke-width="1.75" stroke-linecap="round">
+                                    <line x1="297" y1="185" x2="307" y2="195"/>
+                                    <line x1="307" y1="185" x2="297" y2="195"/>
+                                </g>
+                                <text x="316" y="195" fill="var(--meryu-seal)" font-family="var(--meryu-font-serif)" font-size="13.5">32K 溢出</text>
+
+                                <!-- 本文方案平滑曲线 + 纤细四芒星观测点 -->
+                                <path d="M94 64 C129 61.8, 163 60, 198 60 C233 60, 267 60.8, 302 62 C337 63, 371 64, 406 65 C441 66, 475 67, 510 68 L510 228 L94 228 Z" fill="url(#idxVeilA)"/>
+                                <path d="M94 64 C129 61.8, 163 60, 198 60 C233 60, 267 60.8, 302 62 C337 63, 371 64, 406 65 C441 66, 475 67, 510 68" fill="none" stroke="var(--meryu-optic-ink)" stroke-width="2.25" stroke-linecap="round"/>
+                                <g fill="var(--meryu-gold-pin)">
+                                    <use href="#idxPlotStarA" x="94" y="64"/>
+                                    <use href="#idxPlotStarA" x="198" y="60"/>
+                                    <use href="#idxPlotStarA" x="302" y="62"/>
+                                    <use href="#idxPlotStarA" x="406" y="65"/>
+                                    <use href="#idxPlotStarA" x="510" y="68"/>
+                                </g>
+
+                                <!-- 图例标注 -->
+                                <text x="352" y="48" fill="var(--meryu-optic-ink)" font-family="var(--meryu-font-serif)" font-size="14" font-weight="600">在线分块校准 (178.9)</text>
+                                <text x="376" y="148" fill="var(--meryu-ink-soft)" font-family="var(--meryu-font-serif)" font-size="13.5">梯度检查点 (74.2)</text>
+                            </svg>
+                            <div class="plate-subcap">(a) 不同序列长度下的实测算力吞吐（TFLOP/s）</div>
+                        </div>
+
+                        <div class="plate-sub">
+                            <svg viewBox="0 0 560 280" role="img" aria-label="不同分块尺寸与累加器精度的相对最大误差曲线">
+                                <defs>
+                                    <path id="idxPlotStarB" d="M0 -6.8Q.36 -.38 4.6 0Q.36 .38 0 6.8Q-.36 .38 -4.6 0Q-.36 -.38 0 -6.8Z"/>
+                                    <linearGradient id="idxVeilB" x1="0" y1="188" x2="0" y2="228" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0" stop-color="var(--meryu-optic)" stop-opacity="0.08"/>
+                                        <stop offset="1" stop-color="var(--meryu-optic)" stop-opacity="0"/>
+                                    </linearGradient>
+                                </defs>
+                                <g stroke="var(--meryu-rule)" stroke-opacity="0.55" stroke-width="0.9" stroke-dasharray="2 5">
+                                    <line x1="68" y1="42" x2="532" y2="42"/>
+                                    <line x1="68" y1="98" x2="532" y2="98"/>
+                                    <line x1="68" y1="154" x2="532" y2="154"/>
+                                    <line x1="68" y1="210" x2="532" y2="210"/>
+                                </g>
+                                <path d="M68 30 V228 M68 228 H534" fill="none" stroke="var(--meryu-silver-soft)" stroke-opacity="0.48" stroke-width="0.95" stroke-linecap="round"/>
+
+                                <g fill="var(--meryu-ink-faint)" font-family="var(--meryu-font-mono)" font-size="13">
+                                    <text x="58" y="46" text-anchor="end">10e-4</text>
+                                    <text x="58" y="102" text-anchor="end">6e-4</text>
+                                    <text x="58" y="158" text-anchor="end">3e-4</text>
+                                    <text x="58" y="214" text-anchor="end">1e-4</text>
+                                    <text x="116" y="250" text-anchor="middle">B=32</text>
+                                    <text x="246" y="250" text-anchor="middle">B=64</text>
+                                    <text x="376" y="250" text-anchor="middle">B=128</text>
+                                    <text x="506" y="250" text-anchor="middle">B=256</text>
+                                </g>
+
+                                <!-- BF16 累加器（误差漂移） -->
+                                <path d="M116 134 C160 127.5, 202 120.5, 246 112 C290 102.5, 332 91, 376 80 C420 70, 462 61, 506 52" fill="none" stroke="var(--meryu-seal)" stroke-width="1.95" stroke-dasharray="5 4" stroke-linecap="round"/>
+                                <g fill="var(--meryu-paper)" stroke="var(--meryu-seal)" stroke-width="1.35">
+                                    <circle cx="116" cy="134" r="3.5"/>
+                                    <circle cx="246" cy="112" r="3.5"/>
+                                    <circle cx="376" cy="80" r="3.5"/>
+                                    <circle cx="506" cy="52" r="3.5"/>
+                                </g>
+
+                                <!-- FP32 累加器（稳定收敛，平滑曲线 + 纤细四芒星观测点） -->
+                                <path d="M116 204 C160 201.8, 202 199.8, 246 198 C290 196.5, 332 195.2, 376 194 C420 192.7, 462 191.4, 506 190 L506 228 L116 228 Z" fill="url(#idxVeilB)"/>
+                                <path d="M116 204 C160 201.8, 202 199.8, 246 198 C290 196.5, 332 195.2, 376 194 C420 192.7, 462 191.4, 506 190" fill="none" stroke="var(--meryu-optic-ink)" stroke-width="2.25" stroke-linecap="round"/>
+                                <g fill="var(--meryu-gold-pin)">
+                                    <use href="#idxPlotStarB" x="116" y="204"/>
+                                    <use href="#idxPlotStarB" x="246" y="198"/>
+                                    <use href="#idxPlotStarB" x="376" y="194"/>
+                                    <use href="#idxPlotStarB" x="506" y="190"/>
+                                </g>
+
+                                <text x="312" y="68" fill="var(--meryu-seal)" font-family="var(--meryu-font-serif)" font-size="13.5">纯 BF16 累加（升至 8.6e-4）</text>
+                                <text x="276" y="178" fill="var(--meryu-optic-ink)" font-family="var(--meryu-font-serif)" font-size="14" font-weight="600">FP32 累加器（稳定低于 1.8e-4）</text>
+                            </svg>
+                            <div class="plate-subcap">(b) 不同分块尺寸与累加器精度的相对最大误差</div>
+                        </div>
+                    </div>
+                    <figcaption>图版 XI · 序列长度扩展性与累加器误差稳定性实测曲线（三次运行取中位数）</figcaption>
+                </figure>
+
+                <div class="plate-callout" style="margin-top: 12px;">
+                    <strong>观测要点：</strong>块大小取 64 并保持 FP32 累加器时，序列由 4K 增至 128K 的吞吐波动小于 3.2%，相对最大误差稳定在 1.4e-4 至 1.7e-4 之间。
+                </div>
+
+                <div class="footnote-rail">
+                    实测环境：CUDA 12.4，PyTorch 2.4，单卡 NVIDIA A100 80 GB SXM4，批大小 4，头维度 128；误差参照同输入 FP64 精确计算结果。
+                </div>
+            </section>
+
+            <!-- Plate XII · 博物志三尺度归档图版 -->
+            <section data-variant="folio">
+                <div data-folio-corner="celestial-vault"></div>
+
+                <div class="cols-minor align-center">
+                    <div>
+                        <h2 style="font-size: 42px; margin-bottom: 6px;">长周期基准观测与图版归档规范</h2>
+                        <div data-folio-rule="celestial-vault"></div>
+                        <ol>
+                            <li><strong>原始读数与硬件快照成套入档</strong>：每次序列扩展测试同步记录驱动版本、显存峰值与三次运行中位数，避免跨批次口径漂移；</li>
+                            <li><strong>昼夜双态高对比度矢量出图</strong>：实验曲线与结构图统一绑定主题语义变量，在暗室投影与日间白底打印下均保持文字与刻线清晰；</li>
+                            <li><strong>异常分块样本单独标号备查</strong>：当单头维度或稀疏掩码触及退化阈值时，自动保存对应核函数日志供回归复验。</li>
+                        </ol>
+                    </div>
+
+                    <figure class="plate-mount">
+                        <div data-folio-plate="celestial-vault"></div>
+                        <figcaption>图版 XII · 星历悬穹 · 浑仪观测台（支持左下角切换纹样或隐藏插画）</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- Plate XIII · 纯 Markdown 编写示例 -->
+            <section data-markdown>
+                <textarea data-template>
+## 复现清单与推理部署约束
+
+- 核函数默认采用 `BLOCK_M=64`、`BLOCK_N=64` 与双缓冲异步预取，适用于头维度 `64` 至 `128` 的主流模型。
+- 累加器与行级对数和必须固定为 `FP32`，避免长序列下 `BF16` 舍入误差累积导致注意力分布偏移。
+- 生产环境上线前需以 `FP64` 参考实现抽检 4K、32K 与 128K 三档长度，确认相对误差低于 `2.0e-4`。
+
+| 序列档位 | 推荐块大小 | 单卡峰值显存 (A100 80 GB) | 相对误差上限 |
+| :--- | :---: | :---: | :---: |
+| 4K 常规上下文 | `64 x 64` | `3.2 GB` | `1.1e-4` |
+| 32K 长文推理 | `64 x 64` | `11.3 GB` | `1.4e-4` |
+| 128K 超长上下文 | `64 x 32` | `38.6 GB` | `1.7e-4` |
+
+> 回归复现原则：每次调整分块大小或预取深度后，须同步复跑 32K 基准吞吐与误差门禁，两项同时达标方可合入主分支。
+                </textarea>
+            </section>
+
+            <!-- Plate XIV · 书籍牌记尾页 -->
+            <section data-variant="colophon">
+                <div class="colophon-wrap">
+                    <div data-meryu-brand></div>
+                    <div class="colophon-ornament">
+                        <div data-colophon-folio="colophon-seal" data-folio-role="rule"></div>
+                    </div>
+                    <h2 class="colophon-title">感谢聆听 · 欢迎交流与质询</h2>
+
+                    <div class="colophon-grid">
+                        <div class="colophon-cell">
+                            <strong>致谢与协作</strong>
+                            <span>感谢内核编译团队提供双缓冲指令排程建议，以及数值验证小组协助完成 128K 基准回归。</span>
+                        </div>
+                        <div class="colophon-cell">
+                            <strong>代码与复现归档</strong>
+                            <span>实验脚本、分块参数表与对比日志均按单卡 A100 80 GB 环境口径整理，可随时按清单复现。</span>
+                        </div>
+                        <div class="colophon-cell">
+                            <strong>现场问答索引</strong>
+                            <span>如需查阅归纳误差证明或完整消融矩阵，可直接由下方索引跳转至附录页，答疑结束后一键返回正文。</span>
+                        </div>
+                    </div>
+
+                    <div class="colophon-links">
+                        <a class="backup-ref" href="#/backup-proof">附录 B1 · 误差证明</a>
+                        <a class="backup-ref" href="#/backup-ablation">附录 B2 · 消融矩阵</a>
+                        <a class="backup-ref" href="#/backup-matrix">附录 B3 · 真值矩阵</a>
+                        <a class="backup-ref" href="#/backup-split">附录 B4 · 核函数对照</a>
+                    </div>
+
+                    <div class="colophon-imprint">
+                        <span class="meryu-epigraph">lLYNkAkE Ameryu_lyuma ess olo/.</span>
+                        <span> · 系统与推理架构组 · 长序列注意力观测报告 · 2026</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Appendix B1 · 误差上界归纳证明 -->
+            <section id="backup-proof" data-backup>
+                <span class="backup-badge">附录 B1</span>
+                <h2>在线归约误差上界的归纳证明草图</h2>
+
+                <div class="cols-2">
+                    <div class="theorem">
+                        <span class="theorem-badge">归纳步骤</span>
+                        <h3 class="theorem-title">分块重标定的代数恒等与舍入误差累积</h3>
+                        <div class="theorem-body">
+                            <p>设第 $j$ 步合并前的全局精确分母为 $\tilde{\ell}^{(j-1)}$，块内局部和为 $s^{(j)}$。记缩放因子 $\alpha^{(j)} = e^{m^{(j-1)} - m^{(j)}} \in (0, 1]$，则递推更新满足严格恒等式：</p>
+                            <p style="margin: 10px 0;">
+                                $$\tilde{O}^{(j)} = \frac{\htmlClass{dim}{\tilde{\ell}^{(j-1)} \alpha^{(j)}} \tilde{O}^{(j-1)} + P^{(j)} V^{(j)}}{\htmlClass{accent}{\tilde{\ell}^{(j-1)} \alpha^{(j)} + s^{(j)}}}$$
+                            </p>
+                            <p>由于 $\alpha^{(j)} \le 1$，历史舍入误差在每步重标定中仅受压缩而不放大；采用 FP32 累加器（机器精度 $u_{32} \approx 5.96 \times 10^{-8}$）时，总相对误差由输入 BF16 量化主导。</p>
+                        </div>
+                        <div class="theorem-note">
+                            推导假设：行内最大得分差值在双精度与单精度指数域内无下溢截断异常；实测 32K 序列误差 1.4e-4 落在紧界 1.8e-4 以内。
+                        </div>
+                    </div>
+
+                    <div class="stack-v">
+                        <div class="plaque">
+                            <h3>关键数值核验点</h3>
+                            <p>当单行得分动态范围超过 88 时，直接计算 $e^{x_i}$ 会在 FP32 上溢出；减去局部极值 $m^{(j)}$ 后所有指数项均落在 $(0, 1]$ 区间内，从根源消除数值爆炸。</p>
+                        </div>
+
+                        <div class="plaque plaque-seal">
+                            <h3>纯 BF16 累加失效原因</h3>
+                            <p>BF16 尾数仅有 7 位（$u_{16} \approx 3.9 \times 10^{-3}$），在 512 次分块累加后会把小幅误差持续叠加，在 128K 序列下导致相对误差升至 8.6e-4 以上。</p>
+                        </div>
+
+                        <div>
+                            <a class="backup-ref" href="#/slide-theorem">返回正文主线 · 图版 VI</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footnote-rail">
+                    附注：误差上界按 Higham 浮点求和向后误差分析推导，并在 32K 与 128K 随机正态及真实语料张量上完成双精度对照核验。
+                </div>
+            </section>
+
+            <!-- Appendix B2 · 完整消融实验矩阵 -->
+            <section id="backup-ablation" data-backup>
+                <span class="backup-badge">附录 B2</span>
+                <h2>分块尺寸、双缓冲与累加器精度完整消融矩阵</h2>
+
+                <table style="margin-bottom: 18px;">
+                    <thead>
+                        <tr>
+                            <th>实验配置</th>
+                            <th>块大小 (M x N)</th>
+                            <th>预取方式</th>
+                            <th>累加精度</th>
+                            <th align="right">峰值显存</th>
+                            <th align="right">实测吞吐 (TFLOP/s)</th>
+                            <th align="right">相对误差</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="dim">
+                            <td>A0 · 梯度检查点基线</td>
+                            <td>无分块</td>
+                            <td>同步读取</td>
+                            <td>FP32</td>
+                            <td align="right">31.4 GB</td>
+                            <td align="right">74.2</td>
+                            <td align="right">1.2e-4</td>
+                        </tr>
+                        <tr class="dim">
+                            <td>A1 · 小块单缓冲</td>
+                            <td>32 x 32</td>
+                            <td>单缓冲</td>
+                            <td>FP32</td>
+                            <td align="right">18.6 GB</td>
+                            <td align="right">131.5</td>
+                            <td align="right">1.3e-4</td>
+                        </tr>
+                        <tr class="dim">
+                            <td>A2 · 取消双缓冲</td>
+                            <td>64 x 64</td>
+                            <td>单缓冲</td>
+                            <td>FP32</td>
+                            <td align="right">11.1 GB</td>
+                            <td align="right">149.8</td>
+                            <td align="right">1.4e-4</td>
+                        </tr>
+                        <tr class="dim">
+                            <td>A3 · 降级纯 BF16 累加</td>
+                            <td>64 x 64</td>
+                            <td>异步双缓冲</td>
+                            <td><span class="tag tag-seal">BF16</span></td>
+                            <td align="right">10.8 GB</td>
+                            <td align="right">182.4</td>
+                            <td align="right">6.9e-4</td>
+                        </tr>
+                        <tr class="dim">
+                            <td>A4 · 过大列分块</td>
+                            <td>128 x 128</td>
+                            <td>异步双缓冲</td>
+                            <td>FP32</td>
+                            <td align="right">14.2 GB</td>
+                            <td align="right">156.3</td>
+                            <td align="right">1.5e-4</td>
+                        </tr>
+                        <tr class="is-current">
+                            <td>A5 · 默认在线分块校准</td>
+                            <td>64 x 64</td>
+                            <td>异步双缓冲</td>
+                            <td><span class="tag tag-optic">FP32</span></td>
+                            <td align="right"><span class="accent">11.3 GB</span></td>
+                            <td align="right"><span class="accent-gold">178.9</span></td>
+                            <td align="right">1.4e-4</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="takeaway" style="margin-bottom: 14px;">
+                    <strong>消融结论：</strong>关闭双缓冲（A2）使吞吐下降 16.3%；降级为 BF16 累加（A3）仅换回 2.0% 吞吐却使误差扩大近 5 倍；64 x 64 配双缓冲与 FP32 累加（A5）综合最优。
+                </div>
+
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <a class="backup-ref" href="#/slide-eval">返回正文主线 · 图版 X</a>
+                    <span class="dim" style="font-size: 16px;">测试口径：单卡 A100 80 GB，32K 序列，批大小 4，头维度 128，三次运行中位数。</span>
+                </div>
+            </section>
+
+            <!-- Appendix B3 · 星等真值矩阵 (M29 + M31) -->
+            <section id="backup-matrix" data-backup>
+                <span class="backup-badge">附录 B3</span>
+                <h2>四组配置中，只有 A5 同时采用双缓冲和 FP32 累加</h2>
+
+                <table class="star-matrix">
+                    <caption>
+                        <span class="star-state" role="img" aria-label="支持"></span>支持
+                        <span class="star-state" role="img" aria-label="部分支持"></span>仅满足两项之一
+                        <span class="star-state" role="img" aria-label="不支持"></span>不支持
+                    </caption>
+                    <colgroup><col><col><col><col><col class="is-ours"></colgroup>
+                    <thead>
+                        <tr>
+                            <th>能力维度（单卡 A100 80 GB · 32K）</th>
+                            <th>A0 梯度检查点</th>
+                            <th>A2 单缓冲</th>
+                            <th>A3 低精度</th>
+                            <th>A5 在线分块校准</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">采用 64 × 64 分块</th>
+                            <td><span class="star-state" role="img" aria-label="不支持"></span></td>
+                            <td><span class="star-state" role="img" aria-label="支持"></span></td>
+                            <td><span class="star-state" role="img" aria-label="支持"></span></td>
+                            <td><span class="star-state" role="img" aria-label="支持"></span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">异步双缓冲</th>
+                            <td><span class="star-state" role="img" aria-label="不支持"></span></td>
+                            <td><span class="star-state" role="img" aria-label="不支持"></span></td>
+                            <td><span class="star-state" role="img" aria-label="支持"></span></td>
+                            <td><span class="star-state" role="img" aria-label="支持"></span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">FP32 累加</th>
+                            <td><span class="star-state" role="img" aria-label="支持"></span></td>
+                            <td><span class="star-state" role="img" aria-label="支持"></span></td>
+                            <td><span class="star-state" role="img" aria-label="不支持"></span></td>
+                            <td><span class="star-state" role="img" aria-label="支持"></span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">吞吐高于 A0 且相对误差低于 1.8e-4</th>
+                            <td><span class="star-state" role="img" aria-label="部分支持"></span></td>
+                            <td><span class="star-state" role="img" aria-label="支持"></span></td>
+                            <td><span class="star-state" role="img" aria-label="部分支持"></span></td>
+                            <td><span class="star-state" role="img" aria-label="支持"></span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="takeaway">
+                    <strong>读表：</strong>A2 和 A5 均达到末行的两项要求。A3 吞吐高于 A0，但相对误差为 6.9e-4；A0 自身只满足误差要求。
+                </div>
+                <div>
+                    <a class="backup-ref" href="#/backup-ablation">查阅原始读数 · 附录 B2</a>
+                    <a class="backup-ref" href="#/slide-eval">返回正文主线 · 图版 X</a>
+                </div>
+
+                <aside class="citation-ribbon" aria-label="方法背景">
+                    <cite>方法背景：Dao, <em>ICLR 2024</em> · FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning</cite>
+                </aside>
+            </section>
+
+            <!-- Appendix B4 · 演进撕裂双栏 (M30) -->
+            <section id="backup-split" data-backup>
+                <span class="backup-badge">附录 B4</span>
+                <h2>将全局概率矩阵折叠为块内在线缩放，消除二次显存写回</h2>
+
+                <div class="split-plate">
+                    <figure>
+                        <figcaption><em>改造前</em>标准两趟全局写回</figcaption>
+                        <pre data-lang="Python"><code class="language-python" data-trim>
+# 单个查询行，先收集全部得分
+scores = (q @ k.T) * scale
+m = max(scores)
+weights = exp(scores - m)
+probs = weights / sum(weights)
+out = probs @ v
+                        </code></pre>
+                    </figure>
+                    <figure>
+                        <figcaption><em>改造后</em>64 × 64 片上单趟流式校准</figcaption>
+                        <pre data-lang="Python"><code class="language-python" data-trim>
+# 同一查询行，分块更新分母和加权和
+m, denom, acc = -float('inf'), 0, 0
+for kb, vb in kv_tiles:
+    scores = (q @ kb.T) * scale
+    peak = max(m, max(scores))
+    alpha = exp(m - peak)
+    w = exp(scores - peak)
+    denom = denom * alpha + sum(w)
+    acc = acc * alpha + w @ vb
+    m = peak
+out = acc / denom
+                        </code></pre>
+                    </figure>
+                </div>
+
+                <div style="margin-top: 18px;">
+                    <a class="backup-ref" href="#/slide-kernel">返回正文主线 · 图版 IX</a>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script type="module">
+        import Reveal from './vendor/reveal/dist/reveal.esm.js';
+        import RevealMarkdown from './vendor/reveal/plugin/markdown/markdown.esm.js';
+        import RevealHighlight from './vendor/reveal/plugin/highlight/highlight.esm.js';
+        import RevealMath from './vendor/reveal/plugin/math/math.esm.js';
+        import RevealNotes from './vendor/reveal/plugin/notes/notes.esm.js';
+        import { initMeryuSlides } from './meryu-slides.js';
+
+        const deck = new Reveal({
+            width: 1600,
+            height: 900,
+            margin: 0.04,
+            minScale: 0.2,
+            maxScale: 2.0,
+            center: false,
+            hash: true,
+            controls: true,
+            progress: true,
+            slideNumber: false,
+            transition: 'fade',
+            transitionSpeed: 'fast',
+            pdfSeparateFragments: false,
+            pdfMaxPagesPerSlide: 1,
+            katex: {
+                local: './vendor/katex',
+                trust: true,
+                strict: false,
+            },
+            plugins: [RevealMarkdown, RevealHighlight, RevealMath.KaTeX, RevealNotes],
+        });
+
+        await deck.initialize();
+        await initMeryuSlides(deck);
+    </script>
+</body>
+</html>

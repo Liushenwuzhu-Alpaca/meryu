@@ -1,0 +1,2052 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meryu 幻灯片全模块总览与审校台</title>
+    <link rel="icon" href="../antigravity/assets/logo.svg">
+    <link rel="stylesheet" href="./vendor/katex/dist/katex.min.css">
+    <link rel="stylesheet" href="./meryu.css">
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            overflow-x: clip;
+            background: var(--meryu-viewport);
+            color: var(--meryu-ink);
+            font-family: var(--meryu-font-sans);
+            scroll-behavior: smooth;
+            transition: background-color 220ms var(--meryu-ease-out), color 220ms var(--meryu-ease-out);
+        }
+
+        html { scroll-padding-top: var(--catalog-top, 150px); }
+        @media (prefers-reduced-motion: reduce) {
+            html, body { scroll-behavior: auto; }
+        }
+
+        .catalog-topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: color-mix(in srgb, var(--meryu-paper) 92%, transparent);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--meryu-plaque-outer);
+            box-shadow: 0 8px 24px color-mix(in srgb, var(--meryu-viewport) 45%, transparent);
+        }
+
+        .catalog-topbar-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 12px 24px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .catalog-bar-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 18px;
+        }
+
+        .catalog-brand-title {
+            margin: 0;
+            font-family: var(--meryu-font-serif);
+            font-size: 21px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: var(--meryu-ink);
+        }
+
+        .catalog-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--meryu-font-serif);
+            font-size: 14px;
+            color: var(--meryu-ink-soft);
+        }
+
+        .catalog-controls select {
+            font: inherit;
+            color: var(--meryu-ink);
+            background: var(--meryu-well);
+            border: 1px solid var(--meryu-plaque-outer);
+            border-radius: 999px;
+            padding: 3px 12px;
+            cursor: pointer;
+        }
+
+        .catalog-nav-link {
+            font-family: var(--meryu-font-serif);
+            font-size: 14px;
+            color: var(--meryu-optic-ink);
+            text-decoration: none;
+            padding: 3px 10px;
+            border: 1px solid color-mix(in srgb, var(--meryu-optic-ink) 32%, transparent);
+            border-radius: 999px;
+            transition: background-color 140ms ease;
+        }
+
+        .catalog-nav-link:hover {
+            background: color-mix(in srgb, var(--meryu-optic) 12%, transparent);
+        }
+
+        .catalog-groups-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px 10px;
+            padding-top: 6px;
+            border-top: 1px solid color-mix(in srgb, var(--meryu-etch) 20%, transparent);
+        }
+
+        .catalog-group-link {
+            font-family: var(--meryu-font-serif);
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--meryu-line);
+            text-decoration: none;
+            padding: 2px 9px;
+            border-radius: 3px;
+            background: color-mix(in srgb, var(--meryu-gold-pin) 10%, var(--meryu-well));
+        }
+
+        .catalog-group-link:hover {
+            background: color-mix(in srgb, var(--meryu-gold-pin) 20%, var(--meryu-well));
+        }
+
+        .catalog-jump-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .catalog-jump-pill {
+            font-family: var(--meryu-font-mono);
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--meryu-ink-soft);
+            text-decoration: none;
+            padding: 1px 6px;
+            border-radius: 2px;
+            background: var(--meryu-well);
+            border: 1px solid color-mix(in srgb, var(--meryu-etch) 18%, transparent);
+        }
+
+        .catalog-jump-pill:hover {
+            color: var(--meryu-gold-pin);
+            border-color: var(--meryu-gold-pin);
+        }
+
+        .catalog-main {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 28px 24px 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 44px;
+        }
+
+        .catalog-intro {
+            padding: 16px 20px;
+            background: var(--meryu-card);
+            border: 1px solid var(--meryu-plaque-outer);
+            border-radius: 4px;
+            font-size: 15px;
+            line-height: 1.65;
+            color: var(--meryu-ink-soft);
+        }
+
+        .catalog-intro strong {
+            color: var(--meryu-ink);
+        }
+
+        .catalog-meta code,
+        .catalog-intro code {
+            font-family: var(--meryu-font-mono);
+            font-size: 0.88em;
+            color: var(--meryu-optic-ink);
+            background: color-mix(in srgb, var(--meryu-well) 82%, var(--meryu-paper));
+            padding: 1px 6px;
+            border-radius: 3px;
+            border: 0.85px solid color-mix(in srgb, var(--meryu-etch) 22%, transparent);
+        }
+
+        .catalog-intro kbd {
+            display: inline-block;
+            font-family: var(--meryu-font-mono);
+            font-size: 0.85em;
+            line-height: 1.3;
+            color: var(--meryu-ink);
+            background: var(--meryu-well);
+            border: 1px solid var(--meryu-plaque-outer);
+            border-bottom-width: 2px;
+            border-radius: 3px;
+            padding: 0 6px;
+        }
+
+        .catalog-group {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            scroll-margin-top: 12px;
+        }
+
+        .catalog-group-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--meryu-plaque-outer);
+        }
+
+        .catalog-group-title {
+            margin: 0;
+            font-family: var(--meryu-font-serif);
+            font-size: 26px;
+            font-weight: 600;
+            color: var(--meryu-ink);
+        }
+
+        .catalog-group-range {
+            font-family: var(--meryu-font-mono);
+            font-size: 13.5px;
+            color: var(--meryu-ink-faint);
+        }
+
+        .catalog-card {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 20px 22px 22px;
+            background: var(--meryu-card);
+            border: 1px solid var(--meryu-plaque-outer);
+            border-radius: 4px;
+            scroll-margin-top: 12px;
+        }
+
+        .catalog-card-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px 14px;
+        }
+
+        .catalog-id {
+            font-family: var(--meryu-font-mono);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--meryu-gold-pin);
+            padding: 2px 9px;
+            background: color-mix(in srgb, var(--meryu-gold-pin) 12%, var(--meryu-well));
+            border: 1px solid color-mix(in srgb, var(--meryu-gold-pin) 42%, transparent);
+            border-radius: 2px;
+        }
+
+        .catalog-name {
+            margin: 0;
+            font-family: var(--meryu-font-serif);
+            font-size: 21px;
+            font-weight: 600;
+            color: var(--meryu-ink);
+        }
+
+        .catalog-selector {
+            font-family: var(--meryu-font-mono);
+            font-size: 13px;
+            color: var(--meryu-optic-ink);
+            background: var(--meryu-well);
+            padding: 2px 8px;
+            border-radius: 3px;
+        }
+
+        .catalog-copy-btn {
+            margin-left: auto;
+            font-family: var(--meryu-font-serif);
+            font-size: 13px;
+            color: var(--meryu-optic-ink);
+            background: var(--meryu-well);
+            border: 1px solid color-mix(in srgb, var(--meryu-optic-ink) 34%, transparent);
+            border-radius: 999px;
+            padding: 3px 12px;
+            cursor: pointer;
+            transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+        }
+
+        .catalog-copy-btn:hover {
+            background: color-mix(in srgb, var(--meryu-optic) 14%, var(--meryu-well));
+            border-color: var(--meryu-optic-ink);
+        }
+
+        .catalog-copy-btn[data-copied="true"] {
+            color: var(--meryu-gold-pin);
+            border-color: var(--meryu-gold-pin);
+            background: color-mix(in srgb, var(--meryu-gold-pin) 12%, var(--meryu-well));
+        }
+
+        .catalog-meta {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+            margin: 0;
+            padding: 12px 14px;
+            background: color-mix(in srgb, var(--meryu-well) 65%, var(--meryu-paper));
+            border-radius: 3px;
+            font-size: 14.5px;
+            line-height: 1.6;
+        }
+
+        .catalog-meta-row {
+            display: grid;
+            grid-template-columns: 62px minmax(0, 1fr);
+            gap: 10px;
+            align-items: baseline;
+        }
+
+        .catalog-meta-row dt {
+            font-weight: 600;
+            color: var(--meryu-line);
+        }
+
+        .catalog-meta-row dd {
+            margin: 0;
+            color: var(--meryu-ink-soft);
+        }
+
+        /* 1:1 真实组件展示台（不含 .slides > section，避免注入整页边框） */
+        .reveal.catalog-pad {
+            position: relative;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+            padding: 28px 34px;
+            box-sizing: border-box;
+            background: var(--meryu-canvas-bg);
+            border: 1px solid var(--meryu-plaque-outer);
+            border-radius: 4px;
+        }
+
+        /* 在纯组件展示台内复现正文主标题的同轴双声部铜版尺 */
+        .reveal.catalog-pad > h2:first-of-type {
+            position: relative;
+            font-size: var(--meryu-text-heading);
+            line-height: 1.26;
+            letter-spacing: 0.03em;
+            padding-bottom: 18px;
+            margin-bottom: 22px;
+            background-image: var(--meryu-heading-rule);
+            background-repeat: no-repeat;
+            background-position: left bottom;
+            background-size: 100% 16px;
+        }
+
+        /* 16:9 整页版式等比缩放画板（1600x900 真实容器） */
+        .reveal.catalog-artboard {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border: 1px solid var(--meryu-plaque-outer);
+            border-radius: 4px;
+            background: var(--meryu-paper);
+        }
+
+        .reveal.catalog-artboard .slides {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1600px;
+            height: 900px;
+            transform-origin: top left;
+            transform: scale(var(--scale, 0.5));
+        }
+
+        .reveal.catalog-artboard .slides > section {
+            position: relative;
+            width: 1600px;
+            height: 900px;
+            box-shadow: none;
+            border-radius: 0;
+        }
+
+        /* M01 空白底板说明注记 */
+        .catalog-sheet-note {
+            margin: auto;
+            text-align: center;
+            color: var(--meryu-ink-faint);
+            font-family: var(--meryu-font-serif);
+            font-size: 24px;
+            letter-spacing: 0.06em;
+        }
+
+        /* M02 1:1 页脚对比条容器（无假底线，直接呈现 .meryu-footer 真破线游丝轨） */
+        .catalog-footer-demo {
+            position: relative;
+            height: 72px;
+            background: var(--meryu-canvas-bg);
+            border: 1px solid var(--meryu-plaque-outer);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .catalog-footer-demo .meryu-footer {
+            left: 28px;
+            right: 28px;
+            bottom: 50%;
+            transform: translateY(50%);
+        }
+
+        .catalog-inline-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px 20px;
+        }
+
+        .catalog-math-box {
+            padding: 16px 20px;
+            background: color-mix(in srgb, var(--meryu-well) 50%, var(--meryu-paper));
+            border: 1px solid var(--meryu-plaque-inner);
+            border-radius: 3px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header class="catalog-topbar" data-meryu-pill aria-label="全模块总览控制栏">
+        <div class="catalog-topbar-inner">
+            <div class="catalog-bar-row">
+                <h1 class="catalog-brand-title">Meryu 幻灯片全模块总览与审校台</h1>
+
+                <div class="catalog-controls">
+                    <div class="meryu-seg" role="radiogroup" aria-label="昼夜模式">
+                        <label><input type="radio" name="meryu-mode" value="dark" checked>夜色</label>
+                        <label><input type="radio" name="meryu-mode" value="light">昼色</label>
+                    </div>
+
+                    <select data-action="select-suite" aria-label="博物志纹样">
+                        <option value="">场景专属插画（默认）</option>
+                        <option value="celestial-vault">悬穹星录（内置三尺度）</option>
+                        <option value="butterfly">蝶仪</option>
+                        <option value="booktide">书中潮</option>
+                        <option value="phonobloom">花间留声</option>
+                        <option value="whaleship">浮鲸夜航</option>
+                        <option value="none">撤去插画看底板</option>
+                    </select>
+
+                    <a class="catalog-nav-link" href="./index.html">完整样册</a>
+                    <a class="catalog-nav-link" href="./starter.html">空白母版</a>
+                </div>
+            </div>
+
+            <div class="catalog-groups-row">
+                <a class="catalog-group-link" href="#group-1">一 · 底板骨架</a>
+                <a class="catalog-group-link" href="#group-2">二 · 八类版式</a>
+                <a class="catalog-group-link" href="#group-3">三 · 标题与叙事</a>
+                <a class="catalog-group-link" href="#group-4">四 · 数据代码公式</a>
+                <a class="catalog-group-link" href="#group-5">五 · 图版与微件</a>
+
+                <nav class="catalog-jump-strip" aria-label="M01 至 M31 快捷跳转">
+                    <a class="catalog-jump-pill" href="#M01">M01</a>
+                    <a class="catalog-jump-pill" href="#M02">M02</a>
+                    <a class="catalog-jump-pill" href="#M03">M03</a>
+                    <a class="catalog-jump-pill" href="#M04">M04</a>
+                    <a class="catalog-jump-pill" href="#M05">M05</a>
+                    <a class="catalog-jump-pill" href="#M06">M06</a>
+                    <a class="catalog-jump-pill" href="#M07">M07</a>
+                    <a class="catalog-jump-pill" href="#M08">M08</a>
+                    <a class="catalog-jump-pill" href="#M09">M09</a>
+                    <a class="catalog-jump-pill" href="#M10">M10</a>
+                    <a class="catalog-jump-pill" href="#M11">M11</a>
+                    <a class="catalog-jump-pill" href="#M12">M12</a>
+                    <a class="catalog-jump-pill" href="#M13">M13</a>
+                    <a class="catalog-jump-pill" href="#M14">M14</a>
+                    <a class="catalog-jump-pill" href="#M15">M15</a>
+                    <a class="catalog-jump-pill" href="#M16">M16</a>
+                    <a class="catalog-jump-pill" href="#M17">M17</a>
+                    <a class="catalog-jump-pill" href="#M18">M18</a>
+                    <a class="catalog-jump-pill" href="#M19">M19</a>
+                    <a class="catalog-jump-pill" href="#M20">M20</a>
+                    <a class="catalog-jump-pill" href="#M21">M21</a>
+                    <a class="catalog-jump-pill" href="#M22">M22</a>
+                    <a class="catalog-jump-pill" href="#M23">M23</a>
+                    <a class="catalog-jump-pill" href="#M24">M24</a>
+                    <a class="catalog-jump-pill" href="#M25">M25</a>
+                    <a class="catalog-jump-pill" href="#M26">M26</a>
+                    <a class="catalog-jump-pill" href="#M27">M27</a>
+                    <a class="catalog-jump-pill" href="#M28">M28</a>
+                    <a class="catalog-jump-pill" href="#M29">M29</a>
+                    <a class="catalog-jump-pill" href="#M30">M30</a>
+                    <a class="catalog-jump-pill" href="#M31">M31</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="catalog-main">
+        <div class="catalog-intro">
+            <strong>审校说明：</strong>本页直接加载真实的 <code>meryu.css</code> 与 <code>meryu-slides.js</code>，将全部 31 个模块按 <code>M01</code> 至 <code>M31</code> 编号平铺展开。版式类模块使用 <code>1600 x 900</code> 真实画板等比缩放，内容组件类模块按 <code>1:1</code> 原始字号与线宽直接呈现。按键盘 <kbd>M</kbd> 或使用顶部栏可随时切换夜色/昼色，也可切换四套博物志纹样或选择「撤去插画看底板」逐一排查每个模块的线条、留白与对比度；含星野渐进披露的模块可从卡片右上角直达真实幻灯片按方向键体验。
+        </div>
+
+        <!-- ==================== 第一组：全局底板与书页骨架 ==================== -->
+        <section id="group-1" class="catalog-group">
+            <div class="catalog-group-head">
+                <h2 class="catalog-group-title">第一组：全局底板与书页骨架</h2>
+                <span class="catalog-group-range">M01 - M02</span>
+            </div>
+
+            <!-- M01 -->
+            <article id="M01" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M01</span>
+                    <h3 class="catalog-name">书页铜版压槽与套印角</h3>
+                    <code class="catalog-selector">.meryu-sheet-frame</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>单一 SVG 矢量坐标系绘制的不封口铜版压缘（零伪元素重影）：四角采用 8px 宽裕净距的平行双轨 45 度微倒角（外轨 1.38px、内轨 0.80px），配两枚对位短刻度；角臂与天头中丝严格分段渐隐衔接不重叠，左右不封口竖边中位仅留对称分划微标。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>在不封口、不贴重复星章的前提下，靠外粗内细的套印笔势与纸面微压槽立住手工图志边界；左上角挂载博物志角花时自动隐去左上套印角，切为无插画时完整恢复。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-artboard" data-deck-title="书页内压框实景">
+                    <div class="slides">
+                        <section data-footer="none">
+                            <div class="catalog-sheet-note">此处仅保留底板、铜版微压槽与不封口双声部套印角（观察主次线宽、对位刻度与赤道分划微标）</div>
+                        </section>
+                    </div>
+                </div>
+            </article>
+
+            <!-- M02 -->
+            <article id="M02" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M02</span>
+                    <h3 class="catalog-name">双声部挑锋中西混排页脚</h3>
+                    <code class="catalog-selector">.meryu-footer / .meryu-footer-deck / .meryu-footer-sep / .meryu-footer-chapter / .meryu-footer-rail / .meryu-footer-right</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>无实色补丁、与 80px 版心对齐的通透底栏：左端为降权总篇名、23.5 度斜挑双色分隔丝与当前章节名；中段主导丝向右聚光精确衔接一枚水平同轴的 Art Deco 空心针尖菱形（嵌冰青星心），下方平行伴行短副丝与 3 齿微刻度；右端排印 <code>图版 IV / XIV</code>，附录页切为冰青色 <code>附录 B1</code>。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>借《星回》字标尾笔送视线的笔法，用一条双声部导丝同时完成地脚收束与页码指引；附录页独立编号，不计入主线总页数。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-pad">
+                    <div class="stack-v">
+                        <div class="catalog-footer-demo">
+                            <footer class="meryu-footer">
+                                <span class="meryu-footer-left">
+                                    <span class="meryu-footer-deck">长序列注意力在线分块校准</span>
+                                    <span class="meryu-footer-sep" aria-hidden="true"></span>
+                                    <span class="meryu-footer-chapter">问题根源与在线分块原理</span>
+                                </span>
+                                <span class="meryu-footer-rail" aria-hidden="true"></span>
+                                <span class="meryu-footer-right">
+                                    <span class="meryu-page-prefix">图版</span>
+                                    <span class="meryu-page-num">IV</span>
+                                    <span class="meryu-page-total">/ XIV</span>
+                                </span>
+                            </footer>
+                        </div>
+
+                        <div class="catalog-footer-demo">
+                            <footer class="meryu-footer">
+                                <span class="meryu-footer-left">
+                                    <span class="meryu-footer-deck">长序列注意力在线分块校准</span>
+                                    <span class="meryu-footer-sep" aria-hidden="true"></span>
+                                    <span class="meryu-footer-chapter">附录</span>
+                                </span>
+                                <span class="meryu-footer-rail" aria-hidden="true"></span>
+                                <span class="meryu-footer-right is-appendix">
+                                    <span class="meryu-page-prefix">附录</span>
+                                    <span class="meryu-page-num">B1</span>
+                                </span>
+                            </footer>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ==================== 第二组：八类页面版式 ==================== -->
+        <section id="group-2" class="catalog-group">
+            <div class="catalog-group-head">
+                <h2 class="catalog-group-title">第二组：八类页面版式</h2>
+                <span class="catalog-group-range">M03 - M10（1600 x 900 真实画板等比缩放）</span>
+            </div>
+
+            <!-- M03 -->
+            <article id="M03" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M03</span>
+                    <h3 class="catalog-name">同心浑天仪与正射黄道书扉</h3>
+                    <code class="catalog-selector">section[data-variant="cover"]</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>右翼所有圆环（外呼吸环、右下独立扇区五相月相、26px 两端全渐隐黄铜分度双主环、48 齿擒纵轮）100% 严格同心于右缘外枢轴；23.5 度倾斜黄道采用球面正射投影椭圆，与主环及过圆心径向照准丝在焦点处达到零误差三线共点相切；左栏主标题启用 <code>text-wrap: balance</code> 防孤字换行，配水平同轴针尖菱形双轨引线。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>用作整套演示文稿的开场扉页，在立住天文台古典精密气场的同时，把左侧完整安静的阅读面留给报告标题与团队署名。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-artboard" data-deck-title="长序列注意力在线分块校准">
+                    <div class="slides">
+                        <section data-variant="cover">
+                            <div class="meryu-cover-top">
+                                <div data-meryu-brand></div>
+                            </div>
+                            <div class="meryu-cover-main">
+                                <h1>长序列注意力在线分块校准</h1>
+                                <p class="meryu-cover-subtitle">面向 32K 至 128K 上下文的片上流式归约与数值误差界观测报告</p>
+                            </div>
+                            <div class="meryu-cover-bottom">
+                                <span>系统与推理架构组 · 2026 年春季报告</span>
+                                <span class="meryu-epigraph">lLYNkAkE Ameryu_lyuma ess olo/.</span>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </article>
+
+            <!-- M04 -->
+            <article id="M04" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M04</span>
+                    <h3 class="catalog-name">醒灯薄玻璃签条与铜版图志目录</h3>
+                    <code class="catalog-selector">section[data-variant="toc"] / .toc-grid / .toc-list / .toc-item[data-plates]</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>左栏沿双声部纵向子午线排布各章，标题右侧以点刻引线衔接 <code>data-plates</code> 图版区间；激活章行底浮起带 1px 顶边棱镜内高光的半透薄玻璃签条，轨上亮起斜椭圆天球星核；右栏默认挂载专为高挑比例手绘的 <code>340 x 480</code> 竖幅插画《子午悬仪 · 银羽星钟》。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>放在开场总览或章节切换处，一眼锁定即将进入的章节与对应图版跨度，撤去博物志插画时右栏自动收起。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-artboard" data-deck-title="长序列注意力在线分块校准">
+                    <div class="slides">
+                        <section data-variant="toc">
+                            <h2>观测目录</h2>
+                            <div class="toc-grid">
+                                <ol class="toc-list">
+                                    <li class="toc-item is-active" data-plates="图版 II - V">
+                                        <span class="toc-num">I</span>
+                                        <div class="toc-body">
+                                            <div class="toc-title">问题根源与在线分块原理</div>
+                                            <div class="toc-desc">剖析标准两趟归约的显存带宽瓶颈，建立单趟流式校准误差界。</div>
+                                        </div>
+                                    </li>
+                                    <li class="toc-item" data-plates="图版 VI - X">
+                                        <span class="toc-num">II</span>
+                                        <div class="toc-body">
+                                            <div class="toc-title">核函数流水线与定量评估</div>
+                                            <div class="toc-desc">展示双缓冲片上数据流与 4K 至 128K 单卡实测吞吐和显存对比。</div>
+                                        </div>
+                                    </li>
+                                    <li class="toc-item is-dim" data-plates="图版 XI - XIV">
+                                        <span class="toc-num">III</span>
+                                        <div class="toc-body">
+                                            <div class="toc-title">实验归档规范与部署清单</div>
+                                            <div class="toc-desc">汇总推理部署参数约束与附录中的证明和完整消融矩阵。</div>
+                                        </div>
+                                    </li>
+                                </ol>
+                                <div data-toc-folio="toc-meridian"></div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </article>
+
+            <!-- M05 -->
+            <article id="M05" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M05</span>
+                    <h3 class="catalog-name">23.5° 开襟翻衬与跨襟双轨章节页</h3>
+                    <code class="catalog-selector">section[data-variant="section"]</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>昼夜均以深靛丝绒斜披肩撞色切开画幅（内嵌同心天球暗纹），左翼章号下方默认挂载按 1:1 疏朗线宽定制的《斜襟燕尾 · 二十三度半星仪》；沿 23.5 度双金滚边斜襟向右翻开双折冰蓝/珠光薄纱内衬，在 <code>y = 396</code> 缺口悬空心弦月金扣并向右平滑拉出跨襟双轨托线。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>在大章节转场处用斜襟撞色与薄纱翻衬切换呼吸节奏，左右文字严格分栏不跨线，脚本同时将本页 <code>h2</code> 自动记为后续正文页的页脚章节名。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-artboard" data-deck-title="长序列注意力在线分块校准">
+                    <div class="slides">
+                        <section data-variant="section">
+                            <div class="meryu-section-left">
+                                <div class="meryu-section-num">I</div>
+                                <div data-section-folio="section-crest"></div>
+                            </div>
+                            <div class="meryu-section-right">
+                                <h2>问题根源与在线分块原理</h2>
+                                <p>分析长序列自注意力在高带宽显存与片上缓存之间的读写失衡，并给出单趟流式归约的误差界。</p>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </article>
+
+            <!-- M06 -->
+            <article id="M06" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M06</span>
+                    <h3 class="catalog-name">标准正文页骨架</h3>
+                    <code class="catalog-selector">section（默认无 data-variant）</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>左右 80px 版心与底栏页脚严格同轴，顶部挂载双声部挑锋铜版标题尺，外围包裹不封口套印压缘与铜版微压槽，主体直接在清透纸面上排布要点、引文与分栏内容，无需给每段文字套厚重外框。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>承担演示中最主力的内容页排版，可容纳纯文字手札、数据表、公式、架构图与代码块的任意组合。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-artboard" data-deck-title="长序列注意力在线分块校准">
+                    <div class="slides">
+                        <section>
+                            <h2>减少全局显存往返，直接在片上完成流式分块归约</h2>
+                            <div class="cols-major">
+                                <div class="stack-v">
+                                    <ul>
+                                        <li><strong>直接落在纸面的阅读主栏</strong>：核心论点以清晰字距与段距展开，无需再套一层外框；</li>
+                                        <li><strong>全版心统一的 80px 对齐线</strong>：顶部标题起笔、左侧要点与底部页脚共用同一纵轴。</li>
+                                    </ul>
+                                    <blockquote>
+                                        <p>在现代加速器上，减少一次高带宽显存往返所换回的时间，往往足以覆盖数倍的片上浮点重算。</p>
+                                        <cite>访存屋顶线测算手记 · 32K 序列基准</cite>
+                                    </blockquote>
+                                </div>
+                                <div class="stack-v">
+                                    <h3>关键观测口径</h3>
+                                    <p>单卡 A100 80 GB，BF16 输入配合 FP32 累加器，块大小 <code>64 x 64</code>。</p>
+                                    <hr>
+                                    <p>仅在确需强调唯一核心结论或退化限制时，再在右栏放置一枚重点匣，让整页保持 85% 以上的清透留白。</p>
+                                </div>
+                            </div>
+                            <div class="footnote-rail">页底口径附注条：自动贴在页脚上方，用于标注测试硬件与统计口径。</div>
+                        </section>
+                    </div>
+                </div>
+            </article>
+
+            <!-- M07 -->
+            <article id="M07" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M07</span>
+                    <h3 class="catalog-name">醒灯观星镜场 · 单句聚焦页</h3>
+                    <code class="catalog-selector">section[data-variant="focus"] / .focus-wrap / .focus-rail</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>背景垫入极淡的同心天球观测镜场暗纹与柔光晕，消除上下双星重复贴纸：上冠微拱天球地平双弧并托举全场唯一一盏棱镜弦月醒灯，下置无星的水平同轴空心针尖菱形双声部止尺，正中均衡排布眉签、42px 大号衬线核心句与补充说明。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>在密集图表或公式推导之间转换呼吸节奏，用整页安静聚光只讲透一条关键不变量或阶段判断。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-artboard" data-deck-title="长序列注意力在线分块校准">
+                    <div class="slides">
+                        <section data-variant="focus">
+                            <div class="focus-wrap">
+                                <div class="focus-eyebrow">阶段小结</div>
+                                <p class="focus-quote">省去一次全局显存往返并不以牺牲数值精度为代价，关键在于把指数缩放前移到片上累加器。</p>
+                                <p class="focus-sub">单趟分块归约把 32K 序列的注意力显存复杂度由二次降为线性，为下一章核函数实现定下边界。</p>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </article>
+
+            <!-- M08 -->
+            <article id="M08" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M08</span>
+                    <h3 class="catalog-name">博物志三尺度套印装帧页</h3>
+                    <code class="catalog-selector">section[data-variant="folio"] / [data-folio-corner|rule|plate]</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>默认挂载专为观测归档场景手绘的双态三尺度套件《星历悬穹 · 浑仪观测台》（<code>celestial-vault</code>）：左上四分仪羽卷角花与 <code>M01</code> 书页双轨在 <code>(32px, 26px)</code> 无缝续接，左栏标题下接破环小浑仪与薄纱羽波分隔尺，右栏主图版以 <code>-25°</code> 前后双椭圆分度环真三维环抱观星穹顶，13 扇余弦透视尖拱花窗中非对称点亮 3 扇暖灯，右上折射望远镜锁定目标星准星。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>成套展示页角、分隔尺与主图版三尺度装帧（也可切换为《蝶仪》《书中潮》或《游天馆》《星潮漏》等新归档彩釉画版），适合研究背景、基准观测与归档规范页；撤去插画后仍保持双栏铜版画框秩序。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-artboard" data-deck-title="长序列注意力在线分块校准">
+                    <div class="slides">
+                        <section data-variant="folio">
+                            <div data-folio-corner="celestial-vault"></div>
+                            <div class="cols-minor align-center">
+                                <div>
+                                    <h2>长周期基准观测与图版归档规范</h2>
+                                    <div data-folio-rule="celestial-vault"></div>
+                                    <ol>
+                                        <li><strong>原始读数成套入档</strong>：同步保存驱动版本、显存峰值与中位数日志；</li>
+                                        <li><strong>双态高对比度出图</strong>：曲线绑定语义色值，适应暗室投影与白底打印；</li>
+                                        <li><strong>异常分块单独留痕</strong>：触及退化阈值时自动存档核函数追踪记录。</li>
+                                    </ol>
+                                </div>
+                                <figure class="plate-mount">
+                                    <div data-folio-plate="celestial-vault"></div>
+                                    <figcaption>图版示例 · 星历悬穹 · 浑仪观测台（双态自适应三尺度套印）</figcaption>
+                                </figure>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </article>
+
+            <!-- M09 -->
+            <article id="M09" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M09</span>
+                    <h3 class="catalog-name">书籍牌记与藏书印致谢尾页</h3>
+                    <code class="catalog-selector">section[data-variant="colophon"] / .colophon-wrap / .colophon-grid</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>沿用封面渐晕底色的书籍牌记收束页：自上而下依次为品牌字标、专为尾页手绘的 <code>320 x 112</code> 左右镜像对称藏书印尾花《星回牌记 · 双羽浑仪藏书印》、结语主标题、带罗马编号与顶边内高光的半透牌记三栏账格、铜版索引跳转书签与塔语落款。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>用作主线汇报收官页，像古典图志卷末牌记一样优雅收纳致谢团队、复现归档口径以及问答附录快捷入口。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-artboard" data-deck-title="长序列注意力在线分块校准">
+                    <div class="slides">
+                        <section data-variant="colophon">
+                            <div class="colophon-wrap">
+                                <div data-meryu-brand></div>
+                                <div class="colophon-ornament">
+                                    <div data-colophon-folio="colophon-seal" data-folio-role="rule"></div>
+                                </div>
+                                <h2 class="colophon-title">感谢聆听 · 欢迎交流与质询</h2>
+                                <div class="colophon-grid">
+                                    <div class="colophon-cell">
+                                        <strong>致谢与协作</strong>
+                                        <span>感谢内核编译团队提供双缓冲排程建议与数值验证回归支持。</span>
+                                    </div>
+                                    <div class="colophon-cell">
+                                        <strong>复现归档</strong>
+                                        <span>测试脚本与参数表按单卡 A100 80 GB 口径整理并随册归档。</span>
+                                    </div>
+                                    <div class="colophon-cell">
+                                        <strong>问答索引</strong>
+                                        <span>点击下方书签可直接切入附录查看误差证明与完整消融表。</span>
+                                    </div>
+                                </div>
+                                <div class="colophon-links">
+                                    <a class="backup-ref" href="#M10">附录 B1 · 误差上界证明</a>
+                                    <a class="backup-ref" href="#M10">附录 B2 · 完整消融矩阵</a>
+                                </div>
+                                <div class="colophon-imprint">
+                                    <span class="meryu-epigraph">lLYNkAkE Ameryu_lyuma ess olo/.</span>
+                                    <span> · 系统与推理架构组 · 2026</span>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </article>
+
+            <!-- M10 -->
+            <article id="M10" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M10</span>
+                    <h3 class="catalog-name">问答附录备份页</h3>
+                    <code class="catalog-selector">section[data-backup] / .backup-badge / a.backup-ref</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>与标准正文页严守同一 <code>h2</code> 垂直基线高度（翻页不跳高）：右上版心仅以安静的斜体衬线眉角题铭与细星点标示卷次（<code>.backup-badge</code>），右下页脚切为冰青色 <code>附录 B1</code> 且不占主线总页数，配无框细底丝书卷跳转引签（<code>a.backup-ref</code>）。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>放在牌记尾页之后收纳完整数学证明、长消融表或答疑备查页，答辩提问时通过书签在正文与附录间一键往返。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-artboard" data-deck-title="长序列注意力在线分块校准">
+                    <div class="slides">
+                        <section data-backup>
+                            <span class="backup-badge">附录 · 图版 B1</span>
+                            <h2>在线归约误差上界的归纳证明草图</h2>
+                            <div class="cols-major">
+                                <div class="stack-v">
+                                    <ol>
+                                        <li><strong>单步缩放收缩性</strong>：当新分块局部极大值更新时，重标定系数恒落在 <code>(0, 1]</code> 区间，历史分块舍入误差只受指数衰减而不被放大；</li>
+                                        <li><strong>累加器精度边界</strong>：在 BF16 乘加配合片上 FP32 累加器下，512 个分块归约后的相对误差上界严格小于两趟标准实现的 1.15 倍。</li>
+                                    </ol>
+                                    <div>
+                                        <a class="backup-ref" href="#M06">返回正文主线 · 图版 IV</a>
+                                    </div>
+                                </div>
+                                <div class="plaque">
+                                    <h3>实测核验口径</h3>
+                                    <p>在 32K 至 128K 随机与真实长文档样本上，单趟流式归约相对 FP64 参考值的最大偏差稳定在 <code>1.8e-4</code> 以内。</p>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ==================== 第三组：标题、列表与叙事论证模块 ==================== -->
+        <section id="group-3" class="catalog-group">
+            <div class="catalog-group-head">
+                <h2 class="catalog-group-title">第三组：标题、列表与叙事论证模块</h2>
+                <span class="catalog-group-range">M11 - M19（1:1 真实字号与线宽直出）</span>
+            </div>
+
+            <!-- M11 -->
+            <article id="M11" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M11</span>
+                    <h3 class="catalog-name">正文叶签精修标题羽丝与小节标题</h3>
+                    <code class="catalog-selector">h2（叶签羽丝） / h3（子节标题）</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>主标题 <code>h2</code> 为 38px 衬线字，下方承袭 <code>chord</code>「叶签精修」（Quilltip）笔法：左端一笔有起笔、微丰与挑锋的闭合暖金叶签托出纤细四芒星蕊与冰青短羽分叉，主羽丝向右自然收尖消隐于留白；次级标题 <code>h3</code> 为 23px 衬线粗体无底线。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd><code>h2</code> 固定在每张正文页顶部写一句核心判断，撤掉所有插画也能立住 Meryu 印张辨识度，同时后半段留白渐隐不抢正文；<code>h3</code> 用于分栏或匣内划分小节。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-pad">
+                    <h2>单趟流式归约按四步推进，同时严守片上容量边界</h2>
+                    <h3>次级小节标题样式示例（23px 衬线字）</h3>
+                    <p>正文段落为 20px 无衬线字，行距 1.62，用于紧接小节标题展开具体技术说明。</p>
+                </div>
+            </article>
+
+            <!-- M12 -->
+            <article id="M12" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M12</span>
+                    <h3 class="catalog-name">翎签羽茎列表与潮汐羽桥分隔丝</h3>
+                    <code class="catalog-selector">ul / ol / hr</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>无序列表一级项采用「翎签」（Pinion）自然挑笔羽瓣与冰青微露，二级嵌套项采用「羽茎」（Quillstem）轻弯短羽；有序列表左侧为右对齐斜体衬线罗马序号配竖向细金丝；<code>hr</code> 为对向收锋的潮汐羽桥曲线，中央由纤细弦月轻托四芒星蕊。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>用于罗列并列论点、二级拆解和顺序步骤；<code>hr</code> 用于在同一栏内清爽切分上下两组论述。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-pad">
+                    <div class="cols-2">
+                        <div>
+                            <ul>
+                                <li><strong>一级无序要点</strong>：左侧以翎签（Pinion）自然挑笔羽瓣导引视线：
+                                    <ul>
+                                        <li>二级嵌套子项改用羽茎（Quillstem）轻弯短羽缩进；</li>
+                                        <li>字号与行距保持清晰层级，不挤占正文宽度。</li>
+                                    </ul>
+                                </li>
+                                <li>另一条并列无序论点，与上方保持固定段距。</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <ol>
+                                <li><strong>有序步骤一</strong>：读取当前查询分块并常驻寄存器；</li>
+                                <li><strong>有序步骤二</strong>：按列流式扫描键值分块并更新缩放分母；</li>
+                                <li><strong>有序步骤三</strong>：扫描结束后单次归一化写回输出张量。</li>
+                            </ol>
+                        </div>
+                    </div>
+                    <hr>
+                    <p>上方是一条原生 <code>&lt;hr&gt;</code> 潮汐羽桥分隔丝，可直接切分上下两段内容。</p>
+                </div>
+            </article>
+
+            <!-- M13 -->
+            <article id="M13" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M13</span>
+                    <h3 class="catalog-name">大曲率天球掠角重点卷叶与断裂警示卷叶</h3>
+                    <code class="catalog-selector">.plaque / .plaque.plaque-seal</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>彻底去框化的「局部窥见天球尺度」卷叶：一段大曲率黄铜分度弧自左上外侧掠过文字，在切点化作冰青切线托起标题；警示态 <code>.plaque-seal</code> 则以朱砂在切点处断裂错位，直接用「完整轨道 vs 断裂轨道」传达不变量与退化边界。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd><code>.plaque</code> 用来托出一页里的核心定义或系统不变量；<code>.plaque-seal</code> 用来坦诚标出方法适用边界、退化条件或风险提示。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-pad">
+                    <div class="cols-2">
+                        <div class="plaque">
+                            <h3>核心不变量（常规重点匣）</h3>
+                            <p>任意时刻片上 SRAM 仅保留单个 <code>64 x 64</code> 分数块与行级状态向量，<code>N x N</code> 中间概率矩阵不落盘。</p>
+                        </div>
+                        <div class="plaque plaque-seal">
+                            <h3>适用边界与退化条件（警示匣）</h3>
+                            <p>当单头维度超过 <code>256</code> 或存在不规则稀疏掩码时，共享内存占用逼近上限，需退回 <code>32</code> 列半块调度。</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- M14 -->
+            <article id="M14" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M14</span>
+                    <h3 class="catalog-name">棱镜折射光柱观星引文</h3>
+                    <code class="catalog-selector">blockquote / cite</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>无框纯光学引文：左侧以 <code>-23.5°</code> 暖金与冰青微错位的棱镜色散光柱轻切起笔，正文与右对齐斜体 <code>cite</code> 之间由水平地平弧与偏心椭圆轨道相切交汇引向出处。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>用来引用论文原话、系统工程设计公理、审稿交流摘录或标准规范条文。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-pad">
+                    <blockquote>
+                        <p>在现代加速器上，减少一次高带宽显存往返所换回的时间，往往足以覆盖数倍的片上浮点重算。</p>
+                        <cite>分块归约核函数设计手记 · 访存屋顶线测算</cite>
+                    </blockquote>
+                </div>
+            </article>
+
+            <!-- M15 -->
+            <article id="M15" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M15</span>
+                    <h3 class="catalog-name">天球地平双弧收束批注</h3>
+                    <code class="catalog-selector">.takeaway</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>无底盒页底收束批注：左侧以纤细内凹星点定标，下方轻托一缕 Tern <code>skim</code> 掠水星芒收锋笔触，将全页数据稳稳收束成一句话。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>放在数据表、实验曲线或双联对比下方，用一句话帮听众直接带走本页最核心的实测结论。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-pad">
+                    <div class="takeaway">
+                        <strong>实测结论：</strong>在单卡 A100 80 GB、BF16 精度与 32K 序列条件下，在线分块校准将吞吐由 74.2 提升至 178.9 TFLOP/s，显存由 31.4 GB 降至 11.3 GB。
+                    </div>
+                </div>
+            </article>
+
+            <!-- M16 -->
+            <article id="M16" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M16</span>
+                    <h3 class="catalog-name">横向星轨演进步骤条</h3>
+                    <code class="catalog-selector">.orbit-steps / .orbit-step.fragment / .orbit-step.is-active</code>
+                    <a class="catalog-nav-link" href="./index.html#/slide-pipeline">演练渐进 ↗</a>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>横向排布的等宽步骤列，双声部平行天球航迹线精准穿过各步 <code>38px</code> 双圈罗马序号表盘中心；加 <code>.is-active</code> 的当前步<strong>完整保留罗马序号</strong>，外圈浮现 <code>-23.5°</code> 斜椭圆星环与北极星芒，底部拨起一缕金青双错峰 <code>pluck</code> 挑弦波纹。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>用来展示 3 到 5 个按时间或数据流依次推进的流水线阶段，并一眼标明当前页聚焦在哪一步。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-pad">
+                    <div class="orbit-steps" aria-label="横向星轨四步示例">
+                        <div class="orbit-step">
+                            <span class="orbit-node">I</span>
+                            <strong>键值分块载入</strong>
+                            <span>按 64 列切块预取至片上缓存</span>
+                        </div>
+                        <div class="orbit-step is-active">
+                            <span class="orbit-node">II</span>
+                            <strong>局部极值校准</strong>
+                            <span>即时合并新旧最大值避免溢出</span>
+                        </div>
+                        <div class="orbit-step">
+                            <span class="orbit-node">III</span>
+                            <strong>累加器重标定</strong>
+                            <span>单次指数缩放修正历史输出</span>
+                        </div>
+                        <div class="orbit-step">
+                            <span class="orbit-node">IV</span>
+                            <strong>终态写回显存</strong>
+                            <span>扫描完毕后仅执行一次归一化</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- M17 -->
+            <article id="M17" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M17</span>
+                    <h3 class="catalog-name">纵向子午线推演时间轴</h3>
+                    <code class="catalog-selector">.chronicle / .chronicle-item.fragment / .chronicle-pin</code>
+                    <a class="catalog-nav-link" href="./index.html#/slide-theorem">演练渐进 ↗</a>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>左侧为严格对准 <code>36px</code> 节点圆心的双声部竖直子午铅垂线，各步圆盘内保留清晰罗马序号；加 <code>.is-active</code> 的焦点项外环套上 <code>-23.5°</code> 斜椭圆星环，右侧说明区下方以 <code>pluck</code> 挑弦波纹轻托焦点。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>适合在分栏里纵向展开算法三步推导、故障排查链路或版本演进脉络，常与命题匣或架构图并排搭配。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-pad">
+                    <div class="chronicle" style="max-width: 660px;">
+                        <div class="chronicle-item">
+                            <span class="chronicle-pin">I</span>
+                            <div class="chronicle-content">
+                                <div class="chronicle-title">计算当前块得分与局部极值</div>
+                                <div class="chronicle-desc">对载入的键值分块执行矩阵乘并求出行内最大值，避免直接求指数触发浮点上溢。</div>
+                            </div>
+                        </div>
+                        <div class="chronicle-item is-active">
+                            <span class="chronicle-pin">II</span>
+                            <div class="chronicle-content">
+                                <div class="chronicle-title">同步重标定历史分母与输出</div>
+                                <div class="chronicle-desc">取新旧最大值的较大者作为统一基准，以单一衰减因子把历史累加器折算到当前尺度。</div>
+                            </div>
+                        </div>
+                        <div class="chronicle-item">
+                            <span class="chronicle-pin">III</span>
+                            <div class="chronicle-content">
+                                <div class="chronicle-title">累加新块贡献并推进指针</div>
+                                <div class="chronicle-desc">叠加当前块加权值后释放该块缓存，全部分块结束后仅在写回前执行一次除法。</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- M18 -->
+            <article id="M18" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M18</span>
+                    <h3 class="catalog-name">23.5° 斜轴枢纽双联对照</h3>
+                    <code class="catalog-selector">.diptych / .diptych-pane.is-prior | .is-ours / .diptych-axis</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>两翼彻底撤框留白，以中央 <code>23.5°</code> 斜倾子午标尺与「左虚断朱砂半环 / 右实线暖金分度半环」星核枢纽一轴分两界；左翼标题下配朱砂点断阻滞轨，右翼配金青 <code>pluck</code> 挑弦流光收锋轨。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>用于研究动机页或架构选型页，并排对照改造前后、基线瓶颈与本文突破。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-pad">
+                    <div class="diptych">
+                        <div class="diptych-pane is-prior">
+                            <div class="diptych-head">
+                                <span class="diptych-label">已有瓶颈</span>
+                                <h3 class="diptych-title">全局分数矩阵反复写回显存</h3>
+                            </div>
+                            <ul>
+                                <li>标准实现需先把 <code>N x N</code> 得分矩阵落盘，32K 序列在 80 GB 显卡上直接溢出。</li>
+                                <li>梯度检查点虽把显存压至 31.4 GB，但反向重算导致吞吐停留在 74.2 TFLOP/s。</li>
+                            </ul>
+                        </div>
+                        <div class="diptych-axis" aria-hidden="true"></div>
+                        <div class="diptych-pane is-ours">
+                            <div class="diptych-head">
+                                <span class="diptych-label">本文方案</span>
+                                <h3 class="diptych-title">片上分块单趟流式校准</h3>
+                            </div>
+                            <ul>
+                                <li>沿键值维切分为 <code>64</code> 长度分块，片上即时更新局部极值与缩放分母。</li>
+                                <li>单卡 A100 实测吞吐升至 178.9 TFLOP/s，峰值显存同步降至 11.3 GB。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- M19 -->
+            <article id="M19" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M19</span>
+                    <h3 class="catalog-name">古典专著铜版夹轨命题排印</h3>
+                    <code class="catalog-selector">.theorem / .theorem-badge / .theorem-title / .theorem-body / .theorem-note</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>左右完全敞开留白的古典天文专著铜版排印：顶部自斜体眉题向右延展精细双折眉线与中央双菱星结，附注栏以星历点线隔开，底部由星座折线收束至右下同心虚环四芒星证毕印（Q.E.D.）。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>用来正式陈述定理、命题、核心不变量或研究问题（RQ），并在底部附注成立口径与误差上界。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-pad">
+                    <div class="theorem">
+                        <span class="theorem-badge">命题 I</span>
+                        <h3 class="theorem-title">在线归一化累加器的有限精度等价界</h3>
+                        <div class="theorem-body">
+                            <p>在 BF16 乘加配合 FP32 累加器下，按列分块维护局部极值与缩放分母时，历史舍入误差在每次重标定中仅受压缩而不放大。</p>
+                        </div>
+                        <div class="theorem-note">
+                            成立口径：单卡 A100 80 GB，32K 序列，头维度 128，块大小 64，实测相对最大误差 1.4e-4，低于 1.8e-4 理论界。
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ==================== 第四组：数据、图表、代码与公式模块 ==================== -->
+        <section id="group-4" class="catalog-group">
+            <div class="catalog-group-head">
+                <h2 class="catalog-group-title">第四组：数据、图表、代码与公式模块</h2>
+                <span class="catalog-group-range">M20 - M26（1:1 原始尺寸，含离线 KaTeX 与代码高亮）</span>
+            </div>
+
+            <!-- M20 -->
+            <article id="M20" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M20</span>
+                    <h3 class="catalog-name">望远镜正圆浑天十字四象限盘</h3>
+                    <code class="catalog-selector">.quadrant / .quadrant-stage / .quadrant-zone / .quadrant-point</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>承袭《蝶仪》背景天区的古典星图坐标页（彻底告别闭合 360° 雷达准星盘）：两条掠过天区的大圆黄道虚弧与右上象限一段局部黄铜分度断弧自然交织，十字子午发丝线轻巧开叉收锋；已有方案为静谧空心银星环，<code>.is-ours</code> 为弦月断弧轻拢的修长四芒主星。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>用于相关工作定位或双指标权衡分析（如数值精度 vs 片上吞吐），一眼交代既有方案分布缺口与本文所处理想象限。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-pad">
+                    <div class="quadrant">
+                        <div class="quadrant-stage" aria-label="四象限定位图示例">
+                            <div class="quadrant-axis-x">片上复用率与吞吐（高）</div>
+                            <div class="quadrant-axis-y">数值精确度（高）</div>
+                            <div class="quadrant-zone is-tl">高精度 · 访存受限</div>
+                            <div class="quadrant-zone is-tr">高精度 · 算力释放</div>
+                            <div class="quadrant-zone is-bl">近似损失 · 带宽受限</div>
+                            <div class="quadrant-zone is-br">高吞吐 · 存在误差</div>
+
+                            <div class="quadrant-point" style="--x: 20%; --y: 80%;">
+                                <span class="quadrant-dot"></span>
+                                <span class="quadrant-tag">标准两趟实现</span>
+                            </div>
+                            <div class="quadrant-point" style="--x: 42%; --y: 74%;">
+                                <span class="quadrant-dot"></span>
+                                <span class="quadrant-tag">梯度检查点</span>
+                            </div>
+                            <div class="quadrant-point" style="--x: 74%; --y: 34%;">
+                                <span class="quadrant-dot"></span>
+                                <span class="quadrant-tag">稀疏滑窗近似</span>
+                            </div>
+                            <div class="quadrant-point is-ours" style="--x: 84%; --y: 78%;">
+                                <span class="quadrant-dot"></span>
+                                <span class="quadrant-tag">在线分块校准</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- M21 -->
+            <article id="M21" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M21</span>
+                    <h3 class="catalog-name">六分仪双分度弧大数字指标卡</h3>
+                    <code class="catalog-selector">.dial-stat / .dial-value / .dial-unit / .dial-label / .dial-delta</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>安静的天文历书大读数排印（拒绝汽车仪表盘式的密齿表头）：顶眉仅掠过一缕有粗细呼吸的轻羽断弧与单枚细星，等宽衬线大数字下方轻垫一笔「水痕」（Wakelet）短羽丝，下接说明行与纯粹斜体衬线增幅批注，三列并置依然清透耐看。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>常在定量评估页顶部并排摆放 3 个，第一眼亮出吞吐、显存与数值误差三项核心实测读数。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-pad">
+                    <div class="cols-3">
+                        <div class="dial-stat">
+                            <div class="dial-value">178.9<span class="dial-unit">TFLOP/s</span></div>
+                            <div class="dial-label">32K 序列单卡实测吞吐</div>
+                            <span class="dial-delta">较检查点基线 74.2 提升 2.41×</span>
+                        </div>
+                        <div class="dial-stat">
+                            <div class="dial-value">11.3<span class="dial-unit">GB</span></div>
+                            <div class="dial-label">单卡峰值显存占用</div>
+                            <span class="dial-delta">较 31.4 GB 基线降低 64.0%</span>
+                        </div>
+                        <div class="dial-stat">
+                            <div class="dial-value">1.4e-4<span class="dial-unit">相对误差</span></div>
+                            <div class="dial-label">BF16 对齐 FP64 参考值</div>
+                            <span class="dial-delta">单卡 A100 80 GB，头维度 128</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- M22 -->
+            <article id="M22" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M22</span>
+                    <h3 class="catalog-name">纯 HTML 游标卡尺横向对比条</h3>
+                    <code class="catalog-selector">.vernier-bars / .vernier-row.fragment / .vernier-fill</code>
+                    <a class="catalog-nav-link" href="./index.html#/slide-eval">演练渐进 ↗</a>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>星历精密游标对比尺：左端立零点准线，下方铺虚点引导基轨与四等分微刻度，细长光束主丝末端配 <code>23.5°</code> 斜光针同心星标游标（当前方案金青双折射，溢出态为朱砂断裂虚线），无矩形整行底带，视线直贯右侧读数。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>无需外部图表脚本，直接在 HTML 里排布单维度的显存、延迟或吞吐横向对比。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-pad">
+                    <div class="vernier-bars" style="max-width: 780px;">
+                        <div class="vernier-row is-overflow">
+                            <span class="vernier-label">标准两趟实现</span>
+                            <div class="vernier-track"><div class="vernier-fill" style="--pct: 100%;"></div></div>
+                            <span class="vernier-val">&gt; 80.0 GB</span>
+                        </div>
+                        <div class="vernier-row is-baseline">
+                            <span class="vernier-label">梯度检查点</span>
+                            <div class="vernier-track"><div class="vernier-fill" style="--pct: 39.25%;"></div></div>
+                            <span class="vernier-val">31.4 GB</span>
+                        </div>
+                        <div class="vernier-row is-baseline">
+                            <span class="vernier-label">32 列静态分块</span>
+                            <div class="vernier-track"><div class="vernier-fill" style="--pct: 23.25%;"></div></div>
+                            <span class="vernier-val">18.6 GB</span>
+                        </div>
+                        <div class="vernier-row is-current">
+                            <span class="vernier-label">在线分块校准</span>
+                            <div class="vernier-track"><div class="vernier-fill" style="--pct: 14.125%;"></div></div>
+                            <span class="vernier-val">11.3 GB</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- M23 -->
+            <article id="M23" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M23</span>
+                    <h3 class="catalog-name">双顶线星历数据表与铜版状态微签</h3>
+                    <code class="catalog-selector">table / tr.is-current / .tag / .tag-optic / .tag-seal</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>古典天文年鉴式双顶线留白三线表：去除表头重色块与左缘生硬竖条，<code>tr.is-current</code> 改以上下渐隐金青夹丝与星核锚点轻托当前方案；状态列使用星点配单笔渐隐底丝的斜体旁注字标。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>用于定量实验主表、消融矩阵和配置参数对比，配合 <code>.accent</code> / <code>.accent-gold</code> 标出最优指标读数。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-pad">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>访存策略</th>
+                                <th>状态</th>
+                                <th align="right">峰值显存</th>
+                                <th align="right">吞吐 (TFLOP/s)</th>
+                                <th align="right">相对误差</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="dim">
+                                <td>标准两趟实现</td>
+                                <td><span class="tag tag-seal">显存溢出</span></td>
+                                <td align="right">&gt; 80.0 GB</td>
+                                <td align="right">未完成</td>
+                                <td align="right">-</td>
+                            </tr>
+                            <tr class="dim">
+                                <td>梯度检查点</td>
+                                <td><span class="tag">基线</span></td>
+                                <td align="right">31.4 GB</td>
+                                <td align="right">74.2</td>
+                                <td align="right">1.2e-4</td>
+                            </tr>
+                            <tr class="is-current">
+                                <td>在线分块校准</td>
+                                <td><span class="tag tag-optic">当前方案</span></td>
+                                <td align="right"><span class="accent">11.3 GB</span></td>
+                                <td align="right"><span class="accent-gold">178.9</span></td>
+                                <td align="right">1.4e-4</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <!-- M24 -->
+            <article id="M24" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M24</span>
+                    <h3 class="catalog-name">顶缘光学细丝与铜版语种签代码框</h3>
+                    <code class="catalog-selector">pre[data-lang] / code.language-python / data-line-numbers</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>天文观测手稿式算法代码槽：左缘垂入一道渐丰收锋的 <code>lilt/tail</code> 羽尾丝护住行号栏，顶沿以星点锚定三段真透明眉线并将斜体语种签（<code>Python</code>）自然嵌进破线口；内含离线 highlight.js 18 色双态着色，焦点行以暖金行号与极轻光带点亮。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>用来展示核心伪代码、核函数实现片段或配置脚本，并通过 <code>data-line-numbers</code> 锁定讲解行。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-pad">
+                    <pre data-lang="Python"><code class="language-python" data-trim data-line-numbers="6-11">
+def online_tile_attention(q_blk, kv_tiles, scale):
+    # 在片上初始化 FP32 累加器与行级统计状态
+    acc = zeros_fp32(q_blk.shape)
+    m_i, l_i = full_neg_inf(q_blk.rows), zeros_fp32(q_blk.rows)
+
+    for k_blk, v_blk in kv_tiles:
+        scores = (q_blk @ k_blk.T) * scale
+        m_new = maximum(m_i, row_max(scores))
+        alpha = exp(m_i - m_new)
+        p_blk = exp(scores - m_new)
+        l_i = l_i * alpha + row_sum(p_blk)
+        acc = acc * alpha + p_blk @ v_blk
+        m_i = m_new
+
+    return acc / l_i, m_i + log(l_i)
+                    </code></pre>
+                </div>
+            </article>
+
+            <!-- M25 -->
+            <article id="M25" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M25</span>
+                    <h3 class="catalog-name">离线局部染色公式铜版托匣</h3>
+                    <code class="catalog-selector">.math-plate / .math-num / .math-gloss + KaTeX \htmlClass</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>古典天文专著式无框公式排印：左右由两笔腰部微丰、两端收尖至零的纯粹书法弯月括弧轻拢（无杂乱刻度与贴纸），右侧配斜体式号（<code>.math-num</code>），底沿释义栏以短羽笔触对应局部染色子项。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>在方法推导页把沿用旧项淡化、把本文新增的在线缩放因子与关键极值提色，并在同一匣底直接完成符号释义，无需听众跨栏找变量定义。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-pad">
+                    <div class="math-plate">
+                        <div class="math-plate-stage">
+                            <div class="math-plate-expr" data-katex-expr="\ell^{(j)} = \htmlClass{dim}{\ell^{(j-1)}} \cdot \htmlClass{accent}{e^{m^{(j-1)} - m^{(j)}}} + \sum_{i \in B^{(j)}} e^{x_i - \htmlClass{accent-gold}{m^{(j)}}}"></div>
+                            <span class="math-num">（式 I）</span>
+                        </div>
+                        <div class="math-gloss">
+                            <span class="math-gloss-item dim"><span class="math-gloss-dot"></span>历史分块累加分母</span>
+                            <span class="math-gloss-item accent"><span class="math-gloss-dot"></span>单步指数重标定衰减因子</span>
+                            <span class="math-gloss-item accent-gold"><span class="math-gloss-dot"></span>合并后当前全局行极值</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- M26 -->
+            <article id="M26" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M26</span>
+                    <h3 class="catalog-name">同风格内嵌 SVG 架构框图与图例栏</h3>
+                    <code class="catalog-selector">.diagram-frame / svg.meryu-diagram .fragment / .diagram-legend</code>
+                    <a class="catalog-nav-link" href="./index.html#/slide-kernel">演练渐进 ↗</a>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>严格依循 <code>scenarios.md</code>「细引线连接等宽标签，以四芒星标出关键节点，箭头只表达方向」重绘的星轨引线图解：彻底废除多边形套盒，片上归约域由两道开放天球分度断弧虚拢，外部访存以细引线锚定空心银星环，本文核心算子以叶签底笔与弦月四芒星标定，流线轻盈连贯。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>用于系统架构图、片上流水线框图和改动前后通路对比，随昼夜模式自动切换星点、引线与文字对比度。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-pad">
+                    <div class="diagram-frame" style="max-width: 800px;">
+                        <svg class="meryu-diagram" viewBox="0 0 680 314" role="img" aria-label="双缓冲片上分块校准星轨引线图解示例">
+                            <defs>
+                                <path id="catDiagStar" d="M0 -8.2Q.42 -.45 5.4 0Q.42 .45 0 8.2Q-.42 .45 -5.4 0Q-.42 -.45 0 -8.2Z"/>
+                                <marker id="catArrowMuted" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+                                    <path d="M1.8 2 L8.2 5 L1.8 8" fill="none" stroke="var(--meryu-silver)" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                                </marker>
+                                <marker id="catArrowActive" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.6" markerHeight="6.6" orient="auto">
+                                    <path d="M1.8 1.8 L8.5 5 L1.8 8.2" fill="none" stroke="var(--meryu-optic-ink)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                                </marker>
+                            </defs>
+
+                            <ellipse class="diag-group" cx="346" cy="166" rx="152" ry="136"/>
+                            <path d="M234 44 A154 144 0 0 0 234 286 M458 44 A154 144 0 0 1 458 286" fill="none" stroke="var(--meryu-silver)" stroke-opacity="0.38" stroke-width="1" stroke-linecap="round"/>
+                            <path d="M468 82 A144 134 0 0 1 477 216" fill="none" stroke="var(--meryu-gold-pin)" stroke-opacity="0.48" stroke-width="0.9" stroke-linecap="round"/>
+                            <path d="M471 96L477 94M478 122L483 121M481 148L488 148M479 174L484 175M474 200L480 202" stroke="var(--meryu-gold-pin)" stroke-opacity="0.46" stroke-width="0.8" stroke-linecap="round"/>
+                            <path d="M214 228 Q346 184 482 98" fill="none" stroke="var(--meryu-gold-pin)" stroke-opacity="0.18" stroke-width="0.85" stroke-dasharray="9 5 1.5 5"/>
+                            <text class="diag-group-title" x="346" y="38" text-anchor="middle">片上 SRAM 双缓冲归约域</text>
+
+                            <g class="diag-node is-muted">
+                                <text x="132" y="85" text-anchor="end">HBM 读取 Q</text>
+                                <text class="diag-label" x="132" y="108" text-anchor="end">常驻寄存器</text>
+                                <line x1="20" y1="93" x2="140" y2="93" stroke="var(--meryu-silver-soft)" stroke-opacity="0.44" stroke-width="0.9"/>
+                                <circle cx="144" cy="93" r="3.8" fill="var(--meryu-paper)" stroke="var(--meryu-silver)" stroke-width="1.2"/>
+                            </g>
+                            <g class="diag-node is-muted">
+                                <text x="132" y="207" text-anchor="end">HBM 预取 K/V</text>
+                                <text class="diag-label" x="132" y="230" text-anchor="end">双缓冲队列</text>
+                                <line x1="20" y1="215" x2="140" y2="215" stroke="var(--meryu-silver-soft)" stroke-opacity="0.44" stroke-width="0.9"/>
+                                <circle cx="144" cy="215" r="3.8" fill="var(--meryu-paper)" stroke="var(--meryu-silver)" stroke-width="1.2"/>
+                            </g>
+
+                            <g class="diag-node">
+                                <rect x="228" y="64" width="236" height="50" rx="2"/>
+                                <path d="M236 114 Q346 113 456 114" fill="none" stroke="var(--meryu-silver-soft)" stroke-opacity="0.44" stroke-width="0.9"/>
+                                <text x="346" y="85" text-anchor="middle">分块点积 S_ij = Q_i K_j^T</text>
+                                <text class="diag-label" x="346" y="104" text-anchor="middle">64 x 64 局部块 · 不落盘</text>
+                                <circle cx="228" cy="89" r="3.4" fill="var(--meryu-paper)" stroke="var(--meryu-silver)" stroke-width="1.15"/>
+                            </g>
+                            <g class="diag-node is-ours">
+                                <rect x="224" y="143" width="244" height="56" rx="2"/>
+                                <path d="M226 199Q258 197.2 346 198.3L466 198.9L340 199.5Q256 199.2 226 199Z"/>
+                                <text x="346" y="168" text-anchor="middle">在线极值与分母重标定</text>
+                                <text class="diag-label" x="346" y="188" text-anchor="middle">m_new = max(m, rowmax) · alpha</text>
+                            </g>
+                            <g class="diag-node is-ours">
+                                <rect x="224" y="224" width="244" height="54" rx="2"/>
+                                <path d="M226 278Q258 276.2 346 277.3L466 277.9L340 278.5Q256 278.2 226 278Z"/>
+                                <text x="346" y="248" text-anchor="middle">FP32 累加器流式更新</text>
+                                <text class="diag-label" x="346" y="267" text-anchor="middle">acc = acc * alpha + P_ij V_j</text>
+                            </g>
+
+                            <g class="diag-node is-muted">
+                                <circle cx="546" cy="251" r="3.8" fill="var(--meryu-paper)" stroke="var(--meryu-silver)" stroke-width="1.2"/>
+                                <line x1="550" y1="251" x2="664" y2="251" stroke="var(--meryu-silver-soft)" stroke-opacity="0.44" stroke-width="0.9"/>
+                                <text x="558" y="243" text-anchor="start">写回输出 O</text>
+                                <text class="diag-label" x="558" y="266" text-anchor="start">终态归一化</text>
+                            </g>
+
+                            <path class="diag-edge" d="M148 93 C178 93, 196 89, 221 89" marker-end="url(#catArrowMuted)"/>
+                            <path class="diag-edge" d="M148 212 C188 206, 182 95, 221 95" marker-end="url(#catArrowMuted)"/>
+                            <path class="diag-edge" d="M148 218 C180 222, 192 251, 220 251" marker-end="url(#catArrowMuted)"/>
+                            <path class="diag-edge-active" d="M346 114 V134" marker-end="url(#catArrowActive)"/>
+                            <path class="diag-edge-active" d="M346 199 V215" marker-end="url(#catArrowActive)"/>
+                            <path class="diag-edge-active" d="M474 251 H538" marker-end="url(#catArrowActive)"/>
+
+                            <path d="M352.5 137.5 A7.2 7.2 0 1 0 352.5 148.5" fill="none" stroke="var(--meryu-gold-pin)" stroke-opacity="0.76" stroke-width="0.9"/>
+                            <use href="#catDiagStar" x="346" y="143" fill="var(--meryu-gold-pin)"/>
+                            <circle cx="346" cy="143" r="1.1" fill="var(--meryu-optic)"/>
+                            <use href="#catDiagStar" x="346" y="224" fill="var(--meryu-gold-pin)"/>
+                            <circle cx="346" cy="224" r="1.1" fill="var(--meryu-optic)"/>
+                            <use href="#catDiagStar" x="468" y="251" fill="var(--meryu-gold-pin)"/>
+                            <circle cx="468" cy="251" r="1.1" fill="var(--meryu-optic)"/>
+                        </svg>
+                        <div class="diagram-legend">
+                            <span class="legend-item"><span class="legend-swatch is-muted"></span>沿用外部访存通路</span>
+                            <span class="legend-item"><span class="legend-swatch is-ours"></span>新增片上校准算子</span>
+                            <span class="legend-item"><span class="legend-swatch is-flow"></span>片上主归约流</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ==================== 第五组：插画托架与行内/页底微件 ==================== -->
+        <section id="group-5" class="catalog-group">
+            <div class="catalog-group-head">
+                <h2 class="catalog-group-title">第五组：插画托架与行内/页底微件</h2>
+                <span class="catalog-group-range">M27 - M31（1:1 原始尺寸直出）</span>
+            </div>
+
+            <!-- M27 -->
+            <article id="M27" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M27</span>
+                    <h3 class="catalog-name">插画与实验图托架（单图与双子图）</h3>
+                    <code class="catalog-selector">figure.plate-mount / figure.plate-mount.is-dual / .plate-callout</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>承袭 <code>folio.css</code> 的无框图志留白展陈（零四角瞄准卡角、零套盒）：单图与双子图题注上方均悬一缕宽幅 <code>skim</code> 掠水星芒收锋笔触（白昼模式下夜景彩釉画版自动垫古典深靛天鹅绒裱边）；双子图以中轴单根发丝分界，曲线采用极淡退后网格、平滑贝塞尔曲线及纤细内凹四芒星/空心圆三重序列编码。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>单图托架用于展陈《星野博物志》画版、观测截图或单幅曲线；双子图托架用于无框感并排对照两组实验曲线并用开放批注条点出读图结论。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-pad">
+                    <div class="stack-v">
+                        <figure class="plate-mount" style="max-width: 480px;">
+                            <div data-folio-plate="drift"></div>
+                            <figcaption>单图展陈示例 · 新归档彩釉画版《游天馆》（白昼模式垫深靛天鹅绒裱纸）</figcaption>
+                        </figure>
+
+                        <figure class="plate-mount is-dual">
+                            <div class="plate-pair">
+                                <div class="plate-sub">
+                                    <svg viewBox="0 0 520 220" role="img" aria-label="序列长度扩展吞吐对比曲线">
+                                        <defs>
+                                            <path id="catPlotStarA" d="M0 -6.4Q.34 -.36 4.4 0Q.34 .36 0 6.4Q-.34 .36 -4.4 0Q-.34 -.36 0 -6.4Z"/>
+                                            <linearGradient id="catVeilA" x1="0" y1="48" x2="0" y2="184" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0" stop-color="var(--meryu-optic)" stop-opacity="0.08"/>
+                                                <stop offset="1" stop-color="var(--meryu-optic)" stop-opacity="0"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <g stroke="var(--meryu-rule)" stroke-opacity="0.55" stroke-width="0.9" stroke-dasharray="2 5">
+                                            <line x1="56" y1="36" x2="496" y2="36"/>
+                                            <line x1="56" y1="104" x2="496" y2="104"/>
+                                            <line x1="56" y1="172" x2="496" y2="172"/>
+                                        </g>
+                                        <path d="M56 26 V184 M56 184 H498" fill="none" stroke="var(--meryu-silver-soft)" stroke-opacity="0.48" stroke-width="0.95" stroke-linecap="round"/>
+                                        <path d="M90 124 C134 126.5, 176 129.5, 220 132 C264 134.2, 306 136, 350 138 C390 139.8, 430 141.8, 470 144" fill="none" stroke="var(--meryu-ink-faint)" stroke-width="1.75" stroke-dasharray="6 4" stroke-linecap="round"/>
+                                        <g fill="var(--meryu-paper)" stroke="var(--meryu-ink-faint)" stroke-width="1.25">
+                                            <circle cx="90" cy="124" r="3.2"/>
+                                            <circle cx="220" cy="132" r="3.2"/>
+                                            <circle cx="350" cy="138" r="3.2"/>
+                                            <circle cx="470" cy="144" r="3.2"/>
+                                        </g>
+                                        <path d="M90 54 C134 51.5, 176 50, 220 50 C264 50, 306 50.8, 350 52 C390 53.1, 430 54.4, 470 56 L470 184 L90 184 Z" fill="url(#catVeilA)"/>
+                                        <path d="M90 54 C134 51.5, 176 50, 220 50 C264 50, 306 50.8, 350 52 C390 53.1, 430 54.4, 470 56" fill="none" stroke="var(--meryu-optic-ink)" stroke-width="2.15" stroke-linecap="round"/>
+                                        <g fill="var(--meryu-gold-pin)">
+                                            <use href="#catPlotStarA" x="90" y="54"/>
+                                            <use href="#catPlotStarA" x="220" y="50"/>
+                                            <use href="#catPlotStarA" x="350" y="52"/>
+                                            <use href="#catPlotStarA" x="470" y="56"/>
+                                        </g>
+                                        <text x="348" y="38" fill="var(--meryu-optic-ink)" font-family="var(--meryu-font-serif)" font-size="13.5" font-weight="600">在线分块校准 (178.9)</text>
+                                        <text x="358" y="124" fill="var(--meryu-ink-soft)" font-family="var(--meryu-font-serif)" font-size="13">梯度检查点 (74.2)</text>
+                                        <g fill="var(--meryu-ink-faint)" font-family="var(--meryu-font-mono)" font-size="12">
+                                            <text x="90" y="204" text-anchor="middle">4K</text>
+                                            <text x="220" y="204" text-anchor="middle">16K</text>
+                                            <text x="350" y="204" text-anchor="middle">32K</text>
+                                            <text x="470" y="204" text-anchor="middle">128K</text>
+                                        </g>
+                                    </svg>
+                                    <div class="plate-subcap">(a) 不同序列长度下的实测算力吞吐</div>
+                                </div>
+
+                                <div class="plate-sub">
+                                    <svg viewBox="0 0 520 220" role="img" aria-label="分块尺寸与累加器误差曲线">
+                                        <defs>
+                                            <path id="catPlotStarB" d="M0 -6.4Q.34 -.36 4.4 0Q.34 .36 0 6.4Q-.34 .36 -4.4 0Q-.34 -.36 0 -6.4Z"/>
+                                            <linearGradient id="catVeilB" x1="0" y1="152" x2="0" y2="184" gradientUnits="userSpaceOnUse">
+                                                <stop offset="0" stop-color="var(--meryu-optic)" stop-opacity="0.08"/>
+                                                <stop offset="1" stop-color="var(--meryu-optic)" stop-opacity="0"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <g stroke="var(--meryu-rule)" stroke-opacity="0.55" stroke-width="0.9" stroke-dasharray="2 5">
+                                            <line x1="56" y1="36" x2="496" y2="36"/>
+                                            <line x1="56" y1="104" x2="496" y2="104"/>
+                                            <line x1="56" y1="172" x2="496" y2="172"/>
+                                        </g>
+                                        <path d="M56 26 V184 M56 184 H498" fill="none" stroke="var(--meryu-silver-soft)" stroke-opacity="0.48" stroke-width="0.95" stroke-linecap="round"/>
+                                        <path d="M96 112 C138 107, 178 101, 220 94 C262 86.5, 302 77, 344 68 C386 59.5, 426 51.5, 468 44" fill="none" stroke="var(--meryu-seal)" stroke-width="1.85" stroke-dasharray="5 4" stroke-linecap="round"/>
+                                        <g fill="var(--meryu-paper)" stroke="var(--meryu-seal)" stroke-width="1.3">
+                                            <circle cx="96" cy="112" r="3.2"/>
+                                            <circle cx="220" cy="94" r="3.2"/>
+                                            <circle cx="344" cy="68" r="3.2"/>
+                                            <circle cx="468" cy="44" r="3.2"/>
+                                        </g>
+                                        <path d="M96 164 C138 162.4, 178 161, 220 160 C262 159.2, 302 158.6, 344 158 C386 157.2, 426 156.2, 468 155 L468 184 L96 184 Z" fill="url(#catVeilB)"/>
+                                        <path d="M96 164 C138 162.4, 178 161, 220 160 C262 159.2, 302 158.6, 344 158 C386 157.2, 426 156.2, 468 155" fill="none" stroke="var(--meryu-optic-ink)" stroke-width="2.15" stroke-linecap="round"/>
+                                        <g fill="var(--meryu-gold-pin)">
+                                            <use href="#catPlotStarB" x="96" y="164"/>
+                                            <use href="#catPlotStarB" x="220" y="160"/>
+                                            <use href="#catPlotStarB" x="344" y="158"/>
+                                            <use href="#catPlotStarB" x="468" y="155"/>
+                                        </g>
+                                        <text x="292" y="54" fill="var(--meryu-seal)" font-family="var(--meryu-font-serif)" font-size="13">纯 BF16 累加（漂移）</text>
+                                        <text x="280" y="144" fill="var(--meryu-optic-ink)" font-family="var(--meryu-font-serif)" font-size="13.5" font-weight="600">FP32 累加（稳定 &lt; 1.8e-4）</text>
+                                        <g fill="var(--meryu-ink-faint)" font-family="var(--meryu-font-mono)" font-size="12">
+                                            <text x="96" y="204" text-anchor="middle">B=32</text>
+                                            <text x="220" y="204" text-anchor="middle">B=64</text>
+                                            <text x="344" y="204" text-anchor="middle">B=128</text>
+                                            <text x="468" y="204" text-anchor="middle">B=256</text>
+                                        </g>
+                                    </svg>
+                                    <div class="plate-subcap">(b) 不同分块尺寸与累加器精度相对误差</div>
+                                </div>
+                            </div>
+                            <figcaption>双子图托架示例 · 扩展性与数值稳定性并置对照</figcaption>
+                        </figure>
+
+                        <div class="plate-callout">
+                            <strong>观测要点：</strong>块大小取 64 并保留 FP32 累加器时，序列由 4K 增至 128K 的吞吐波动小于 3.2%。
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- M28 -->
+            <article id="M28" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M28</span>
+                    <h3 class="catalog-name">行内与页底辅助微件集</h3>
+                    <code class="catalog-selector">code / kbd / a.backup-ref / .footnote-rail</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>一组无框书卷微件：行内代码 <code>code</code> 为底丝承托的青字微铭；按键签 <code>kbd</code> 为低调压边键帽；跳转引签 <code>a.backup-ref</code> 废除切角方框，改为细四芒星点配单笔渐隐底丝的斜体衬线书签（悬停转暖金）；<code>.footnote-rail</code> 为顶带渐隐短金丝的 14px 衬线口径栏。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>分别用于在句子中标出参数名、演示快捷键、正文与附录间的一键跳转，以及在每页底部低调交代数据来源与硬件口径。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-pad">
+                    <div class="stack-v">
+                        <p>
+                            行内代码样式如 <code>BLOCK_M=64</code> 与 <code>FP32</code>；快捷键键帽如按 <kbd>M</kbd> 切换昼夜、按 <kbd>S</kbd> 打开备注、按 <kbd>O</kbd> 浏览缩略图。
+                        </p>
+                        <div class="catalog-inline-row">
+                            <a class="backup-ref" href="#M10">→ 附录 B1：误差证明</a>
+                            <a class="backup-ref" href="#M06">← 返回正文页</a>
+                        </div>
+                        <div class="footnote-rail">
+                            页底口径栏（.footnote-rail）：CUDA 12.4，PyTorch 2.4，单卡 NVIDIA A100 80 GB SXM4，批大小 4，头维度 128。
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- M29 -->
+            <article id="M29" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M29</span>
+                    <h3 class="catalog-name">星等真值矩阵</h3>
+                    <code class="catalog-selector">table.star-matrix / col.is-ours / .star-state[aria-label]</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>承袭双顶线星历表的特性/消融真值矩阵：废除 <code>✓ / ✗</code>，改用三种无歧义形状——暖金满星核（支持）、23.5° 冰青半蚀月（部分支持）、退后虚圆空位（不支持），并在 <code>caption</code> 内自给图例，<code>col.is-ours</code> 极轻提亮当前方案列。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>用于相关工作能力对照与消融条件真值盘点，投影与黑白打印下仍可仅靠轮廓一眼识别本文满星列。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-pad">
+                    <table class="star-matrix">
+                        <caption>
+                            <span class="star-state" role="img" aria-label="支持"></span>支持
+                            <span class="star-state" role="img" aria-label="部分支持"></span>仅满足末行两项之一
+                            <span class="star-state" role="img" aria-label="不支持"></span>不支持
+                        </caption>
+                        <colgroup><col><col><col><col><col class="is-ours"></colgroup>
+                        <thead>
+                            <tr>
+                                <th>特性维度</th>
+                                <th>A0 检查点</th>
+                                <th>A2 单缓冲</th>
+                                <th>A3 低精度</th>
+                                <th>A5 本文方案</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">采用 64 × 64 分块</th>
+                                <td><span class="star-state" role="img" aria-label="不支持"></span></td>
+                                <td><span class="star-state" role="img" aria-label="支持"></span></td>
+                                <td><span class="star-state" role="img" aria-label="支持"></span></td>
+                                <td><span class="star-state" role="img" aria-label="支持"></span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">异步双缓冲</th>
+                                <td><span class="star-state" role="img" aria-label="不支持"></span></td>
+                                <td><span class="star-state" role="img" aria-label="不支持"></span></td>
+                                <td><span class="star-state" role="img" aria-label="支持"></span></td>
+                                <td><span class="star-state" role="img" aria-label="支持"></span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">FP32 累加</th>
+                                <td><span class="star-state" role="img" aria-label="支持"></span></td>
+                                <td><span class="star-state" role="img" aria-label="支持"></span></td>
+                                <td><span class="star-state" role="img" aria-label="不支持"></span></td>
+                                <td><span class="star-state" role="img" aria-label="支持"></span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">吞吐高于 A0 且相对误差低于 1.8e-4</th>
+                                <td><span class="star-state" role="img" aria-label="部分支持"></span></td>
+                                <td><span class="star-state" role="img" aria-label="支持"></span></td>
+                                <td><span class="star-state" role="img" aria-label="部分支持"></span></td>
+                                <td><span class="star-state" role="img" aria-label="支持"></span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <!-- M30 -->
+            <article id="M30" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M30</span>
+                    <h3 class="catalog-name">演进撕裂双栏</h3>
+                    <code class="catalog-selector">.split-plate / figure / figcaption</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>专供双图、双段代码或前后架构并排对照的折光分界双栏：中缝立一道带 <code>23.5°</code> 斜羽星芒游标的折光弦，左侧退饱和退后、右侧受冰青微光点亮，两侧原稿完整保留边界不裁字不截帧。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>用于 Before / After 算法改写、实验可视化对比与架构升级对照页。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-pad">
+                    <div class="split-plate">
+                        <figure>
+                            <figcaption><em>改造前</em>标准两趟全局写回</figcaption>
+                            <pre data-lang="Python"><code class="language-python">
+scores = (q @ k.T) * scale
+weights = exp(scores - max(scores))
+out = (weights / sum(weights)) @ v
+                            </code></pre>
+                        </figure>
+                        <figure>
+                            <figcaption><em>改造后</em>片上单趟流式校准</figcaption>
+                            <pre data-lang="Python"><code class="language-python">
+m, denom, acc = -float('inf'), 0, 0
+for kb, vb in kv_tiles:
+    scores = (q @ kb.T) * scale
+    peak = max(m, max(scores))
+    alpha = exp(m - peak)
+    w = exp(scores - peak)
+    denom = denom * alpha + sum(w)
+    acc = acc * alpha + w @ vb
+    m = peak
+out = acc / denom
+                            </code></pre>
+                        </figure>
+                    </div>
+                </div>
+            </article>
+
+            <!-- M31 -->
+            <article id="M31" class="catalog-card">
+                <div class="catalog-card-head">
+                    <span class="catalog-id">M31</span>
+                    <h3 class="catalog-name">文献星签脚注条</h3>
+                    <code class="catalog-selector">aside.citation-ribbon / cite / em</code>
+                </div>
+                <dl class="catalog-meta">
+                    <div class="catalog-meta-row">
+                        <dt>是什么</dt>
+                        <dd>贴在正文页脚上方自然排布的轻盈学术出处条：顶沿以 <code>skim</code> 掠水星芒收锋分隔，每条文献以暖金四芒星点起笔，会议或期刊年份以斜体暖金衬线标注，多条长引文自动折行不压页码。</dd>
+                    </div>
+                    <div class="catalog-meta-row">
+                        <dt>什么用</dt>
+                        <dd>解决学术答辩与论文汇报每页需挂 1 至 3 篇出处却不愿侵占正文主视觉空间的问题。</dd>
+                    </div>
+                </dl>
+                <div class="reveal catalog-pad">
+                    <aside class="citation-ribbon" aria-label="参考文献示例">
+                        <cite>Milakov &amp; Gimelshein, <em>arXiv 2018</em> · Online normalizer calculation for softmax</cite>
+                        <cite>Dao et al., <em>NeurIPS 2022</em> · FlashAttention: Fast and memory-efficient exact attention</cite>
+                        <cite>Dao, <em>ICLR 2024</em> · FlashAttention-2: Faster attention with better parallelism</cite>
+                    </aside>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script src="./vendor/katex/dist/katex.min.js"></script>
+    <script type="module">
+        import RevealHighlight from './vendor/reveal/plugin/highlight/highlight.esm.js';
+        import { initMeryuCatalog } from './meryu-slides.js';
+
+        /** 去除代码块公共前导缩进，保证行号与高亮结果与 Reveal 一致。 */
+        function trimCodeBlock(codeEl) {
+            const lines = codeEl.textContent.replace(/^\n+|\n+$/g, '').split('\n');
+            const minIndent = lines
+                .filter((line) => line.trim().length > 0)
+                .reduce((min, line) => Math.min(min, line.match(/^\s*/)[0].length), Infinity);
+            if (Number.isFinite(minIndent) && minIndent > 0) {
+                codeEl.textContent = lines.map((line) => line.slice(minIndent)).join('\n');
+            } else {
+                codeEl.textContent = lines.join('\n');
+            }
+        }
+
+        /** 按 1600px 基准宽度等比缩放所有 16:9 版式画板。 */
+        function bindArtboardScaling() {
+            const boards = [...document.querySelectorAll('.reveal.catalog-artboard')];
+            const update = (el) => {
+                const width = el.getBoundingClientRect().width;
+                if (width > 0) {
+                    el.style.setProperty('--scale', String(width / 1600));
+                }
+            };
+            const ro = new ResizeObserver((entries) => {
+                for (const entry of entries) update(entry.target);
+            });
+            for (const el of boards) {
+                update(el);
+                ro.observe(el);
+            }
+        }
+
+        /** 去除多行 HTML 骨架的公共前导缩进，生成可直接粘贴进幻灯片的干净代码。 */
+        function dedentHtml(raw) {
+            const lines = raw.replace(/^\n+|\n+$/g, '').split('\n');
+            const minIndent = lines
+                .filter((line) => line.trim().length > 0)
+                .reduce((min, line) => Math.min(min, line.match(/^\s*/)[0].length), Infinity);
+            if (!Number.isFinite(minIndent) || minIndent <= 0) return lines.join('\n');
+            return lines.map((line) => line.slice(minIndent)).join('\n');
+        }
+
+        /** 在 KaTeX、highlight.js 与 Meryu 运行时装饰注入前，快照每张模块卡的纯净 HTML 骨架。 */
+        function captureCardSkeletons() {
+            const snapshots = new Map();
+            for (const card of document.querySelectorAll('article.catalog-card')) {
+                const artboardSection = card.querySelector('.reveal.catalog-artboard .slides > section');
+                if (artboardSection) {
+                    snapshots.set(card, dedentHtml(artboardSection.outerHTML));
+                    continue;
+                }
+                const pad = card.querySelector('.reveal.catalog-pad');
+                if (pad) {
+                    snapshots.set(card, dedentHtml(pad.innerHTML));
+                }
+            }
+            return snapshots;
+        }
+
+        /** 写入系统剪贴板，兼容非 HTTPS 环境下的 textarea 兜底复制。 */
+        async function copyText(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+                return;
+            }
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+        }
+
+        /** 为全部模块卡片标题行挂载一键复制 HTML 骨架按钮。 */
+        function mountCopyButtons(snapshots) {
+            for (const [card, snippet] of snapshots.entries()) {
+                const head = card.querySelector('.catalog-card-head');
+                if (!head || !snippet) continue;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'catalog-copy-btn';
+                btn.textContent = '复制骨架';
+                btn.setAttribute('aria-label', `复制 ${card.id || '模块'} HTML 骨架`);
+                let timer = 0;
+                btn.addEventListener('click', async () => {
+                    try {
+                        await copyText(snippet);
+                        btn.dataset.copied = 'true';
+                        btn.textContent = '已复制 ✓';
+                    } catch {
+                        btn.textContent = '复制失败';
+                    }
+                    window.clearTimeout(timer);
+                    timer = window.setTimeout(() => {
+                        delete btn.dataset.copied;
+                        btn.textContent = '复制骨架';
+                    }, 1800);
+                });
+                head.appendChild(btn);
+            }
+        }
+
+        // 0. 在任何运行时装饰或公式/代码渲染前快照纯净 HTML 骨架
+        const cardSkeletons = captureCardSkeletons();
+        mountCopyButtons(cardSkeletons);
+
+        // 1. 渲染离线 KaTeX 染色公式
+        if (window.katex) {
+            for (const el of document.querySelectorAll('[data-katex-expr]')) {
+                window.katex.render(el.dataset.katexExpr, el, {
+                    displayMode: el.dataset.katexDisplay !== 'inline',
+                    trust: true,
+                    strict: false,
+                });
+            }
+        }
+
+        // 2. 渲染离线 highlight.js 18 色代码高亮与行号
+        const hl = RevealHighlight();
+        for (const codeEl of document.querySelectorAll('.catalog-pad pre code')) {
+            trimCodeBlock(codeEl);
+            hl.highlightBlock(codeEl);
+        }
+
+        // 3. 挂载 Meryu 全目录运行时与画板缩放监听
+        const bar = document.querySelector('.catalog-topbar');
+        new ResizeObserver(() => {
+            document.documentElement.style.setProperty('--catalog-top', `${bar.offsetHeight}px`);
+        }).observe(bar);
+        bindArtboardScaling();
+        await initMeryuCatalog();
+    </script>
+</body>
+</html>

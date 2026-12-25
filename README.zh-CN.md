@@ -31,7 +31,7 @@ Meryu 是一项围绕日常工作环境展开的视觉设计计划，包含昼�
 
 我把绘画和界面设计的经验整理成了两套 Skill：[星野光绘](.agents/skills/stellar-light/SKILL.md) 和 [Meryu 美学](.agents/skills/meryu-aesthetic/SKILL.md)。画室收录了 18 幅 SVG 原画。
 
-[原画选读](.agents/skills/stellar-light/references/stellar-common.md#核心参考) · [艺术家人格](art-profile/)
+[原画选读](.agents/skills/stellar-light/references/stellar-common.md#核心参考) · [艺术家人格](art-profile/) · [幻灯片主题与模板](slides/)
 
 ---
 

@@ -1,0 +1,437 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="448" viewBox="0 0 760 448" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title>溯星 · Meryu</title>
+<defs>
+ <linearGradient id="rail" x1="0" y1="0" x2="1" y2="0">
+  <stop stop-color="#8eabc9" stop-opacity="0"/>
+  <stop offset=".18" stop-color="#8eabc9"/>
+  <stop offset=".82" stop-color="#8eabc9"/>
+  <stop offset="1" stop-color="#8eabc9" stop-opacity="0"/>
+ </linearGradient>
+ <linearGradient id="meteor" x1="1" y1="0" x2="0" y2="1">
+  <stop stop-color="#a9eef4" stop-opacity=".95"/>
+  <stop offset=".38" stop-color="#c9dfef" stop-opacity=".55"/>
+  <stop offset="1" stop-color="#8eabc9" stop-opacity="0"/>
+ </linearGradient>
+</defs>
+
+<!-- 1. CELESTIAL CALIBRATION RAILS, DOTTED ORBITS & GEMINID METEORS -->
+<g stroke="#8eabc9" stroke-width=".85">
+ <path stroke="url(#rail)" d="M16 224H96M648 224H744" opacity=".46"/>
+ <path d="M48 220v8m8 -6v4m8 -4v4m8 -4v4m8 -4v4m8 -6v8m574 -8v8m8 -6v4m8 -4v4m8 -4v4m8 -4v4m8 -6v8" opacity=".52"/>
+ <path d="M402.99 2.94A226.0 226.0 0 0 1 565.54 139.34" opacity=".40" stroke-dasharray="1 5"/>
+ <path d="M548.26 335.00A222.0 222.0 0 0 1 225.51 403.60" opacity=".38" stroke-dasharray="1 5"/>
+ <path d="M159.25 346.94A232.0 232.0 0 0 1 189.11 62.84" opacity=".34" stroke-dasharray="1 6"/>
+ <!-- Gaze sightline rising cleanly ahead of Suxing's eyes to the hero star (溯星) -->
+ <path d="M418 148L468 134" opacity=".52" stroke-dasharray="1 5"/>
+ <path d="M46 336Q108 320 156 298M586 88Q650 64 714 34" opacity=".34" stroke-dasharray="9 5 1 5"/>
+ <path d="M498 334Q586 352 678 364" opacity=".28" stroke-dasharray="9 5 1 5"/>
+ <path d="M356 14V36M352 22H360M356 414V434M352 424H360" opacity=".40"/>
+</g>
+<g>
+ <path stroke="url(#meteor)" stroke-width="1.05" d="M722 48L662 78"/>
+ <path stroke="url(#meteor)" stroke-width=".80" opacity=".74" d="M692 26L648 48"/>
+ <circle cx="662" cy="78" r="1.4" fill="#a9eef4"/>
+ <circle cx="648" cy="48" r="1.0" fill="#a9eef4" opacity=".82"/>
+</g>
+
+<!-- 2. BRASS ASTROLABE QUADRANT, FOCAL STAR RETICLE & GEMINI CONSTELLATION -->
+<g stroke="#e2b268">
+ <path d="M435.42 27.44A212.0 212.0 0 0 1 442.23 417.67" stroke-width="1.32" opacity=".92"/>
+ <path d="M432.42 34.85A204.0 204.0 0 0 1 438.97 410.36" stroke-width=".78" opacity=".72"/>
+ <path d="M448.00 64.65A184.0 184.0 0 0 1 453.51 380.04" stroke-width=".90" opacity=".66"/>
+ <path d="M445.60 31.86L441.16 41.38M453.89 35.95L451.95 39.68M462.00 40.40L459.90 44.04M469.91 45.20L467.65 48.74M477.60 50.34L471.58 58.94M485.06 55.81L482.50 59.14M492.27 61.60L489.57 64.82M499.23 67.70L496.39 70.79M505.91 74.09L498.48 81.52M512.30 80.77L509.21 83.61M518.40 87.73L515.18 90.43M524.19 94.94L520.86 97.50M529.66 102.40L521.06 108.42M534.80 110.09L531.26 112.35M539.60 118.00L535.96 120.10M544.05 126.11L540.32 128.05M548.14 134.40L538.62 138.84M551.86 142.87L547.98 144.48M555.21 151.49L551.27 152.93M558.19 160.25L554.18 161.51M560.78 169.13L550.63 171.85M562.97 178.11L558.87 179.02M564.78 187.19L560.64 187.92M566.19 196.33L562.02 196.88M567.19 205.52L556.73 206.44M567.80 214.75L563.60 214.94M568.00 224.00L563.80 224.00M567.80 233.25L563.60 233.06M567.19 242.48L556.73 241.56M566.19 251.67L562.02 251.12M564.78 260.81L560.64 260.08M562.97 269.89L558.87 268.98M560.78 278.87L550.63 276.15M558.19 287.75L554.18 286.49M555.21 296.51L551.27 295.07M551.86 305.13L547.98 303.52M548.14 313.60L538.62 309.16M544.05 321.89L540.32 319.95M539.60 330.00L535.96 327.90M534.80 337.91L531.26 335.65M529.66 345.60L521.06 339.58M524.19 353.06L520.86 350.50M518.40 360.27L515.18 357.57M512.30 367.23L509.21 364.39M505.91 373.91L498.48 366.48M499.23 380.30L496.39 377.21M492.27 386.40L489.57 383.18M485.06 392.19L482.50 388.86M477.60 397.66L471.58 389.06M469.91 402.80L467.65 399.26M462.00 407.60L459.90 403.96M453.89 412.05L451.95 408.32" stroke-width=".90" opacity=".88"/>
+ <path d="M484.72 344.03A176.0 176.0 0 0 1 290.07 387.18" stroke-width=".92" opacity=".74" stroke-dasharray="5 3"/>
+ <path d="M144.13 231.40A212.0 212.0 0 0 1 180.24 105.45" stroke-width="1.02" opacity=".64"/>
+ <path d="M152.00 224.00A204.0 204.0 0 0 1 183.00 115.90" stroke-width=".68" opacity=".46"/>
+ <path d="M144.00 224.00L151.80 224.00M144.40 211.06L147.59 211.25M145.58 198.16L148.76 198.55M147.55 185.37L150.70 185.95M150.30 172.71L157.87 174.60M153.81 160.25L156.86 161.21M158.08 148.03L161.07 149.17M163.09 136.09L166.00 137.41M168.82 124.47L175.70 128.13M175.24 113.23L177.97 114.90" stroke-width=".78" opacity=".60"/>
+ <path d="M512.0 114.3L552.3 86.0" stroke-width=".98" opacity=".82"/>
+ <circle cx="552.3" cy="86.0" r="4.5" stroke-width="1.15"/>
+ <circle cx="552.3" cy="86.0" r="1.6" stroke-width=".9"/>
+ <path d="M356 408L360 419L356 430L352 419Z" stroke-width="1.05" opacity=".84"/>
+ <path d="M612 86L654 108M612 86L606 134M606 134L584 178M584 178L572 224M654 108L642 152M642 152L674 162M642 152L626 200M606 134L626 200M626 200L616 244M616 244L596 290M626 200L656 240M656 240L648 282" stroke-width=".92" opacity=".76"/>
+</g>
+
+<!-- Focal Star Reticle aligned precisely on Suxing's -15° upward gaze -->
+<g transform="translate(494.0 127.0) rotate(-15)">
+ <circle cx="0" cy="0" r="12.5" stroke="#e2b268" stroke-width=".95" opacity=".9"/>
+ <ellipse cx="0" cy="0" rx="22" ry="6.8" stroke="#e2b268" stroke-width=".85" opacity=".74"/>
+ <path stroke="#e2b268" stroke-width=".88" opacity=".82" d="M0 -28V-16M0 16V26M-26 0H-16M16 0H28"/>
+ <g transform="translate(0.0 0.0) scale(1.120)"><path d="M0 -12Q.6 -.9 8.0 0Q.6 .9 0 12Q-.6 .9 -8.0 0Q-.6 -.9 0 -12Z" stroke="#a9eef4" stroke-width="1.09"/></g>
+ <circle cx="0" cy="0" r="1.45" fill="#a9eef4"/>
+</g>
+
+<!-- Gemini Constellation Star Nodes -->
+<g>
+ <g transform="translate(612.0 86.0) scale(0.680)"><path d="M0 -12Q.6 -.9 8.0 0Q.6 .9 0 12Q-.6 .9 -8.0 0Q-.6 -.9 0 -12Z" stroke="#a9eef4" stroke-width="1.69"/></g>
+ <g transform="translate(654.0 108.0) scale(0.760)"><path d="M0 -12Q.6 -.9 8.0 0Q.6 .9 0 12Q-.6 .9 -8.0 0Q-.6 -.9 0 -12Z" stroke="#f3d59b" stroke-width="1.51"/></g>
+ <circle cx="606" cy="134" r="2.0" stroke="#a9eef4" stroke-width="1.15"/>
+ <circle cx="642" cy="152" r="2.1" stroke="#a9eef4" stroke-width="1.15"/>
+ <circle cx="584" cy="178" r="2.4" stroke="#a9eef4" stroke-width="1.15"/>
+ <circle cx="626" cy="200" r="2.6" stroke="#a9eef4" stroke-width="1.15"/>
+ <circle cx="616" cy="244" r="2.0" stroke="#a9eef4" stroke-width="1.1"/>
+ <g transform="translate(596.0 290.0) scale(0.580)"><path d="M0 -12Q.6 -.9 8.0 0Q.6 .9 0 12Q-.6 .9 -8.0 0Q-.6 -.9 0 -12Z" stroke="#a9eef4" stroke-width="1.90"/></g>
+ <circle cx="572" cy="224" r="1.7" stroke="#a9eef4" stroke-width="1.05"/>
+ <circle cx="674" cy="162" r="1.6" fill="#a9eef4"/>
+ <circle cx="656" cy="240" r="2.0" stroke="#a9eef4" stroke-width="1.05"/>
+ <circle cx="648" cy="282" r="1.6" fill="#a9eef4"/>
+</g>
+
+<!-- 3. LUSH FLOWING WAVY CURLY HAIR (ORGANIC VARIED S-WAVES & SILKY TAPERED TIPS — ZERO PONYTAIL!) -->
+<g>
+ <!-- Lock 1 (Upper silky ribbon springing cleanly from right beneath the tilted hat brim!) -->
+ <path stroke="#c9dfef" stroke-width="1.48" d="
+  M322 128C288 128 260 154 226 164C194 174 166 160 144 148
+  C158 168 188 182 222 178C254 174 282 154 316 144"/>
+ <path stroke="#8eabc9" stroke-width=".82" opacity=".76" d="
+  M304 138C272 144 244 166 210 171C186 174 166 165 152 156"/>
+
+ <!-- Lock 2 (Hero sweeping mid-upper wave with delicate pointed upturned silk curl) -->
+ <path stroke="#c9dfef" stroke-width="1.72" d="
+  M318 148C280 162 256 198 218 214C180 230 144 218 106 206
+  C118 224 146 234 182 232C218 230 256 218 288 192C302 180 314 172 324 168"/>
+ <path stroke="#c9dfef" stroke-width="1.04" opacity=".86" d="
+  M302 158C268 174 244 206 206 219C174 229 144 222 118 214"/>
+ <path stroke="#8eabc9" stroke-width=".84" opacity=".78" d="
+  M292 168C262 188 238 214 200 224M270 188C246 208 222 220 194 222"/>
+
+ <!-- Lock 3 (Deep cascading S-wave tumbling softly into a romantic downward-curled tip) -->
+ <path stroke="#c9dfef" stroke-width="1.66" d="
+  M324 172C286 196 268 238 230 262C194 285 158 268 128 282
+  C114 289 108 302 118 310C132 316 146 306 144 294
+  C137 299 131 297 135 290C162 278 198 298 242 274C276 254 296 218 326 194"/>
+ <path stroke="#c9dfef" stroke-width="1.02" opacity=".85" d="
+  M308 186C276 212 258 248 220 268C188 284 160 274 138 284"/>
+ <path stroke="#8eabc9" stroke-width=".84" opacity=".76" d="
+  M298 200C270 228 248 258 212 274M278 226C254 248 234 266 208 274"/>
+
+ <!-- Lock 4 (Long languid lower S-wave tapering smoothly into a delicate curved scroll) -->
+ <path stroke="#c9dfef" stroke-width="1.56" d="
+  M326 200C296 236 280 282 244 314C212 342 178 342 152 358
+  C174 368 206 364 236 340C272 312 294 268 320 232"/>
+ <path stroke="#8eabc9" stroke-width=".82" opacity=".76" d="
+  M314 220C288 256 270 296 234 324C210 342 186 350 166 356"/>
+
+ <!-- Lock 5 (Soft under-curl nestled warmly behind the left cape shoulder) -->
+ <path stroke="#c9dfef" stroke-width="1.36" opacity=".92" d="
+  M314 252C294 290 274 328 244 356C226 372 208 378 196 374
+  C216 386 244 380 270 354C290 332 302 306 312 282"/>
+ <path stroke="#8eabc9" stroke-width=".80" opacity=".72" d="
+  M302 278C284 312 264 342 238 362"/>
+
+ <!-- Airy floating curly wisps bridging the waves -->
+ <path stroke="#c9dfef" stroke-width=".96" opacity=".80" d="
+  M246 146C222 140 202 152 180 144C166 139 156 130 150 122
+  M216 238C188 250 162 244 136 254C120 260 108 255 102 246
+  M238 292C212 308 186 310 164 324C152 332 142 332 134 326
+  M274 334C254 356 236 368 218 374"/>
+
+ <!-- Trailing silk hair tips dissolving into dotted celestial orbits -->
+ <path stroke="#8eabc9" stroke-width=".84" opacity=".74" stroke-dasharray="1 5" d="
+  M144 148Q114 142 90 128
+  M106 206Q80 202 58 192
+  M118 310Q94 324 76 338
+  M152 358Q132 374 114 384"/>
+ <g transform="translate(90.0 128.0) scale(0.460)"><path d="M0 -12Q.6 -.9 8.0 0Q.6 .9 0 12Q-.6 .9 -8.0 0Q-.6 -.9 0 -12Z" stroke="#a9eef4" stroke-width="2.39"/></g>
+ <circle cx="58" cy="192" r="1.8" stroke="#a9eef4" stroke-width="1.05"/>
+ <g transform="translate(76.0 338.0) scale(0.520)"><path d="M0 -12Q.6 -.9 8.0 0Q.6 .9 0 12Q-.6 .9 -8.0 0Q-.6 -.9 0 -12Z" stroke="#e2b268" stroke-width="2.12"/></g>
+ <circle cx="114" cy="384" r="1.6" stroke="#a9eef4" stroke-width="1.05"/>
+</g>
+
+<!-- 4. STREAMING HAT RIBBONS WITH GOLDEN STAR DOTS (CLEAR BELOW RAISED FEATHERS!) -->
+<g>
+ <path stroke="#c9dfef" stroke-width="1.28" d="
+  M304 119C272 114 242 124 210 135C184 144 158 138 140 124
+  L151 127L148 117C166 130 188 133 212 125C242 114 272 105 305 111"/>
+ <path stroke="#e2b268" stroke-width=".84" opacity=".88" d="
+  M301 115C271 110 242 119 211 130C188 138 164 134 149 124"/>
+ <path stroke="#c9dfef" stroke-width="1.16" opacity=".90" d="
+  M304 127C272 126 244 142 214 151C192 158 174 153 160 144
+  L170 146L167 138C180 146 196 148 216 142C244 134 272 118 303 120"/>
+ <path stroke="#e2b268" stroke-width=".76" opacity=".82" d="
+  M301 123C271 122 244 138 215 147C196 153 179 149 168 143"/>
+ <!-- Golden star-dots along hat ribbons -->
+ <circle cx="272" cy="113" r="1.35" fill="#f3d59b"/>
+ <circle cx="238" cy="120" r="1.45" fill="#f3d59b"/>
+ <circle cx="202" cy="131" r="1.3" fill="#a9eef4"/>
+ <circle cx="172" cy="132" r="1.4" fill="#f3d59b"/>
+ <circle cx="254" cy="131" r="1.3" fill="#f3d59b"/>
+ <circle cx="218" cy="145" r="1.35" fill="#f3d59b"/>
+ <circle cx="186" cy="150" r="1.25" fill="#a9eef4"/>
+</g>
+
+<!-- 5. SLENDER NECK, HIGH PLEATED COLLAR, SAPPHIRE BROOCH & SWALLOWTAIL MANTLE -->
+<g>
+ <!-- Slender graceful upturned neck -->
+ <path stroke="#dcecf8" stroke-width="1.48" d="
+  M372 198C375 210 380 222 385 231
+  M348 206C346 214 344 222 340 229"/>
+ <path stroke="#8eabc9" stroke-width=".75" opacity=".56" d="
+  M359 207Q367 211 375 208"/>
+
+ <!-- High pleated snow-white standing collar — crisp & unobstructed, cleanly tucked behind back lock -->
+ <path stroke="#c9dfef" stroke-width="1.52" d="
+  M336 231Q342 227 349 231Q356 226 363 230Q370 225 376 229Q382 225 387 229
+  C391 236 390 244 386 249
+  Q370 256 352 256Q339 256 331 250C330 243 332 236 336 231Z"/>
+ <!-- Fine vertical pleats along the standing collar -->
+ <path stroke="#8eabc9" stroke-width=".78" opacity=".80" d="
+  M342 232L340 253M350 231L349 255M358 230L358 255M366 229L366 254M374 229L374 252M382 229L383 249"/>
+
+ <!-- Front throat oval sapphire brooch in gold bezel (蓝宝石胸针) -->
+ <g transform="translate(387 248) rotate(-14)">
+  <ellipse cx="0" cy="0" rx="5.4" ry="6.8" stroke="#e2b268" stroke-width="1.25"/>
+  <ellipse cx="0" cy="0" rx="3.1" ry="4.3" stroke="#a9eef4" stroke-width="1.05"/>
+  <path stroke="#a9eef4" stroke-width=".76" d="M0 -3V3M-2 0H2"/>
+ </g>
+ <!-- Soft small collar bow ribbon peeking cleanly in front of sapphire -->
+ <path stroke="#c9dfef" stroke-width="1.15" d="
+  M392 251C402 258 412 268 422 278L413 277L410 284C402 274 394 264 387 255"/>
+
+ <!-- Clean front bodice silhouette peeking ONLY ahead of diagonal mantle edge -->
+ <path stroke="#c9dfef" stroke-width="1.38" d="
+  M390 259C398 272 404 286 408 299"/>
+ <path stroke="#8eabc9" stroke-width=".80" opacity=".72" d="
+  M392 266L402 274M401 268L393 277M396 280L406 288M405 282L397 291"/>
+
+ <!-- HAUTE-COUTURE SWALLOWTAIL MANTLE (smooth fluid bell drape -> graceful concave swallowtail wings!) -->
+ <path stroke="#c9dfef" stroke-width="1.78" d="
+  M330 250C308 264 288 294 278 328
+  C276 348 282 368 290.8 385.3
+  C312 364 330 348 346 334
+  C364 358 386 378 411.0 393.3
+  C418 366 420 336 414 310
+  C436 324 460 336 486.2 345.4
+  C466 320 442 293 414 274C404 266 396 260 390 256"/>
+
+ <!-- Champagne-gold inner couture piping following the exact mantle curves -->
+ <path stroke="#e2b268" stroke-width="1.12" d="
+  M328 257C308 271 292 298 284 328C283 345 287 362 293 376
+  C312 358 329 343 346 327
+  C364 349 384 368 407 385
+  C412 360 413 334 408 304
+  C430 317 453 328 478 340
+  C458 316 435 293 410 276"/>
+
+ <!-- Delicate double scalloped white lace ruffle frill along the rounded upper cape bell -->
+ <path stroke="#c9dfef" stroke-width="1.02" opacity=".92" d="
+  M278 328Q288 336 297 328Q307 336 316 327Q326 334 335 325Q342 331 348 324"/>
+
+ <!-- Graceful curved silk drape folds (cleanly clear of butterfly clasp!) -->
+ <path stroke="#8eabc9" stroke-width=".86" opacity=".78" d="
+  M336 258C318 282 304 306 296 328
+  M344 264C334 284 326 306 322 325
+  M362 306C370 332 385 358 402 378
+  M384 296C402 310 426 322 458 334"/>
+
+ <!-- Gold-thread constellation embroidery cleanly contained INSIDE the velvet cape! -->
+ <g stroke="#e2b268" stroke-width=".85" opacity=".88">
+  <path d="M350 316L364 324L384 342L400 366M364 324L390 316L422 314L454 330"/>
+  <circle cx="364" cy="324" r="2.0" stroke="#a9eef4" stroke-width="1.05"/>
+  <circle cx="390" cy="316" r="2.1" stroke="#a9eef4" stroke-width="1.05"/>
+  <circle cx="384" cy="342" r="1.5" fill="#f3d59b"/>
+  <circle cx="422" cy="314" r="1.6" fill="#f3d59b"/>
+ </g>
+
+ <!-- Iconic Golden Butterfly Clasp on clean open upper-front mantle panel (金色蝴蝶胸针) -->
+ <g transform="translate(362 280) rotate(14)">
+  <path stroke="#e2b268" stroke-width="1.38" d="
+   M-1 -2C-9 -14 -21 -15 -25 -7C-27 -2 -18 4 -5 2
+   M1 -2C9 -14 21 -15 25 -7C27 -2 18 4 5 2
+   M-2 2C-11 5 -17 13 -12 18C-8 20 -2 12 -1 4
+   M2 2C11 5 17 13 12 18C8 20 2 12 1 4"/>
+  <path stroke="#f3d59b" stroke-width=".84" d="
+   M-18 -8Q-11 -4 -4 -1M18 -8Q11 -4 4 -1
+   M-11 11Q-6 9 -3 5M11 11Q6 9 3 5
+   M-2 -5Q-5 -11 -10 -14M2 -5Q5 -11 10 -14M0 -5V10"/>
+  <circle cx="0" cy="0" r="2.2" stroke="#a9eef4" stroke-width="1.15"/>
+ </g>
+
+ <!-- Hollow 4-point star vertices anchoring swallowtail tips onto the brass chord arc! -->
+ <g transform="translate(486.2 345.4) scale(0.620)"><path d="M0 -12Q.6 -.9 8.0 0Q.6 .9 0 12Q-.6 .9 -8.0 0Q-.6 -.9 0 -12Z" stroke="#a9eef4" stroke-width="1.85"/></g>
+ <g transform="translate(411.0 393.3) scale(0.720)"><path d="M0 -12Q.6 -.9 8.0 0Q.6 .9 0 12Q-.6 .9 -8.0 0Q-.6 -.9 0 -12Z" stroke="#f3d59b" stroke-width="1.60"/></g>
+ <g transform="translate(290.8 385.3) scale(0.560)"><path d="M0 -12Q.6 -.9 8.0 0Q.6 .9 0 12Q-.6 .9 -8.0 0Q-.6 -.9 0 -12Z" stroke="#a9eef4" stroke-width="2.05"/></g>
+</g>
+
+<!-- 6. SERENE UPWARD-GAZING PROFILE HEAD (UNIFIED -15° UPLIFTED POISE!) -->
+<g transform="translate(368 158) rotate(-15)">
+
+ <!-- 6A. Exquisite Youthful Anime Side Profile Silhouette -->
+ <path stroke="#dcecf8" stroke-width="1.78" d="
+  M21 -25C25 -17 26 -9 26.2 -3.5
+  C26.4 -0.5 29.8 3.2 33.8 6.8
+  C35.2 8.1 35.0 9.6 33.0 10.6
+  C30.8 11.6 29.5 12.6 29.6 14.3
+  C30.6 15.2 31.8 16.0 31.6 17.0
+  C30.8 17.8 29.0 18.0 28.0 18.4
+  M28.2 20.0C29.6 20.3 31.0 21.1 30.6 22.3
+  C30.0 23.4 28.6 24.0 28.0 25.2
+  C29.0 27.6 28.6 30.6 25.8 32.8
+  C20.2 37.2 10.0 38.6 -4.0 34.4
+  C-11.5 32.0 -17.5 27.2 -20.5 21.0"/>
+ <path stroke="#8eabc9" stroke-width=".78" opacity=".76" d="
+  M28.0 18.4Q26.5 19.2 28.2 20.0"/>
+
+ <!-- 6B. Signature Half-Lidded Dreamy Profile Eye (上睑微遮瞳仁上缘!) -->
+ <g>
+  <path stroke="#dcecf8" stroke-width="1.92" d="
+   M4.0 2.6C10.2 -2.0 18.2 -2.2 23.0 1.2"/>
+  <path stroke="#dcecf8" stroke-width="1.20" d="
+   M4.0 2.6Q0.8 1.4 -1.2 -0.6
+   M6.2 0.8Q3.6 -1.0 2.0 -2.8"/>
+  <path stroke="#8eabc9" stroke-width=".75" opacity=".80" d="
+   M6.0 -3.2Q14.0 -6.4 21.8 -3.4"/>
+  <path stroke="#c9dfef" stroke-width="1.15" d="
+   M14.2 -0.8C12.6 3.6 13.8 9.8 17.8 10.2C21.2 10.4 22.4 5.8 21.4 0.8"/>
+  <path stroke="#8eabc9" stroke-width=".82" opacity=".86" d="
+   M16.5 1.4C15.5 4.2 16.3 7.2 18.3 7.4C19.9 7.4 20.5 4.8 19.9 1.8"/>
+  <path stroke="#8eabc9" stroke-width=".82" opacity=".80" d="
+   M9.5 10.4Q15.2 11.4 20.4 9.8"/>
+  <circle cx="19.8" cy="3.6" r="1.35" fill="#a9eef4"/>
+  <circle cx="16.0" cy="7.6" r="0.72" fill="#a9eef4" opacity=".9"/>
+  <path stroke="#8eabc9" stroke-width=".90" opacity=".84" d="
+   M5.5 -10.8Q14.8 -14.2 22.8 -10.8"/>
+ </g>
+
+ <!-- 6C. Soft Layered Airy Bangs & S-Waved Cheek-Framing Side Locks -->
+ <g>
+  <!-- Upper crown hair curving softly under the tilted hat brim -->
+  <path stroke="#c9dfef" stroke-width="1.58" d="
+   M-38 -20C-26 -42 2 -52 24 -40C32 -35 35 -25 34 -13"/>
+  <!-- Soft airy parted bangs curving gracefully with clean breathing space above the eyelashes -->
+  <path stroke="#c9dfef" stroke-width="1.28" d="
+   M19 -39C29 -32 36 -20 36 -7C34 -15 30 -23 24 -28
+   M8 -42C19 -33 26 -20 26 -7C22 -16 17 -23 10 -29
+   M-3 -40C8 -30 14 -17 12 -5C9 -15 4 -23 -3 -29
+   M-13 -36C-5 -24 -1 -12 -4 1C-7 -9 -10 -18 -16 -25"/>
+  <!-- Delicate far-temple airy wisp peeking softly ahead of forehead -->
+  <path stroke="#8eabc9" stroke-width=".82" opacity=".76" d="
+   M26 -35C34 -28 39 -18 40 -7
+   M13 -38Q24 -27 28 -14M3 -39Q13 -27 15 -14M-8 -36Q0 -23 1 -10"/>
+
+  <!-- Foreground S-waved cheek-framing side lock #1 (curves gracefully past jaw, resting neatly above collar!) -->
+  <path stroke="#c9dfef" stroke-width="1.52" d="
+   M-16 -28C-12 -8 -11 12 -16 30C-21 44 -20 56 -12 65
+   C-24 61 -32 48 -30 30C-28 14 -24 -4 -26 -22"/>
+  <!-- Soft sweeping temple lock #2 blending organically back into the left curly hair waves -->
+  <path stroke="#c9dfef" stroke-width="1.42" d="
+   M-28 -20C-27 4 -32 30 -44 54C-52 70 -62 82 -74 90
+   C-60 74 -51 54 -46 32C-42 14 -40 -2 -38 -18"/>
+  <path stroke="#8eabc9" stroke-width=".80" opacity=".78" d="
+   M-19 -14C-17 8 -17 26 -22 44C-23 50 -20 56 -16 60
+   M-34 -4C-35 22 -40 44 -48 64"/>
+  <!-- Delicate ear hint softly peeking behind cheek lock -->
+  <path stroke="#8eabc9" stroke-width=".92" opacity=".70" d="
+   M-21 12C-26 11 -29 18 -26 24C-24 28 -20 29 -18 26"/>
+ </g>
+
+ <!-- 6D. TILTED IVORY LACE MINI-HAT (CLEAN OCCLUSION + RAISED FEATHERS CLEAR OF RIBBONS!) -->
+ <g transform="translate(-14 -52) rotate(-14)">
+  <!-- Two sweeping engraved white feathers raised +8° to clear the hat ribbons with crisp dark margin -->
+    <g transform="translate(-16.0 -13.0) rotate(-138.0) scale(0.840 0.840)">
+   <path stroke="#c9dfef" stroke-width="1.44" d="M0 0Q42 -7 90 -8"/>
+   <path stroke="#c9dfef" stroke-width="1.69" d="
+    M8 -1C20 -11 32 -17 48 -18L42 -13C56 -19 72 -16 90 -8
+    C76 -1 60 6 44 6L50 2C36 8 22 6 10 1"/>
+   <path stroke="#c9dfef" stroke-width="1.07" opacity=".82" d="
+    M16 -2Q26 -8 34 -13M24 -3Q34 -9 44 -14M33 -4Q43 -11 54 -14
+    M44 -5Q55 -11 66 -13M56 -6Q66 -11 76 -11M68 -7Q76 -9 83 -9
+    M18 0Q28 4 38 4M28 -1Q39 4 50 3M40 -2Q52 3 63 1M54 -4Q65 0 74 -3"/>
+   <path stroke="#8eabc9" stroke-width="0.83" opacity=".66" d="
+    M20 -2Q29 -7 37 -11M38 -4Q48 -10 58 -12M48 -5Q58 -10 69 -11
+    M24 0Q33 3 43 3M46 -3Q56 1 66 -1"/>
+  </g>
+    <g transform="translate(-6.0 -19.0) rotate(-114.0) scale(0.720 -0.720)">
+   <path stroke="#c9dfef" stroke-width="1.68" d="M0 0Q42 -7 90 -8"/>
+   <path stroke="#c9dfef" stroke-width="1.97" d="
+    M8 -1C20 -11 32 -17 48 -18L42 -13C56 -19 72 -16 90 -8
+    C76 -1 60 6 44 6L50 2C36 8 22 6 10 1"/>
+   <path stroke="#c9dfef" stroke-width="1.25" opacity=".82" d="
+    M16 -2Q26 -8 34 -13M24 -3Q34 -9 44 -14M33 -4Q43 -11 54 -14
+    M44 -5Q55 -11 66 -13M56 -6Q66 -11 76 -11M68 -7Q76 -9 83 -9
+    M18 0Q28 4 38 4M28 -1Q39 4 50 3M40 -2Q52 3 63 1M54 -4Q65 0 74 -3"/>
+   <path stroke="#8eabc9" stroke-width="0.97" opacity=".66" d="
+    M20 -2Q29 -7 37 -11M38 -4Q48 -10 58 -12M48 -5Q58 -10 69 -11
+    M24 0Q33 3 43 3M46 -3Q56 1 66 -1"/>
+  </g>
+
+  <!-- Shorter decorative white feather peeking behind the rose cluster on right -->
+    <g transform="translate(28.0 -14.0) rotate(-30.0) scale(0.560 0.560)">
+   <path stroke="#c9dfef" stroke-width="2.16" d="M0 0Q42 -7 90 -8"/>
+   <path stroke="#c9dfef" stroke-width="2.54" d="
+    M8 -1C20 -11 32 -17 48 -18L42 -13C56 -19 72 -16 90 -8
+    C76 -1 60 6 44 6L50 2C36 8 22 6 10 1"/>
+   <path stroke="#c9dfef" stroke-width="1.61" opacity=".82" d="
+    M16 -2Q26 -8 34 -13M24 -3Q34 -9 44 -14M33 -4Q43 -11 54 -14
+    M44 -5Q55 -11 66 -13M56 -6Q66 -11 76 -11M68 -7Q76 -9 83 -9
+    M18 0Q28 4 38 4M28 -1Q39 4 50 3M40 -2Q52 3 63 1M54 -4Q65 0 74 -3"/>
+   <path stroke="#8eabc9" stroke-width="1.25" opacity=".66" d="
+    M20 -2Q29 -7 37 -11M38 -4Q48 -10 58 -12M48 -5Q58 -10 69 -11
+    M24 0Q33 3 43 3M46 -3Q56 1 66 -1"/>
+  </g>
+
+  <!-- Soft puffed ivory crown — BROKEN CLEANLY around hero rose -->
+  <path stroke="#c9dfef" stroke-width="1.66" d="
+   M-32 4C-36 -15 -22 -30 0 -31C6 -31 12 -30 17 -27"/>
+  <path stroke="#8eabc9" stroke-width=".80" opacity=".76" d="
+   M-20 -23C-15 -14 -13 -4 -13 4M-5 -29C-3 -17 -2 -6 -2 4"/>
+
+  <!-- Indigo-gold ribbon band around crown base — BROKEN CLEANLY left of rose/sapphire -->
+  <path stroke="#e2b268" stroke-width="1.24" d="
+   M-33 2Q-12 9 6 8M-32 -4Q-12 3 4 2"/>
+  <path stroke="#e2b268" stroke-width=".74" opacity=".75" stroke-dasharray="2 3" d="
+   M-31 -1Q-12 6 5 5"/>
+
+  <!-- Soft scalloped wavy lace brim resting naturally on her hair -->
+  <path stroke="#c9dfef" stroke-width="1.50" d="
+   M-45 9C-38 2 -30 3 -22 8C-12 13 6 14 20 11
+   M36 6C41 6 45 7 47 10C37 19 19 22 0 22C-18 22 -36 18 -45 9"/>
+  <path stroke="#c9dfef" stroke-width="1.00" opacity=".90" d="
+   M-43 12Q-36 19 -28 16Q-20 23 -12 19Q-4 25 4 20Q12 25 20 19Q28 23 36 17Q42 19 46 12"/>
+
+  <!-- Small 5-petal white blossom on left brim -->
+  <g transform="translate(-28 2)">
+   <path stroke="#c9dfef" stroke-width="1.10" d="
+    M0 -2C-4 -8 4 -8 0 -2ZM2 -1C8 -5 8 3 2 -1ZM1 2C6 7 -2 9 1 2ZM-2 2C-7 7 -9 1 -2 2ZM-2 -1C-8 -4 -6 -9 -2 -1Z"/>
+   <circle cx="0" cy="0" r="1.5" stroke="#e2b268" stroke-width=".95"/>
+  </g>
+
+  <!-- Hero Sculpted Layered White Rose (rose.svg craft — zero wireframe overlap!) -->
+    <g transform="translate(22.0 -6.0) rotate(12.0) scale(0.720)">
+   <path stroke="#c9dfef" stroke-width="2.01" d="
+    M-23 -5C-29 -15 -19 -25 -9 -23C-2 -28 11 -27 16 -18C26 -19 30 -8 25 2
+    C29 13 19 23 8 21C1 27 -13 25 -18 17C-27 16 -29 4 -23 -5Z"/>
+   <path stroke="#c9dfef" stroke-width="1.56" d="
+    M-16 -3C-18 -13 -6 -19 4 -15C13 -16 19 -7 15 2C18 11 8 17 -1 14
+    C-11 16 -18 8 -16 -3"/>
+   <path stroke="#c9dfef" stroke-width="1.46" d="
+    M-10 -6Q-2 -11 6 -7Q11 -2 8 6Q4 11 -5 9Q-11 7 -10 -1
+    M-5 -1C-5 -7 3 -8 5 -3C7 2 2 6 -3 4C-6 3 -5 -2 -1 -3"/>
+   <path stroke="#8eabc9" stroke-width="1.08" opacity=".74" d="
+    M-19 -2Q-13 -10 -7 -11M8 -13Q15 -9 16 -1M14 9Q7 15 -2 14M-14 8Q-18 2 -16 -3"/>
+  </g>
+  <path stroke="#c9dfef" stroke-width="1.05" d="
+   M41 -12Q52 -16 58 -9Q49 -3 39 -6M40 1Q50 3 54 10Q44 12 37 5"/>
+  <path stroke="#8eabc9" stroke-width=".72" opacity=".72" d="
+   M42 -9L54 -9M40 3L50 8"/>
+
+  <!-- Gold-bezel sapphire tucked cleanly below rose cluster -->
+  <g transform="translate(30 12) rotate(14)">
+   <ellipse cx="0" cy="0" rx="4.8" ry="6.2" stroke="#e2b268" stroke-width="1.22"/>
+   <ellipse cx="0" cy="0" rx="2.7" ry="3.8" stroke="#a9eef4" stroke-width=".98"/>
+   <circle cx=".8" cy="-1.2" r=".95" fill="#a9eef4"/>
+  </g>
+ </g>
+</g>
+
+<!-- 7. CALIBRATED AMBIENT CELESTIAL SPARKS -->
+<g>
+ <g transform="translate(206.0 72.0) scale(0.580)"><path d="M0 -12Q.6 -.9 8.0 0Q.6 .9 0 12Q-.6 .9 -8.0 0Q-.6 -.9 0 -12Z" stroke="#e2b268" stroke-width="1.98"/></g>
+ <g transform="translate(148.0 100.0) scale(0.420)"><path d="M0 -12Q.6 -.9 8.0 0Q.6 .9 0 12Q-.6 .9 -8.0 0Q-.6 -.9 0 -12Z" stroke="#a9eef4" stroke-width="2.62"/></g>
+ <g transform="translate(686.0 224.0) scale(0.560)"><path d="M0 -12Q.6 -.9 8.0 0Q.6 .9 0 12Q-.6 .9 -8.0 0Q-.6 -.9 0 -12Z" stroke="#e2b268" stroke-width="2.05"/></g>
+ <g transform="translate(514.0 386.0) scale(0.480)"><path d="M0 -12Q.6 -.9 8.0 0Q.6 .9 0 12Q-.6 .9 -8.0 0Q-.6 -.9 0 -12Z" stroke="#a9eef4" stroke-width="2.29"/></g>
+ <circle cx="242" cy="50" r="1.7" stroke="#a9eef4" stroke-width="1.05"/>
+ <circle cx="702" cy="140" r="1.8" stroke="#e2b268" stroke-width="1.05"/>
+ <circle cx="640" cy="326" r="1.8" stroke="#a9eef4" stroke-width="1.05"/>
+ <circle cx="196" cy="392" r="1.6" stroke="#e2b268" stroke-width="1.05"/>
+</g>
+</svg>

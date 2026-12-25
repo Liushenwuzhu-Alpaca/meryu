@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 48" preserveAspectRatio="none" fill="none"><defs>
+    <linearGradient id="orbG" x1="34" y1="0" x2="1406" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#86ded8" stop-opacity="0"/>
+      <stop offset=".12" stop-color="#86ded8" stop-opacity=".68"/>
+      <stop offset=".50" stop-color="#e5c17b" stop-opacity=".80"/>
+      <stop offset=".88" stop-color="#f8e4b6" stop-opacity=".86"/>
+      <stop offset="1" stop-color="#f8e4b6" stop-opacity="0"/>
+    </linearGradient>
+    </defs><path d="M34 28 Q720 15 1406 28 Q720 17.2 34 29.0 Z" fill="url(#orbG)"/><path d="M180 25 Q460 17 720 20" stroke="#86ded8" stroke-width="0.62" stroke-dasharray="3 6" opacity=".46"/><path d="M740 20 Q1040 13 1300 25" stroke="#f8e4b6" stroke-width="0.72" opacity=".54"/><path d="M377 18.7Q377.4 23.1 379.8 23.5Q377.4 23.9 377 28.3Q376.6 23.9 374.2 23.5Q376.6 23.1 377 18.7Z" fill="#86ded8" opacity="0.9"/><path d="M720 17.2Q720.4 21.6 722.8 22Q720.4 22.4 720 26.8Q719.6 22.4 717.2 22Q719.6 21.6 720 17.2Z" fill="#f8e4b6" opacity="0.9"/><path d="M1063 18.7Q1063.4 23.1 1065.8 23.5Q1063.4 23.9 1063 28.3Q1062.6 23.9 1060.2 23.5Q1062.6 23.1 1063 18.7Z" fill="#f2cba2" opacity="0.9"/></svg>

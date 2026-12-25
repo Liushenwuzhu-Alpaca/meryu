@@ -28,6 +28,9 @@ jobs:
         run: python scripts/check_portable.py "${{ runner.temp }}/Meryu 发布包"
       - name: Verify the art collection
         run: python -c "import pathlib, subprocess, sys; subprocess.check_call([sys.executable, '.agents/skills/stellar-light/scripts/proof.py', 'check', *pathlib.Path('.agents/skills/stellar-light/references/plates').glob('*.svg')])"
+      - name: Rebuild slide theme and check contrast
+        run: python slides/build.py
+
       - name: Confirm tracked outputs are unchanged
         run: git diff --exit-code
       - uses: actions/upload-artifact@v4
