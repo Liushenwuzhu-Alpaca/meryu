@@ -18,14 +18,14 @@ In Tern, Observatory also styles the file tree, tabs, and command palette. The i
 
 ## Installation
 
-Run the command for your platform from the repository root:
+From the repository root, use Python 3.12+ (`python`, `python3`, or `py -3`):
 
 | Platform | Command |
 | --- | --- |
-| Antigravity | `./scripts/install.sh --antigravity` |
-| Tern | `./scripts/install.sh --tern` |
-| VS Code | `./scripts/install.sh --vscode` |
-| Tern · First Light | `./scripts/install.sh --tern-preview` |
+| Antigravity | `python scripts/install.py --antigravity` |
+| Tern | `python scripts/install.py --tern` |
+| VS Code | `python scripts/install.py --vscode` |
+| Tern · First Light | `python scripts/install.py --tern-preview` |
 
 [Requirements, setup, and updates](docs/guide.md#installation-and-update) · [Platform support](docs/guide.md#platform-and-verification)
 

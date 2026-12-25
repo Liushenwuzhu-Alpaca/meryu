@@ -16,14 +16,14 @@ Meryu 是一项围绕日常工作环境展开的视觉设计计划，包含昼�
 
 ## 安装
 
-在仓库根目录运行对应的命令：
+使用 Python 3.12 或更高版本，在仓库根目录运行对应命令（也可将 `python` 换为 `python3` 或 `py -3`）：
 
 | 平台 | 命令 |
 | --- | --- |
-| Antigravity | `./scripts/install.sh --antigravity` |
-| Tern | `./scripts/install.sh --tern` |
-| VS Code | `./scripts/install.sh --vscode` |
-| Tern · First Light | `./scripts/install.sh --tern-preview` |
+| Antigravity | `python scripts/install.py --antigravity` |
+| Tern | `python scripts/install.py --tern` |
+| VS Code | `python scripts/install.py --vscode` |
+| Tern · First Light | `python scripts/install.py --tern-preview` |
 
 [安装依赖、启用与更新](docs/guide.zh-CN.md#安装与更新) · [平台与验证范围](docs/guide.zh-CN.md#平台与验证范围)
 

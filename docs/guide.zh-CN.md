@@ -36,7 +36,7 @@ tern plugin install ./tern-preview --force
 在仓库根目录运行：
 
 ```sh
-./scripts/install.sh --tern-preview
+python scripts/install.py --tern-preview
 ```
 
 脚本把 `meryu-preview` 链接到仓库的 `tern-preview/` 目录，请保留该目录。等价的直接命令是 `tern plugin link ./tern-preview`。更新链接安装时重新运行脚本或重载插件即可。不要对同一个插件 ID 同时使用归档安装和源码链接：`--force` 不会把链接副本转成已安装副本；切换方式前先清理并 `unlink` 旧方式。
@@ -57,24 +57,24 @@ tern plugin install ./tern-preview --force
 
 ### 正式主题与 Skill
 
-所有命令都在**仓库根目录**运行。仓库已包含生成好的主题，首次安装和更新都可直接运行[安装脚本](../scripts/install.sh)。按需选择一行：
+所有命令都在**仓库根目录**运行。仓库已包含生成好的主题，首次安装和更新都可直接运行[安装脚本](../scripts/install.py)。按需选择一行：
 
 | 安装目标 | 命令 | 需要的命令行工具 |
 | :-- | :-- | :-- |
-| Antigravity | `./scripts/install.sh --antigravity` | `rsync` |
-| Tern（正式版） | `./scripts/install.sh --tern` | `tern` |
-| Tern 观测窗预览版（源码链接） | `./scripts/install.sh --tern-preview` | `tern` |
+| Antigravity | `python scripts/install.py --antigravity` | — |
+| Tern（正式版） | `python scripts/install.py --tern` | `tern` |
+| Tern 观测窗预览版（源码链接） | `python scripts/install.py --tern-preview` | `tern` |
 | Tern 观测窗预览版（归档复制） | `tern plugin install ./tern-preview` | `tern`，在解压后的归档目录运行 |
-| VS Code | `./scripts/install.sh --vscode` | `uv` 和 `code`，可用 `VSCODE_CLI` 指定其他命令，如 `code-insiders` |
-| 设计系统 Skill | `./scripts/install.sh --skill` | `rsync` |
+| VS Code | `python scripts/install.py --vscode` | `code`，可用 `VSCODE_CLI` 指定其他命令，如 `code-insiders` |
+| 设计系统 Skill | `python scripts/install.py --skill` | — |
 
-要安装全部正式项目，运行 `./scripts/install.sh`。缺少 VS Code 命令时会跳过该扩展；缺少 `rsync` 或 `tern` 会中断安装。安装脚本不会替你选择主题或修改外观偏好。
+要安装全部正式项目，运行 `python scripts/install.py`。缺少 VS Code 命令时会跳过该扩展；缺少 `tern` 会中断安装。安装脚本不会替你选择主题或修改外观偏好。
 
 - **Antigravity**：插件默认同步到 `~/.gemini/config/plugins/meryu/`。在插件页点击 **Apply**，夜间选 **Meryu Nocturne**，日间选 **Meryu Glacier**。
 - **Tern（正式版）**：安装脚本将 `meryu` 插件链接到本仓库的 `tern/`，请保留该目录。按 `Ctrl+Shift+M` 分别选择暗色和亮色主题。两种版本的区别和可选仪表见 [Tern 使用说明](../tern/README.md)。
 - **设计系统 Skill**：`.agents/skills/meryu-aesthetic/` 的全部内容和仓库根目录的 `palette.json` 默认同步到 `~/.gemini/config/skills/meryu-aesthetic/`。安装目录中的色板仅供参考，更新时修改仓库中的色板并重新同步。
 
-Antigravity 和 Skill 可分别用 `AGY_PLUGIN_DIR` 和 `AGY_SKILL_DIR` 指定安装目录。**请使用专用目录**，同步时 `rsync --delete` 会删除目标目录中源端没有的文件。
+Antigravity 和 Skill 可分别用 `AGY_PLUGIN_DIR` 和 `AGY_SKILL_DIR` 指定安装目录。**请使用专用目录**，更新会覆盖同名文件，保留其余文件。
 
 ### VS Code
 
@@ -126,10 +126,10 @@ First Light 的测试目标是 Linux 上的 Tern 1.0.4。插件的 `window.luau`
 
 ## 构建与校验
 
-安装 `uv` 后，在仓库根目录运行[构建脚本](../scripts/build.sh)，生成三端主题和 `vscode/meryu.vsix`。修改弦月或徽章色值后，需要用 `resvg` 重新生成 `vscode/icon.png`；构建脚本找不到它时会沿用仓库内的 PNG。
+安装 Python 3.12 或更高版本后，在仓库根目录运行[构建脚本](../scripts/build.py)，生成三端主题和 `vscode/meryu.vsix`。修改弦月或徽章色值后，需要用 `resvg` 重新生成 `vscode/icon.png`；构建脚本找不到它时会沿用仓库内的 PNG。
 
 ```sh
-./scripts/build.sh
+python scripts/build.py
 ```
 
 构建会审计三端的 WCAG 对比度并静态校验 Tern CSS。若有 `xmllint`，还会检查 Antigravity 的 SVG。任一检查失败时，脚本以非零退出码结束。
@@ -137,13 +137,13 @@ First Light 的测试目标是 Linux 上的 Tern 1.0.4。插件的 `window.luau`
 只构建 Tern 主题（包括预览版产物）：
 
 ```sh
-uv run --no-project python tern/scripts/build.py
+python tern/scripts/build.py
 ```
 
 构建本地预览归档和校验和：
 
 ```sh
-uv run --no-project python scripts/package_preview.py <输出目录>
+python scripts/package_preview.py <输出目录>
 ```
 
 该命令生成 `meryu-observatory-preview-0.2.0.zip`、`meryu-observatory-preview-0.2.0.tar.gz` 和 `SHA256SUMS`。构建成功只说明产物已生成且检查通过，不代表宿主已加载插件，也不代表已发布。
@@ -151,3 +151,19 @@ uv run --no-project python scripts/package_preview.py <输出目录>
 ## 许可
 
 原始源代码、构建与安装脚本以及文档采用 MIT License。原始视觉作品，包括插画、徽章、纹章、弦月与字标、图标，以及嵌入样式表或 JSON 的原创 SVG，采用 CC BY-NC 4.0，署名 “Meryu contributors”。第三方素材不包含在上述两种许可内，仍适用其自身条款。完整条款见 [LICENSE](../LICENSE)。发布归档在 `tern-preview/` 包内附带 `LICENSE` 和 `NOTICE`。
+
+### 生成全部安装包
+
+源码命令需要 Python 3.12+。也可使用 `scripts/build.sh`、`scripts/install.sh` 或同名 `.ps1` 入口。以下命令使用新的空目录，不会发布或安装：
+
+```sh
+python scripts/package_all.py ../meryu-dist
+python scripts/check_portable.py ../meryu-dist
+```
+
+用 `SHA256SUMS` 核对下载的包。安装成品无需构建工具：
+
+- Tern：任选 ZIP 或 tar.gz 解压，运行 `tern plugin install ./tern` 或 `tern plugin install ./tern-preview`。
+- VS Code：在扩展面板选择“从 VSIX 安装…”。
+- Antigravity：把解压出的 `meryu/` 放入 `~/.gemini/config/plugins/` 或自定义插件目录。
+- Skill：将 `meryu-aesthetic/` 或 `stellar-light/` 解压到工具识别的 Skills 目录。艺术家人格单独打包在 `art-profile.zip` 中。

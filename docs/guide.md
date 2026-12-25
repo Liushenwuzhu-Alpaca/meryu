@@ -38,7 +38,7 @@ tern plugin install ./tern-preview --force
 From the repository root run:
 
 ```sh
-./scripts/install.sh --tern-preview
+python scripts/install.py --tern-preview
 ```
 
 The script links `meryu-preview` to the repository's `tern-preview/` directory; keep that directory in place. The equivalent direct command is `tern plugin link ./tern-preview`. Update a linked install by running the script again or reloading the plugin. Do not run the archive install and the source link for the same plugin ID at once: `--force` will not convert a linked copy. Clean up and unlink the old method first.
@@ -59,24 +59,24 @@ Run the cleanup command before `remove` or `unlink`. If the plugin is only disab
 
 ### Stable themes and Skill
 
-All commands below run from the repository root. The repository already contains generated themes, so first installs and updates can call [scripts/install.sh](../scripts/install.sh) directly. Choose the row you need:
+All commands below run from the repository root. The repository already contains generated themes, so first installs and updates can call [scripts/install.py](../scripts/install.py) directly. Choose the row you need:
 
 | Target | Command | Required CLI tools |
 | :-- | :-- | :-- |
-| Antigravity | `./scripts/install.sh --antigravity` | `rsync` |
-| Tern (stable) | `./scripts/install.sh --tern` | `tern` |
-| Tern Observatory Preview (source link) | `./scripts/install.sh --tern-preview` | `tern` |
+| Antigravity | `python scripts/install.py --antigravity` | — |
+| Tern (stable) | `python scripts/install.py --tern` | `tern` |
+| Tern Observatory Preview (source link) | `python scripts/install.py --tern-preview` | `tern` |
 | Tern Observatory Preview (archive copy) | `tern plugin install ./tern-preview` | `tern`; run in the extracted archive directory |
-| VS Code | `./scripts/install.sh --vscode` | `uv` and `code`; set `VSCODE_CLI` for another command such as `code-insiders` |
-| Design-system Skill | `./scripts/install.sh --skill` | `rsync` |
+| VS Code | `python scripts/install.py --vscode` | `code`; set `VSCODE_CLI` for another command such as `code-insiders` |
+| Design-system Skill | `python scripts/install.py --skill` | — |
 
-To install all stable targets, run `./scripts/install.sh`. It skips the VS Code extension when the `code` command is missing, and aborts when `rsync` or `tern` is missing. The install script does not choose a theme or change appearance preferences.
+To install all stable targets, run `python scripts/install.py`. It skips the VS Code extension when the `code` command is missing, and aborts when `tern` is missing. The install script does not choose a theme or change appearance preferences.
 
 - **Antigravity:** the plugin is synced to `~/.gemini/config/plugins/meryu/` by default. In the Plugins page click **Apply**; choose **Meryu Nocturne** for dark and **Meryu Glacier** for light.
 - **Tern (stable):** the install script links the `meryu` plugin to this repository's `tern/` directory; keep that directory. Press `Ctrl+Shift+M` to select the dark and light themes separately. See the [Tern guide](../tern/README.md) for the difference between the two variants and optional widgets.
 - **Design-system Skill:** the contents of `.agents/skills/meryu-aesthetic/` and the repository-root `palette.json` are synced to `~/.gemini/config/skills/meryu-aesthetic/` by default. The installed palette is a copy for reference; when changing colors, edit the repository palette and sync again.
 
-You can set `AGY_PLUGIN_DIR` and `AGY_SKILL_DIR` for Antigravity and the Skill respectively. **Use a dedicated directory**: syncing runs `rsync --delete` and removes files in the target that are absent from the source.
+You can set `AGY_PLUGIN_DIR` and `AGY_SKILL_DIR` for Antigravity and the Skill respectively. **Use a dedicated directory**: updates overwrite matching files but leave unrelated files in place.
 
 ### VS Code
 
@@ -134,10 +134,10 @@ New applications read `PALETTES["dark"]` and `PALETTES["light"]` from `scripts.p
 
 ## Build and checks
 
-Install `uv`, then run the [build script](../scripts/build.sh) from the repository root; it generates the themes for the three hosts and `vscode/meryu.vsix`. After changing the crescent or badge colors, regenerate `vscode/icon.png` with `resvg`; if `resvg` is missing, the build keeps the PNG already in the repository.
+With Python 3.12+, run the [build script](../scripts/build.py) from the repository root; it generates the themes for the three hosts and `vscode/meryu.vsix`. After changing the crescent or badge colors, regenerate `vscode/icon.png` with `resvg`; if `resvg` is missing, the build keeps the PNG already in the repository.
 
 ```sh
-./scripts/build.sh
+python scripts/build.py
 ```
 
 The build audits WCAG contrast for the three hosts and statically checks Tern CSS. If `xmllint` is available, it also checks the Antigravity SVG files. Any failed check makes the script exit with a non-zero status.
@@ -145,13 +145,13 @@ The build audits WCAG contrast for the three hosts and statically checks Tern CS
 To build only Tern themes, including preview output:
 
 ```sh
-uv run --no-project python tern/scripts/build.py
+python tern/scripts/build.py
 ```
 
 To build local preview archives and checksums:
 
 ```sh
-uv run --no-project python scripts/package_preview.py <output-directory>
+python scripts/package_preview.py <output-directory>
 ```
 
 This writes `meryu-observatory-preview-0.2.0.zip`, `meryu-observatory-preview-0.2.0.tar.gz`, and `SHA256SUMS`. A successful build confirms generated outputs and checks only; it does not prove that a host loaded the plugin or that a release was published.
@@ -159,3 +159,19 @@ This writes `meryu-observatory-preview-0.2.0.zip`, `meryu-observatory-preview-0.
 ## License
 
 Original source code, build and installation scripts, and documentation are licensed under the MIT License. Original artwork, including illustrations, emblems, badges, the crescent and wordmarks, icons, and original SVG artwork embedded in stylesheets or JSON, is licensed under CC BY-NC 4.0 with attribution to “Meryu contributors”. Third-party material is excluded from both licenses and remains under its own terms. See [LICENSE](../LICENSE) for the full terms. Release archives include `LICENSE` and `NOTICE` inside the `tern-preview/` package.
+
+### Build all packages
+
+Source commands require Python 3.12+. Bash and PowerShell wrappers are available as `scripts/build.sh`, `scripts/install.sh` and their `.ps1` equivalents. Use a new empty directory. These commands do not publish or install into your profile:
+
+```sh
+python scripts/package_all.py ../meryu-dist
+python scripts/check_portable.py ../meryu-dist
+```
+
+Check downloads against `SHA256SUMS`. Prebuilt packages need no build tools:
+
+- Tern: extract either archive format and run `tern plugin install ./tern` or `tern plugin install ./tern-preview`.
+- VS Code: choose **Install from VSIX…** in Extensions.
+- Antigravity: place the extracted `meryu/` folder under `~/.gemini/config/plugins/` or your custom plugin directory.
+- Skills: extract `meryu-aesthetic/` or `stellar-light/` into your tool’s Skills directory. The artist profile ships separately in `art-profile.zip`.

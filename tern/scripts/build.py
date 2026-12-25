@@ -122,19 +122,19 @@ def main() -> int:
     trial.mkdir(parents=True, exist_ok=True)
     (ROOT / "crescent.svg").write_text(
         '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 128 128">'
-        + art("mark-md", "currentColor", "currentColor") + "</svg>\n", encoding="utf-8"
+        + art("mark-md", "currentColor", "currentColor") + "</svg>\n", encoding="utf-8", newline="\n"
     )
     fails = []
     for mode, spec in PALETTES.items():
         data = theme(mode, spec)
         fails += audit(mode, data)
         path = out / f"{mode}-{NAME}.json"
-        path.write_text(json.dumps(data, indent=4, ensure_ascii=False) + "\n", encoding="utf-8")
+        path.write_text(json.dumps(data, indent=4, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
         print(f"写入 {path.relative_to(ROOT)}")
         # 预览版单独安装、移除，不占用正式版的主题名称。
         data["name"] = f"{mode}-{PREVIEW}"
         (trial / f'{data["name"]}.json').write_text(
-            json.dumps(data, indent=4, ensure_ascii=False) + "\n", encoding="utf-8"
+            json.dumps(data, indent=4, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
         )
     if fails:
         print("\n".join(fails), file=sys.stderr)
@@ -151,7 +151,7 @@ def main() -> int:
                 print("\n".join(errors), file=sys.stderr)
                 return 1
             path = target / f"{mode}-{title}.css"
-            path.write_text(css_text, encoding="utf-8")
+            path.write_text(css_text, encoding="utf-8", newline="\n")
             print(f"写入 {path.relative_to(ROOT.parent)}")
     print("Observatory CSS 静态校验通过")
     return 0

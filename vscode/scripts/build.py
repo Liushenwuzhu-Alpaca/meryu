@@ -410,7 +410,7 @@ def main() -> None:
         audit(theme)
         path = ROOT / entry["path"]
         path.parent.mkdir(exist_ok=True)
-        path.write_text(json.dumps(theme, indent=4, ensure_ascii=False) + "\n", encoding="utf-8")
+        path.write_text(json.dumps(theme, indent=4, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
         print(f"写入 {path.relative_to(ROOT)}，对比度审计通过")
     if specs:
         raise SystemExit(f"扩展清单缺少主题：{', '.join(specs)}")

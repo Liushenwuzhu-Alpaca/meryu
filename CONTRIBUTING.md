@@ -10,7 +10,7 @@ The repository is maintained by the Meryu contributors. Issues and pull requests
 - Themes change appearance. Native interaction, geometry, layout, virtual lists, and user settings belong to the host and should stay intact unless a host interface explicitly supports the change.
 - Keep readability and host behavior ahead of decoration. Preserve focus, selection, hover, diff, diagnostic, and error signals. State what has not been verified instead of assuming it works.
 - The stable themes and the standalone Tern Observatory Preview are separate channels. Preview work stays in `tern-preview/` and its generator inputs under `tern/scripts/preview/`; it must not overwrite the stable `tern/` plugin or other hosts' themes.
-- The repository does not accept new runtime dependencies without discussion. Builds use `uv`, and the installed themes are plain JSON, CSS, SVG, and Luau already in the tree.
+- The repository does not accept new runtime dependencies without discussion. Builds use Python 3.12+, and the installed themes are plain JSON, CSS, SVG, and Luau already in the tree.
 
 ## Repository map
 
@@ -36,12 +36,12 @@ Do not edit generated files by hand. Edit the source of truth and rebuild:
 
 ## Development setup
 
-You need `uv`. Some optional checks use `xmllint` and `rsvg`/`resvg`; without `resvg`, the existing `vscode/icon.png` is kept. Installation is described in the [README](README.md#安装与更新); the standalone Tern preview is described in the [Tern guide](tern/README.md#独立预览版).
+You need Python 3.12+. Icon generation uses `resvg`; without `resvg`, the existing `vscode/icon.png` is kept. Installation is described in the [README](README.md#安装与更新); the standalone Tern preview is described in the [Tern guide](tern/README.md#独立预览版).
 
 Build and run the checks from the repository root:
 
 ```sh
-./scripts/build.sh
+python scripts/build.py
 ```
 
 The build generates all three hosts and the VS Code VSIX, audits WCAG contrast for the generated themes, statically checks Tern CSS, and checks Antigravity SVG files when `xmllint` is available. A non-zero exit means a check failed.
@@ -49,7 +49,7 @@ The build generates all three hosts and the VS Code VSIX, audits WCAG contrast f
 To rebuild only the Tern themes (including the preview outputs):
 
 ```sh
-uv run --no-project python tern/scripts/build.py
+python tern/scripts/build.py
 ```
 
 A successful build means the outputs were regenerated and the checks passed. It does not prove the theme loads in a real host or that a release exists. CI runs the same build and confirms tracked outputs are unchanged after rebuild.
@@ -70,7 +70,7 @@ Performance and full accessibility have not been verified for every surface. If 
 
 ## Preview vs. stable
 
-- The standalone preview plugin has its own manifest (`tern-preview/plugin.toml`), files, and version. It is installed only with `./scripts/install.sh --tern-preview` and does not replace the stable `meryu` plugin.
+- The standalone preview plugin has its own manifest (`tern-preview/plugin.toml`), files, and version. It is installed only with `python scripts/install.py --tern-preview` and does not replace the stable `meryu` plugin.
 - Preview files are limited to the plugin manifest, window script, and generated theme files present in `tern-preview/`. The preview must not require local experiments or files outside the repository.
 - Candidate preview release notes and known limitations live in [CHANGELOG.md](CHANGELOG.md). A preview version is not a claim that the design has been promoted to the stable theme or published as a release.
 - Release archives, tags, and publishing are maintainer decisions. Do not add release artifacts to a pull request.

@@ -35,10 +35,10 @@ tern plugin install ./tern-preview --force
 
 ### 从源码链接
 
-在**仓库根目录**运行[安装脚本](../scripts/install.sh)：
+在**仓库根目录**运行[安装脚本](../scripts/install.py)：
 
 ```sh
-./scripts/install.sh --tern-preview
+python scripts/install.py --tern-preview
 ```
 
 脚本把 `meryu-preview` 链接到仓库的 `tern-preview/` 目录，请保留该目录。等价命令是 `tern plugin link ./tern-preview`。更新链接安装时重新运行脚本或重载插件即可。无需先安装正式版，预览版也不会覆盖正式版。不要对同一个插件 ID 同时使用归档安装和源码链接；切换方式前先清理并 `unlink` 旧方式，因为 `--force` 不会替换链接副本。
@@ -64,10 +64,10 @@ tern plugin install ./tern-preview --force
 
 ## 正式版：安装与选择主题
 
-确认 `tern` 命令可用，在**仓库根目录**运行[安装脚本](../scripts/install.sh)：
+确认 `tern` 命令可用，在**仓库根目录**运行[安装脚本](../scripts/install.py)：
 
 ```sh
-./scripts/install.sh --tern
+python scripts/install.py --tern
 ```
 
 脚本把 `meryu` 插件链接到仓库的 `tern/` 目录，更新时再次运行即可重载。请保留该目录。打开 Tern，按 `Ctrl+Shift+M`（或进入 **Settings › Appearance › Theme**），在暗色与亮色两侧各选一次：
@@ -108,17 +108,17 @@ tern ctl theme light meryu-observatory
 
 ## 构建与运行边界
 
-修改共享[色板](../palette.json)或[品牌 SVG 正式原稿](../brand/)后，在仓库根目录运行 `./scripts/build.sh` [重建三端主题](../README.md#构建与校验)。只修改 Tern 样式时，可在仓库根目录单独构建：
+修改共享[色板](../palette.json)或[品牌 SVG 正式原稿](../brand/)后，在仓库根目录运行 `python scripts/build.py` [重建三端主题](../README.md#构建与校验)。只修改 Tern 样式时，可在仓库根目录单独构建：
 
 ```sh
-uv run --no-project python tern/scripts/build.py
+python tern/scripts/build.py
 ```
 
 - **生成主题**：[scripts/build.py](scripts/build.py) 映射 omp 和终端颜色，生成 `crescent.svg`、`themes/*.json` 和 `themes/*-observatory.css`，不要手改这些文件。WCAG 对比度审计或 CSS 兼容性静态校验失败时，构建以退出码 1 结束。
 - **预览版**：同一命令从 [scripts/preview/](scripts/preview/) 的图标、画作和组件样式生成 [独立的主题文件](../tern-preview/themes/)，只依赖随包的预览配色，不依赖本地实验目录。修改原稿后重新构建，不要直接修改产物。
 - **生成样式**：[scripts/observatory.py](scripts/observatory.py) 处理玻璃材质、语法高亮、星盘、动效和 Reader 排版；[scripts/workbench.py](scripts/workbench.py) 处理终端、编辑器、文件树、搜索、Git、菜单、设置和通知。样式只能改变已有组件的外观，交互和布局由 Tern 管理，详见[组件表](component-map.md)。
 - **运行插件**：Tern 插件不能直接向主题选择器注册主题。[window.luau](window.luau) 提供两个仪表，并在加载或重载时把两份 JSON 和两份 CSS 同步到 `<config>/themes/`；预览版 [window.luau](../tern-preview/window.luau) 用同样方式同步预览文件。Tern 监视这个目录，通常约一秒后载入。也可在命令面板执行对应的“同步”命令。
-- **预览归档**：在仓库根目录运行 `uv run --no-project python scripts/package_preview.py <输出目录>`，生成 `meryu-observatory-preview-0.2.0.zip`、`meryu-observatory-preview-0.2.0.tar.gz` 和 `SHA256SUMS`；归档内容仅含 `tern-preview/` 插件文件与 `LICENSE`、`NOTICE`。构建成功只说明产物和检查一致，不代表宿主已加载或已发布。
+- **预览归档**：在仓库根目录运行 `python scripts/package_preview.py <输出目录>`，生成 `meryu-observatory-preview-0.2.0.zip`、`meryu-observatory-preview-0.2.0.tar.gz` 和 `SHA256SUMS`；归档内容仅含 `tern-preview/` 插件文件与 `LICENSE`、`NOTICE`。构建成功只说明产物和检查一致，不代表宿主已加载或已发布。
 
 ## 停用
 

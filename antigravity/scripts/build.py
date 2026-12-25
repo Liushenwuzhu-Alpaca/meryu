@@ -527,15 +527,15 @@ def main() -> None:
         }
         out = ROOT / "themes" / f"{theme['id']}.json"
         out.write_text("// 由 scripts/build.py 派生，请勿手改\n" + json.dumps(theme, ensure_ascii=False, indent=4) + "\n",
-                       encoding="utf-8")
+                       encoding="utf-8", newline="\n")
         for stem, svg in ((f"home-{name}", home_svg(spec["art"], g2_b64)), (f"chat-{name}", chat_svg(spec["art"])),
                           (f"column-{name}", column_svg(spec["art"]))):
             path = ROOT / "assets" / f"{stem}.svg"
-            path.write_text(svg, encoding="utf-8")
+            path.write_text(svg, encoding="utf-8", newline="\n")
             size = path.stat().st_size
             assert size <= 512 * 1024, f"{path.name} 超过 512 KiB"
             print(f"  {path.name}: {size / 1024:.1f} KiB")
-    (ROOT / "assets" / "logo.svg").write_text(badge("dark"), encoding="utf-8")
+    (ROOT / "assets" / "logo.svg").write_text(badge("dark"), encoding="utf-8", newline="\n")
     print("构建完成")
 
 
