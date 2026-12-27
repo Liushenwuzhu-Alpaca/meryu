@@ -9,6 +9,7 @@ What changes, and why? Link the issue or design note when one exists.
 - [ ] Tern — Meryu Observatory Preview (`tern-preview/`, independent plugin)
 - [ ] Antigravity
 - [ ] VS Code themes / extension
+- [ ] Slides / illustrations / Stellar Light
 - [ ] Design system Skill / `palette.json` / brand artwork
 - [ ] Repository tooling, build scripts, or documentation
 
@@ -17,6 +18,7 @@ What changes, and why? Link the issue or design note when one exists.
 - Source of truth edited (for example `palette.json`, `brand/`, `tern/scripts/`, `antigravity/scripts/`, `vscode/scripts/`):
 - Generated outputs rebuilt:
 - Runtime dependencies added (none expected):
+- For a new visual direction, link the design discussion and identify the chosen draft:
 
 ## Visual notes
 
@@ -28,7 +30,10 @@ and its generator inputs under `tern/scripts/preview/`.
 
 ## Verification
 
-- [ ] `./scripts/build.sh` passes locally.
+Check only what applies. List skipped checks and explain any gaps below.
+
+- [ ] `python scripts/build.py` passes locally.
+- [ ] Slides: `python slides/build.py` passes and the affected pages were previewed.
 - [ ] Tracked generated files are up to date (`git diff --exit-code` after a rebuild).
 - [ ] Checked in an isolated host instance, not the daily profile.
 - [ ] Checked dark and light modes.

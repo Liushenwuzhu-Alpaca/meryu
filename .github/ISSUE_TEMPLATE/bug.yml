@@ -1,5 +1,5 @@
 name: Bug report
-description: Report broken behavior, unreadable states, or visual regressions in a Meryu theme.
+description: Report broken behavior, build problems, or visual regressions in Meryu.
 title: "[Bug] "
 labels:
   - bug
@@ -26,6 +26,8 @@ body:
         - Tern
         - Antigravity
         - VS Code
+        - Slides / browser
+        - Build or installation tools
         - Skill / design system
         - Not sure
     validations:
@@ -34,7 +36,7 @@ body:
     id: host-version
     attributes:
       label: Host version
-      description: Version of Tern, Antigravity, or VS Code, as shown in About / the status bar.
+      description: Version of the host, browser or build tool. Use N/A if none applies.
       placeholder: "e.g. Tern 0.x.y"
     validations:
       required: true
@@ -52,6 +54,8 @@ body:
         - Antigravity — Meryu Glacier
         - VS Code — Meryu Nocturne
         - VS Code — Meryu Glacier
+        - Slides
+        - Not applicable
         - Other / not sure
     validations:
       required: true
@@ -60,7 +64,7 @@ body:
     attributes:
       label: Theme version or commit
       description: Plugin, extension, or repository version. For the preview, include the version and commit if known.
-      placeholder: "e.g. meryu-preview 0.2.0, commit 6c413ab"
+      placeholder: "e.g. meryu-preview 0.2.0, tag tern-preview-v0.2.0"
     validations:
       required: true
   - type: dropdown
@@ -71,6 +75,7 @@ body:
         - Dark
         - Light
         - Both
+        - Not applicable
     validations:
       required: true
   - type: input
@@ -96,7 +101,8 @@ body:
     attributes:
       label: How the theme was installed
       options:
-        - Repository install script (scripts/install.sh)
+        - Repository install script (Python, shell or PowerShell)
+        - Not applicable
         - Manual copy of theme files / VSIX "Install from VSIX..."
         - Package archive for the preview
         - Other

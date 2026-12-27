@@ -1,8 +1,16 @@
 # Contributing to Meryu
 
-Meryu provides day and night themes for Antigravity, Tern, and Visual Studio Code, plus a design-system Skill. Night uses a midnight-blue base with amber-gold for current items; day uses an icy white base with cobalt for current items; both use cyan for focus and selection.
+Meryu includes themes for Antigravity, Tern and VS Code, a slide system, and two Skills for design and illustration.
 
-The repository is maintained by the Meryu contributors. Issues and pull requests are welcome, and this guide explains what to change and how to check it.
+## Start with the task
+
+Check [open issues](https://github.com/Liushenwuzhu-Alpaca/meryu/issues) and linked PRs for overlapping work. Small fixes can go straight to a PR. For work that spans sessions, record the goal, scope, dependencies and an observable acceptance check in an issue. Keep progress there; put lasting decisions and their reasons in the relevant design or engineering guide.
+
+For a new visual direction, shared palette or identity change, discuss the intended experience before investing in implementation. A sketch, editable example or working prototype in context is enough to start. A design contribution does not require code. The project lead decides the artistic direction and release scope; maintainers can review and merge routine changes within their delegated area. Passing CI does not imply visual acceptance.
+
+## Creating with AI
+
+AI-assisted work is welcome. Use any tools you like. Inspect the result yourself, supply editable sources and reproducible checks, and confirm you have the rights to contribute the work. A maintainer should be able to continue it from a clean checkout and the issue alone. Sharing techniques is encouraged; model names, private prompts and conversation exports are not required.
 
 ## Design and scope
 
@@ -22,6 +30,7 @@ The repository is maintained by the Meryu contributors. Issues and pull requests
 | `tern/` | Stable Tern plugin, generators, and preview generator inputs |
 | `tern-preview/` | Standalone Tern Observatory Preview plugin and generated themes |
 | `vscode/` | VS Code color themes, build, syntax mapping, and extension packaging |
+| `slides/` | [Reveal.js theme, templates, artwork and preview instructions](slides/README.md) |
 | `.agents/skills/` | Meryu Aesthetic and Stellar Light Skills |
 | `scripts/` | Shared palette, identity, install, build, and preview packaging tools |
 | `*/themes/`, `antigravity/assets/*.svg`, `tern/crescent.svg`, `vscode/icon.png` | Generated outputs committed for direct installation |
@@ -32,6 +41,7 @@ Do not edit generated files by hand. Edit the source of truth and rebuild:
 - Antigravity: `antigravity/scripts/build.py`.
 - Tern and preview: `tern/scripts/build.py`, with component generators in `tern/scripts/observatory.py`, `tern/scripts/workbench.py`, and `tern/scripts/preview/`.
 - VS Code: `vscode/scripts/build.py`, `vscode/scripts/syntax.py`, and `vscode/scripts/package.py`.
+- Slides: `python slides/build.py` rebuilds the theme and checks contrast. Preview the affected pages in both modes.
 - New hosts should read `PALETTES["dark"]` and `PALETTES["light"]` from `scripts.palette` and map `vars`, `syntax`, `detail`, and `effects` themselves instead of importing another host's build script.
 
 ## Development setup
@@ -94,4 +104,6 @@ By contributing, you confirm that you have the right to submit the change under 
 
 ## Pull requests
 
-Follow the pull request template. Keep each pull request focused on one surface or problem, describe the visual goal and what changed, note what you verified and what remains unverified, and include a short user-facing release note when the change is visible. The contributing guide, changelog, and issue forms are written in English; product documentation under `README.md`, `tern/README.md`, and `.agents/skills/meryu-aesthetic/` is currently in Chinese.
+Use a short-lived branch such as `fix/reader-focus` or `art/gallery-dawn` and open a PR against `main`. Use scoped Conventional Commits for commits and the PR title, for example `fix(tern): preserve focus in split panes`. Link the relevant issue and any design decision. Keep the PR focused, follow the template, and name checks you did not run. Include a release note for visible changes.
+
+Wait for the required CI checks and resolve review conversations. Maintainers normally squash merge using the PR title. A merge does not create a release or authorize deployment.
