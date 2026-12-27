@@ -32,6 +32,7 @@ Meryu 为 Antigravity、Tern 和 VS Code 制作昼夜主题。仓库采用星野
 
 ## 任务入口
 
+- 接手任务先看[开放议题](https://github.com/Liushenwuzhu-Alpaca/meryu/issues)和关联 PR，核对目标、范围、前置和验收场景。贡献流程与设计讨论见[贡献指南](CONTRIBUTING.md)。不把旧聊天当成当前授权。
 - 设计、实现或评审界面、主题与图标：读 [Meryu 美学](.agents/skills/meryu-aesthetic/SKILL.md)。
 - 创作或品评插画、推敲图标与界面装饰的画法：读[星野光绘](.agents/skills/stellar-light/SKILL.md)。初次接手星野画风或诊断画风偏差时，读[画风教材](.agents/skills/stellar-light/references/stellar-common.md)。
 - 判断三端能力、安排实机验收与性能对照、确定版本和发布范围：读[验收与发布](workflow/acceptance.md)。

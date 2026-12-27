@@ -1,5 +1,5 @@
 name: Suggestion or visual idea
-description: Propose a visual goal, design adjustment, or usability improvement for a Meryu theme.
+description: Propose an improvement or discuss a design before implementing it.
 title: "[Suggestion] "
 labels:
   - enhancement
@@ -28,6 +28,9 @@ body:
         - Tern — Meryu Observatory Preview / Meryu Preview
         - Antigravity — Meryu themes
         - VS Code — Meryu themes
+        - Slides
+        - Illustration / Stellar Light
+        - Build or installation tools
         - Design system Skill / palette
         - Cross-host or not sure
         - Other
@@ -36,8 +39,8 @@ body:
   - type: textarea
     id: goal
     attributes:
-      label: Visual or usability goal
-      description: What should a person be able to see, read, find, or distinguish at a glance? Keep this independent of any one implementation.
+      label: Goal and acceptance criteria
+      description: What should someone be able to do or recognize? How can we tell it works? Name any dependencies.
       placeholder: "e.g. When a long file tree is scrolled, I should still be able to tell which row is selected and which row has keyboard focus."
     validations:
       required: true
