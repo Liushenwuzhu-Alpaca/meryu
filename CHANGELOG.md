@@ -19,6 +19,10 @@ Meryu's hosts and preview channel are versioned independently:
   transcript, and compaction summaries highlight the token counts.
 - **Usage:** Narrow split panes wrap the overview figures and quota rows so that
   amounts and reset times remain visible. The overview may need more scrolling.
+- **Reader collaboration (候灯):** A lantern marks an unanswered question in an
+  inactive split pane. In narrow desktop panes the return button moves 13 px
+  towards the edge and shows its line count above it, clear of Submit.
+  Task cards, Agent Hub, permission prompts and plan notes get distinct accents.
 
 ## Tern Observatory Preview 0.2.0 — "First Light" (pre-release)
 
