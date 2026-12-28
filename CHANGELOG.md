@@ -26,6 +26,9 @@ Meryu's hosts and preview channel are versioned independently:
 - **Reader tools (测深):** Command output, file boundaries in multi-file edits,
   search hits, diagnostics and the active checklist item have distinct markers.
   Tool cards use fewer horizontal rules without moving their controls.
+- **Media and reading (装帧):** Reader frames grouped images and diagrams and
+  highlights display equations. Spine links turn markers on one line; Console
+  marks prompts with a slim edge. Reading backgrounds stay unchanged at every width.
 
 ## Tern Observatory Preview 0.2.0 — "First Light" (pre-release)
 
