@@ -29,6 +29,8 @@ Meryu's hosts and preview channel are versioned independently:
 - **Media and reading (装帧):** Reader frames grouped images and diagrams and
   highlights display equations. Spine links turn markers on one line; Console
   marks prompts with a slim edge. Reading backgrounds stay unchanged at every width.
+- **Reader fixes:** Session deletion prompts wrap in narrow panes. For very long
+  titles, scroll the message to read the full warning without moving the buttons.
 
 ## Tern Observatory Preview 0.2.0 — "First Light" (pre-release)
 

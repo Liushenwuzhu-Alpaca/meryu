@@ -58,6 +58,17 @@ def render(mode: str) -> str:
     )
     wide = f'{root} .sf-picker:not(.narrow,.filtering,.pv-below-auto) {sheet}'
     return f'''/* 分汊：金签是候选，绿勾是当前项。 */
+/* 原生会话行高 54px。警告和标题共用一个文本节点，超过三行时可单独滚动。 */
+{root} .pk-confirm:has(> [data-v="delete-confirm"]) > .pk-ct {{
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 16px;
+    max-height: 48px;
+    overflow-y: auto;
+    /* 滚动条借用按钮前 10px 间隙，不占文字宽度。 */
+    padding-right: 8px;
+    margin-right: -8px;
+}}
 @media (prefers-contrast:no-preference) {{
 {root} .sf-picker {sheet} {{
     .pk-selbar {{
