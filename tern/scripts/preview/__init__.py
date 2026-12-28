@@ -8,7 +8,7 @@ def image(svg: str) -> str:
 
 
 def render(mode: str, colors: dict) -> str:
-    from . import collaboration, desk, icons, sessions, shell
+    from . import collaboration, desk, icons, sessions, shell, tools
 
     def css(name: str) -> str:
         return Path(__file__).with_name(f"{name}.css").read_text(encoding="utf-8")
@@ -18,7 +18,7 @@ def render(mode: str, colors: dict) -> str:
         shell.render(mode, colors), icons.render(mode, colors), desk.render(mode, colors),
         css(f"astral-{mode}"), css(f"reader-{mode}"), css("reader-dock"),
         sessions.render(mode), css("usage"), collaboration.render(mode),
-        css("reader-return"), css("sidebar"),
+        css("reader-return"), tools.render(mode), css("sidebar"),
         css(f"panes-{mode}"), css(f"popovers-{mode}"), css(f"mail-{mode}"),
     ]
     return "\n".join(layers)

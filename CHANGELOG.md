@@ -23,6 +23,9 @@ Meryu's hosts and preview channel are versioned independently:
   inactive split pane. In narrow desktop panes the return button moves 13 px
   towards the edge and shows its line count above it, clear of Submit.
   Task cards, Agent Hub, permission prompts and plan notes get distinct accents.
+- **Reader tools (测深):** Command output, file boundaries in multi-file edits,
+  search hits, diagnostics and the active checklist item have distinct markers.
+  Tool cards use fewer horizontal rules without moving their controls.
 
 ## Tern Observatory Preview 0.2.0 — "First Light" (pre-release)
 
