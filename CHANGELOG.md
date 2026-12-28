@@ -31,6 +31,7 @@ Meryu's hosts and preview channel are versioned independently:
   marks prompts with a slim edge. Reading backgrounds stay unchanged at every width.
 - **Reader fixes:** Session deletion prompts wrap in narrow panes. For very long
   titles, scroll the message to read the full warning without moving the buttons.
+  Full-page settings dim the illustration behind the navigation labels.
 
 ## Tern Observatory Preview 0.2.0 — "First Light" (pre-release)
 

@@ -10470,6 +10470,12 @@ html:not(.tn-phone) .sf-main.sf-chat-reader:not(.sf-fresh) [data-role='omp.assis
 
 /* 内湾：只淡出工作区的岸线，不给运行行、队列或输入框增加留白。 */
 @media (prefers-contrast: no-preference) {
+    /* 全页设置的导航覆盖在画边上；浮动设置和阅读正文保留原图。 */
+    html.tn-themed:not(.tn-phone) .tn-stage .tn-pane:not(.pip, .glimpse) > .tn-body >
+    .tv.covered:has(> .tv-cover .sf-prefs > .pf.on:not(.sheet)):has(.tv-block:not(.gone) > .sf-main.sf-chat-reader:not(.sf-fresh))::before {
+        opacity: 0.10;
+    }
+
     html.tn-themed:not(.tn-phone) .tn-stage .tn-pane:not(.pip, .glimpse) > .tn-body >
     .tv:has(.sf-dock.sf-chat-reader:not(.sf-fresh, .sf-compact) :is([data-role='omp.hud.activity'], [data-role='omp.queue']))::before {
         /* 椭圆中心随底栏高度升降，窄窗收起灯塔，宽窗保留两侧倒影。 */
