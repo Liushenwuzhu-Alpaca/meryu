@@ -14,6 +14,11 @@ Meryu's hosts and preview channel are versioned independently:
 - **Reader composer (内湾):** The shoreline fades behind activity, queued messages and
   retry hints without shifting the controls. Queue rows lose their filled strips,
   and selected completions and attachment numbers use the day and night theme accents.
+- **Reader sessions (分汊):** Model and session pickers distinguish the highlighted
+  candidate from the current checkmark. Rewind keeps the artwork clear of the
+  transcript, and compaction summaries highlight the token counts.
+- **Usage:** Narrow split panes wrap the overview figures and quota rows so that
+  amounts and reset times remain visible. The overview may need more scrolling.
 
 ## Tern Observatory Preview 0.2.0 — "First Light" (pre-release)
 

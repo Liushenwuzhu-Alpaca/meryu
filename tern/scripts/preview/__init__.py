@@ -8,11 +8,16 @@ def image(svg: str) -> str:
 
 
 def render(mode: str, colors: dict) -> str:
-    from . import desk, icons, shell
+    from . import desk, icons, sessions, shell
 
-    layers = [shell.render(mode, colors), icons.render(mode, colors), desk.render(mode, colors)]
+    def css(name: str) -> str:
+        return Path(__file__).with_name(f"{name}.css").read_text(encoding="utf-8")
+
     # 工作态的月汐覆盖开场笺台；浮层最后绘制。
-    for section in ("astral", "reader", "reader-dock", "sidebar", "panes", "popovers", "mail"):
-        filename = f"{section}.css" if section in ("reader-dock", "sidebar") else f"{section}-{mode}.css"
-        layers.append(Path(__file__).with_name(filename).read_text(encoding="utf-8"))
+    layers = [
+        shell.render(mode, colors), icons.render(mode, colors), desk.render(mode, colors),
+        css(f"astral-{mode}"), css(f"reader-{mode}"), css("reader-dock"),
+        sessions.render(mode), css("usage"), css("sidebar"),
+        css(f"panes-{mode}"), css(f"popovers-{mode}"), css(f"mail-{mode}"),
+    ]
     return "\n".join(layers)
