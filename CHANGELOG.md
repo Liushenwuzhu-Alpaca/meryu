@@ -9,6 +9,12 @@ Meryu's hosts and preview channel are versioned independently:
 | VS Code extension `meryu` | 1.3.0 | Unchanged by the preview entry below |
 | Tern plugin `meryu-preview` | 0.2.0 (pre-release) | Standalone Observatory Preview, tag `tern-preview-v0.2.0` |
 
+## Tern Observatory Preview — Unreleased
+
+- **Reader composer (内湾):** The shoreline fades behind activity, queued messages and
+  retry hints without shifting the controls. Queue rows lose their filled strips,
+  and selected completions and attachment numbers use the day and night theme accents.
+
 ## Tern Observatory Preview 0.2.0 — "First Light" (pre-release)
 
 

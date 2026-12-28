@@ -1,0 +1,41 @@
+/* 内湾：只淡出工作区的岸线，不给运行行、队列或输入框增加留白。 */
+@media (prefers-contrast: no-preference) {
+    html.tn-themed:not(.tn-phone) .tn-stage .tn-pane:not(.pip, .glimpse) > .tn-body >
+    .tv:has(.sf-dock.sf-chat-reader:not(.sf-fresh, .sf-compact) :is([data-role='omp.hud.activity'], [data-role='omp.queue']))::before {
+        /* 椭圆中心随底栏高度升降，窄窗收起灯塔，宽窗保留两侧倒影。 */
+        --shore-depth: var(--tv-dock-h, 190px);
+        mask-image: radial-gradient(
+            ellipse 572px calc(var(--shore-depth) * 0.90) at 50% calc(100% - var(--shore-depth) * 0.72),
+            transparent 79%, black 100%
+        );
+    }
+
+    html.tn-themed:not(.tn-phone) .tn-stage .tv .sf-chat-reader:not(.sf-compact, .sf-fresh) {
+        .sf-overlay[data-role='omp.autocomplete'] .sf-ov-card {
+            border-radius: 17px 9px 17px 9px;
+            .sf-item.sel {
+                border-radius: 11px 5px 11px 5px;
+                background: linear-gradient(103deg,
+                    color-mix(in srgb, var(--meryu-line) 17%, transparent),
+                    color-mix(in srgb, var(--meryu-line-cool) 9%, transparent));
+                .sf-item-ic { color: var(--meryu-line); }
+            }
+        }
+
+        .sf-card[data-role='omp.composer.chip'] {
+            border-radius: 13px 6px 13px 6px;
+            box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--meryu-line-cool) 22%, transparent);
+            .sf-card-head .sf-t-strong { color: var(--meryu-optic-ink); }
+            .sf-card-body > .sf-text:nth-child(2) { color: var(--t2); }
+        }
+
+        &.sf-dock {
+            .sf-row[data-role='omp.queue.item'] {
+                background: none;
+                > .sf-icon { color: var(--meryu-optic-ink); }
+                [data-role='omp.queue.edit']:not(:hover) { color: var(--meryu-line); }
+            }
+            [data-role='omp.hint.retry'] .kbd { color: var(--meryu-line); }
+        }
+    }
+}
