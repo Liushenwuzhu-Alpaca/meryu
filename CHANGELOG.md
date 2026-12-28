@@ -32,6 +32,8 @@ Meryu's hosts and preview channel are versioned independently:
 - **Reader fixes:** Session deletion prompts wrap in narrow panes. For very long
   titles, scroll the message to read the full warning without moving the buttons.
   Full-page settings dim the illustration behind the navigation labels.
+- **Night Reader (分潮):** The lighthouse reflection now shares opacity masks
+  across ripples to reduce rendering work when zooming split panes.
 
 ## Tern Observatory Preview 0.2.0 — "First Light" (pre-release)
 
