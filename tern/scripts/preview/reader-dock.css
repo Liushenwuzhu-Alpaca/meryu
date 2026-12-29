@@ -1,5 +1,13 @@
 /* 内湾：只淡出工作区的岸线，不给运行行、队列或输入框增加留白。 */
 @media (prefers-contrast: no-preference) {
+    /* 开场提示会随行数和窗宽移过灯火。衬色跟随每行，柔边不占布局空间。 */
+    html.tn-themed:not(.tn-phone) .tn-stage .tn-pane:not(.pip, .glimpse)
+    .sf-main.sf-chat-reader.sf-fresh > .sf-row[data-role^='omp.notice.'] {
+        --meryu-notice-veil: color-mix(in srgb, var(--meryu-paper) 78%, transparent);
+        background-color: var(--meryu-notice-veil);
+        box-shadow: 0 0 8px 3px var(--meryu-notice-veil);
+    }
+
     /* 全页设置的导航覆盖在画边上；浮动设置和阅读正文保留原图。 */
     html.tn-themed:not(.tn-phone) .tn-stage .tn-pane:not(.pip, .glimpse) > .tn-body >
     .tv.covered:has(> .tv-cover .sf-prefs > .pf.on:not(.sheet)):has(.tv-block:not(.gone) > .sf-main.sf-chat-reader:not(.sf-fresh))::before {

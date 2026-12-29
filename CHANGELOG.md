@@ -34,6 +34,8 @@ Meryu's hosts and preview channel are versioned independently:
   Full-page settings dim the illustration behind the navigation labels.
 - **Night Reader (分潮):** The lighthouse reflection now shares opacity masks
   across ripples to reduce rendering work when zooming split panes.
+- **Reader opening:** The lighthouse and shoreline fade behind startup notices
+  so warnings and update text stay readable without moving the artwork.
 
 ## Tern Observatory Preview 0.2.0 — "First Light" (pre-release)
 
