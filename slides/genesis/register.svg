@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<title>校样 · 纸纹尽处的套准孔</title>
+<g stroke="var(--guide,#91a9c3)" stroke-width=".8" opacity=".7">
+ <path d="M16 41H63M41 14V92M34 16L44 54 51 71M20 52L62 27M38 47L33 60M54 38L70 37M41 38Q53 34 59 19M22 45Q44 46 45 20M25 45A16 16 0 0 1 51 29M57 36A16 16 0 0 1 35 56"/>
+ <path d="M1518 862H1578M1558 808V885M1533 875L1574 852M1519 863Q1550 868 1558 839M1561 873L1555 839M1540 861A18 18 0 0 1 1567 845M1575 857A16 16 0 0 1 1554 877"/>
+ <path d="M11 713L23 702M15 723L42 695M17 736L28 723M1573 320L1588 305M1556 326L1589 293M1576 294L1588 282" stroke-width=".65"/>
+</g>
+<g stroke="var(--gold,#e8c083)" stroke-width=".9"><path d="M34 41L41 33 47 41 41 49ZM1552 862L1558 854 1564 862 1558 870Z"/><circle cx="41" cy="41" r="11"/><circle cx="1558" cy="862" r="11"/></g>
+</svg>

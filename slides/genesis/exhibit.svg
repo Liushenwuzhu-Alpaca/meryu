@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title>穹仪的校准页</title>
+<defs>
+ <path id="v-cross" d="M0-14Q1-1 8 0Q1 1 0 14Q-1 1-8 0Q-1-1 0-14"/>
+ <g id="v-register" stroke="var(--guide,#92a4bc)" stroke-width="1">
+  <path d="M-48 0H48M0-42V46M-35-8V8M-30-4V4M-25-4V4M-20-4V4M-15-8V8M35-8V8M30-4V4M25-4V4M20-4V4M15-8V8"/>
+  <circle r="9"/><circle r="4" stroke="var(--gold,#edc991)"/>
+ </g>
+</defs>
+<g stroke="var(--guide,#92a4bc)" stroke-width=".82">
+ <path d="M10 182Q364 160 732 190Q930 213 1102 123M90 185L644 170M620 177L920 158M888 205Q1247-17 1534 462M852 504Q1017 698 1378 599M1315 247L1437 112 1580 141M1544 741L1514 719 1388 731"/>
+ <path d="M1165 48V703M781 416H1534M835 154L1491 618M861 659L1489 165M896 212L1401 139 1515 334 1463 622 1265 684M888 696L1484 336" stroke-dasharray="8 8 1.2 8"/>
+ <path d="M834 432A326 326 0 0 1 1373 160M1402 181Q1577 401 1410 617M1251 710L892 662"/>
+</g>
+<g stroke="var(--gold,#e5c082)">
+ <path d="M76 175Q539 187 774 174M606 186L813 175 908 149M1072 117Q1207 48 1369 134M1449 227Q1537 345 1520 450M801 457Q842 593 1025 663M762 155V211M782 162L740 209"/>
+ <path d="M837 320A331 331 0 0 1 1074 91M1478 523Q1432 654 1326 674" stroke-width="7" stroke-dasharray="1 7" stroke-linecap="butt"/>
+ <path d="M725 180L762 164 798 180 762 197Z" fill="var(--paper,#101a30)"/>
+</g>
+<g fill="var(--gold,#e5c082)"><use href="#v-cross" x="762" y="180"/><use href="#v-cross" x="1437" y="112"/><use href="#v-cross" x="1024" y="663"/></g>
+<use href="#v-register" x="1165" y="88"/><use href="#v-register" x="1165" y="679"/>
+</svg>
