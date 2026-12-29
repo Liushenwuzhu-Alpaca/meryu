@@ -36,6 +36,9 @@ Meryu's hosts and preview channel are versioned independently:
   across ripples to reduce rendering work when zooming split panes.
 - **Reader opening:** The lighthouse and shoreline fade behind startup notices
   so warnings and update text stay readable without moving the artwork.
+- **Day Reader:** Standard width pre-renders the water and distant shore to
+  reduce work during split-pane zoom. The lighthouse, rooflines and gold accents
+  remain vector artwork. Wide and Full keep their existing backgrounds.
 
 ## Tern Observatory Preview 0.2.0 — "First Light" (pre-release)
 
