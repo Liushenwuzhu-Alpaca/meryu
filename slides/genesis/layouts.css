@@ -1,0 +1,104 @@
+/* M03 — dividers establish the span. */
+[data-meryu-brand] { display:flex; gap:12px; align-items:center; color:var(--title); }
+[data-meryu-brand] svg { height:37px; width:auto; }
+.meryu-cover-top { margin:46px 0 0 32px; }
+.reveal .slides [data-leaf="cover"] .meryu-cover-main { position:absolute; inset:235px auto auto 118px; }
+[data-leaf="cover"] h1 { margin:0; max-width:6.52em; font:500 81px/1.32 var(--type); letter-spacing:.08em; color:var(--title); }
+[data-leaf="cover"] .meryu-cover-subtitle { width:20em; margin-top:45px; text-wrap:balance; font:500 26px/1.76 var(--type); color:var(--ink); }
+.reveal .slides [data-leaf="cover"] .meryu-cover-bottom { position:absolute; inset:644px auto auto 118px; display:flex; flex-direction:column; gap:9px; font:18px var(--type); color:var(--gold); }
+.meryu-epigraph { font:italic 18px var(--roman); letter-spacing:.05em; color:var(--soft); }
+/* M04. Scene and chapter are indexed together, not three separate cards. */
+.toc-grid { margin-top:60px; width:755px; }
+.toc-list { list-style:none; padding:0; margin:0; }
+.reveal .toc-item { display:grid; grid-template-columns:95px auto; gap:30px; min-height:201px; margin:0; align-items:center; cursor:pointer; }
+.reveal .toc-item::before { display:none; }
+.toc-num { text-align:center; font:italic 600 42px/1 var(--roman); color:var(--gold); background:var(--paper); padding-block:17px; }
+.toc-title { font:500 29px var(--type); color:var(--title); }
+.toc-title::after { content:attr(data-plates); display:inline-block; margin-left:22px; font:17px var(--type); color:var(--accent); }
+.toc-desc { font-size:21px; line-height:1.7; margin-top:12px; color:var(--ink); text-wrap:balance; }
+.toc-item:is(:hover,:focus-visible) .toc-title { color:var(--gold); }
+[data-leaf="toc"]:has(.toc-item:is(:hover,:focus-visible)) :is(.layer-1,.layer-2,.layer-3) { opacity:.38; }
+[data-leaf="toc"]:has(.toc-item:nth-child(1):is(:hover,:focus-visible)) .layer-1,
+[data-leaf="toc"]:has(.toc-item:nth-child(2):is(:hover,:focus-visible)) .layer-2,
+[data-leaf="toc"]:has(.toc-item:nth-child(3):is(:hover,:focus-visible)) .layer-3 { opacity:1; }
+/* M05. The Roman numeral is fixed to a pin above the title on either leaf. */
+.reveal .slides [data-variant='section'] .meryu-section-left { position:absolute; top:234px; left:855px; }
+.meryu-section-num { color:var(--gold); font:italic 500 108px/1.1 var(--roman); display:flex; align-items:center; gap:31px; }
+.meryu-section-num::after { content:''; width:440px; height:1px; background:linear-gradient(90deg,var(--ruler),transparent); }
+.reveal .slides [data-variant='section'] .meryu-section-right { position:absolute; top:373px; left:855px; width:643px; }
+.reveal [data-variant='section'] h2 { font-size:51px; letter-spacing:.03em; }
+.reveal .meryu-section-right p { margin-top:42px; font:500 24px/1.96 var(--type); text-wrap:balance; }
+/* M07 */
+.focus-wrap { text-align:center; margin-top:173px; }
+.focus-eyebrow { font:500 22px var(--type); letter-spacing:.3em; color:var(--gold); }
+.reveal .focus-quote { margin:41px auto 52px; text-wrap:balance; max-inline-size:1220px; font:500 48px/1.62 var(--type); letter-spacing:.02em; color:var(--title); }
+.reveal .focus-sub { margin:auto; text-wrap:balance; max-width:990px; font:23px/1.85 var(--type); color:var(--soft); }
+/* M08 */
+.cols-minor { display:grid; grid-template-columns:651px minmax(0,1fr); align-items:start; gap:56px; margin-top:41px; }
+.reveal [data-leaf="folio"] ol { margin:84px 0 0; list-style:none; counter-reset:folio; padding-left:57px; }
+.reveal [data-leaf="folio"] li { font-size:22px; line-height:1.8; margin-bottom:34px; text-wrap:balance; counter-increment:folio; }
+.reveal [data-leaf="folio"] li::before { content:counter(folio,decimal-leading-zero); color:var(--gold); font:italic 600 28px var(--roman); background:none; clip-path:none; left:-57px; top:1px; width:auto; height:auto; }
+.reveal [data-leaf="folio"] li::after { content:''; position:absolute; width:35px; height:1px; top:44px; left:-61px; background:var(--ruler); transform:rotate(-11deg); }
+[data-leaf="folio"] figure { padding-top:91px; }
+[data-folio-plate] svg { display:block; width:100%; }
+[data-leaf="folio"] figcaption { margin-top:116px; font:18px var(--type); color:var(--soft); text-align:center; }
+[data-leaf="folio"][data-ink='draft'] [data-folio-plate] :is(path,ellipse,circle)[fill] { fill:none; }
+[data-leaf="folio"][data-ink='draft'] [data-folio-plate] [stroke] { stroke:var(--draft); }
+[data-leaf="folio"][data-ink='none'] :is(.picture,figure) { display:none; }
+[data-leaf="folio"][data-ink='none'] .cols-minor { grid-template-columns:1fr; margin-inline:180px; }
+[data-leaf="folio"][data-ink='none'] ol { margin-top:74px; }
+.reveal .slides [data-leaf="folio"] .ink-switch { position:absolute; left:86px; bottom:111px; font:18px var(--type); color:var(--soft); }
+.ink-switch select { background:var(--paper); color:var(--accent); border:0; border-bottom:1px solid var(--hair); font:inherit; margin-left:14px; padding:4px 8px; cursor:pointer; }
+.reveal-print .ink-switch,.overview .ink-switch { display:none; }
+/* M09 */
+.colophon-wrap { text-align:center; margin-top:20px; }
+.colophon-wrap [data-meryu-brand] { justify-content:center; }
+.reveal h2.colophon-title { margin-top:23px; font-size:52px; }
+.colophon-grid { margin:103px 40px 0; min-height:260px; display:grid; grid-template-columns:repeat(3,1fr); gap:78px; }
+.colophon-cell { text-align:left; font-size:21px; line-height:1.86; text-wrap:balance; }
+.colophon-cell strong { display:block; margin-bottom:15px; font:600 26px var(--type); }
+.colophon-links { display:flex; width:1160px; margin:auto; justify-content:space-around; }
+.reveal .colophon-links a { font-size:22px; margin:0; }
+.colophon-imprint { margin-top:29px; font:18px var(--type); color:var(--soft); }
+/* M01–02. The setting marks belong to the sheet, the cursor to the binding. */
+.reveal .slides section footer { right:90px; }
+footer b { position:relative; background:linear-gradient(90deg,var(--ruler),var(--gold) var(--point),var(--hair) var(--point),var(--hair)); }
+footer b::before { content:''; position:absolute; inset:-3px 0; background:repeating-linear-gradient(90deg,var(--guide) 0 1px,transparent 1px var(--step)); }
+footer b span { position:absolute; top:0; left:var(--point); width:0; height:0; }
+footer b span::before { content:''; position:absolute; left:-65px; top:-8px; width:75px; height:13px; background:linear-gradient(90deg,transparent 4%,var(--gold) 86%); clip-path:polygon(0 58%,69% 57%,84% 10%,97% 0,88% 35%,100% 25%,86% 77%,77% 86%,89% 46%,69% 68%); }
+footer b span::after { content:''; position:absolute; width:7px; height:7px; top:-4px; left:-4px; transform:rotate(45deg); background:var(--paper); border:1px solid var(--gold); }
+[data-backup] footer b { margin-left:29px; }
+[data-backup] footer b span::before { left:-31px; width:41px; }
+[data-backup] footer b::after { content:''; position:absolute; bottom:-3px; width:100%; height:1px; background:linear-gradient(90deg,var(--hair),transparent); }
+/* M10 */
+[data-leaf="proof"] .cols-2 { grid-template-columns:766px minmax(0,1fr); gap:132px; margin-top:89px; }
+[data-leaf="proof"] .picture svg:nth-child(2) { transform:translateY(-158px); }
+[data-leaf="proof"] .stack-v { padding-top:45px; }
+[data-leaf="proof"] .plaque { font-size:20px; min-height:200px; }
+[data-leaf="proof"] .katex-display { font-size:25px; margin:29px 0 34px; }
+[data-leaf="proof"] .theorem-note { margin-top:30px; }
+[data-leaf="proof"] .plaque-seal { margin-bottom:11px; }
+[data-leaf="text"] .record-text ul { margin-top:82px; }
+[data-leaf="text"] .record-text li { margin:0 0 22px; }
+[data-leaf="text"] .record-text table { margin:43px 0 47px; }
+/* Contact sheet: keep Reveal's own slides, click targets and current-page tracking. */
+.reveal.overview .slides { transform:translate(-50%,-50%) scale(var(--slide-scale)) !important; transition:none !important; }
+.reveal.overview .slides section {
+  left:0; top:0; display:block !important; overflow:visible;
+  transform-origin:0 0 !important; transition:none !important;
+  transform:translate(var(--thumb-x),var(--thumb-y)) scale(var(--thumb-scale)) !important;
+  outline:5px solid var(--hair); box-shadow:none;
+}
+.reveal.overview .slides section:is(:hover,.present) { outline:12px solid var(--gold); }
+.reveal.overview .slides section::after { display:block !important; position:absolute; top:932px; left:3px; content:attr(data-folio-name); color:var(--soft); font:500 122px/1.5 var(--type); }
+.reveal.overview .slides section:is(:hover,.present)::after { color:var(--gold); }
+.reveal.overview .slides::before,.reveal.overview .slides::after { position:absolute; left:31px; right:31px; font:500 36px var(--type); color:var(--title); text-align:left; }
+.reveal.overview .slides::before { content:'星野长卷　⁄　创世手稿'; top:28px; padding-bottom:20px; border-bottom:1px solid var(--hair); }
+.reveal.overview .slides::after { content:'点选图版　　·　　O 继续放映　　·　　M 切换昼夜'; bottom:45px; text-align:right; font-size:21px; color:var(--soft); }
+.reveal.overview .slides :is(.orbit-step,.vernier-row,.chronicle-item,.meryu-diagram .fragment) { visibility:visible; opacity:1; }
+.reveal.overview [data-leaf="bridge"] .train { transform:translateX(71px); }
+.reveal.overview .crown { opacity:1; }
+.reveal a.toc-item { margin:0; text-decoration:none; color:inherit; font:inherit; }
+.vernier-fill { display:block; }
+.reveal .slides .catalog-link { position:absolute; left:118px; top:776px; }
+.reveal-print .catalog-link,.overview .catalog-link { display:none; }

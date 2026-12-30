@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>星野长卷 · 创世手稿母版</title>
+  <link rel="stylesheet" href="vendor/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="vendor/katex/dist/katex.min.css">
+  <link rel="stylesheet" href="genesis/paper.css">
+  <link rel="stylesheet" href="genesis/components.css">
+  <link rel="stylesheet" href="genesis/layouts.css">
+</head>
+<body>
+<main class="reveal" data-deck-title="新建报告">
+<div class="slides">
+  <section data-variant="cover">
+    <div class="meryu-cover-top"><div data-meryu-brand></div></div>
+    <div class="meryu-cover-main"><h1>报告标题</h1><p class="meryu-cover-subtitle">用一句话标明问题与范围。</p></div>
+    <div class="meryu-cover-bottom"><span>报告人　·　日期</span></div>
+    <a class="catalog-link" href="genesis.html">浏览创世手稿组件台</a>
+  </section>
+  <section data-variant="section">
+    <div class="meryu-section-left"><div class="meryu-section-num">I</div></div>
+    <div class="meryu-section-right"><h2>章节名称</h2><p>从一个具体的观察开始。</p></div>
+  </section>
+  <section id="method" data-leaf="bridge" data-section-title="方法">
+    <h2>用三个步骤说明方法</h2>
+    <div class="orbit-steps">
+      <div class="orbit-step fragment"><span class="orbit-node">I</span><strong>观察</strong><span>给出输入</span></div>
+      <div class="orbit-step fragment"><span class="orbit-node">II</span><strong>推演</strong><span>说明变化</span></div>
+      <div class="orbit-step fragment"><span class="orbit-node">III</span><strong>检验</strong><span>核对结果</span></div>
+    </div>
+    <div class="cols-major">
+      <div class="stack-v"><ul><li>现象和比较条件</li><li>解释或证据</li></ul><blockquote>一句关键判断。<cite>出处</cite></blockquote></div>
+      <div class="stack-v"><div class="plaque"><h3>结论</h3><p>列出最重要的发现。</p></div><div class="plaque plaque-seal"><h3>边界</h3><a class="backup-ref" href="#/extra">查看补充材料</a></div></div>
+    </div>
+  </section>
+  <section data-markdown data-section-title="讨论">
+    <textarea data-template>
+## 讨论与后续工作
+
+- 结论成立的条件
+- 尚待验证的问题
+
+> 把另一种可能的解释留给听众。
+    </textarea>
+  </section>
+  <section data-variant="colophon">
+    <div class="colophon-wrap">
+      <div data-meryu-brand></div><h2 class="colophon-title">感谢聆听</h2>
+      <div class="colophon-grid">
+        <div class="colophon-cell"><strong>致谢</strong>协作者与支持机构</div>
+        <div class="colophon-cell"><strong>复现</strong>材料与代码</div>
+        <div class="colophon-cell"><strong>联系</strong>交流方式</div>
+      </div>
+      <div class="colophon-links"><a class="backup-ref" href="#/extra">附录 · 补充材料</a></div>
+    </div>
+  </section>
+  <section id="extra" data-backup>
+    <h2>补充材料</h2>
+    <div class="plaque"><h3>补充说明</h3><p>在此列出证明或数据来源。</p></div>
+    <a class="backup-ref" href="#/method">返回方法</a>
+  </section>
+</div>
+</main>
+<script src="vendor/reveal/dist/reveal.js"></script>
+<script src="vendor/reveal/plugin/markdown/markdown.js"></script>
+<script src="vendor/reveal/plugin/highlight/highlight.js"></script>
+<script src="vendor/katex/dist/katex.min.js"></script>
+<script src="vendor/katex/dist/contrib/auto-render.min.js"></script>
+<script src="engraving.js"></script>
+<script src="genesis/assets.js"></script>
+<script src="genesis/manuscript.js"></script>
+</body>
+</html>

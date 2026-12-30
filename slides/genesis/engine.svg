@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title>把飞行写成时刻</title>
+<defs>
+ <radialGradient id="w-field"><stop stop-color="#ffdda6" stop-opacity=".83"/><stop offset=".32" stop-color="#ce93a1" stop-opacity=".69"/><stop offset=".64" stop-color="#5b5f9d" stop-opacity=".5"/><stop offset="1" stop-color="#405b81" stop-opacity="0"/></radialGradient>
+ <radialGradient id="w-ember"><stop stop-color="#fff9ce"/><stop offset=".27" stop-color="#ffd789"/><stop offset=".57" stop-color="#fc8e6e" stop-opacity=".42"/><stop offset="1" stop-color="#f2b992" stop-opacity="0"/></radialGradient>
+ <linearGradient id="w-iron" x1=".2" y1=".13" x2=".65" y2="1"><stop stop-color="#5690aa"/><stop offset=".55" stop-color="#344065"/><stop offset="1" stop-color="#152244"/></linearGradient>
+ <linearGradient id="w-brass" x1=".1" y1=".2" x2=".87" y2="1"><stop stop-color="#574068"/><stop offset=".24" stop-color="#b97978"/><stop offset=".5" stop-color="#ffdea0"/><stop offset=".66" stop-color="#f29c80"/><stop offset="1" stop-color="#535781"/></linearGradient>
+ <path id="w-star" d="M0-14Q1-1 7 0Q1 1 0 14Q-1 1-7 0Q-1-1 0-14"/>
+ <g id="w-swift" stroke="var(--ruler,#eed294)" stroke-width="1.1">
+  <path d="M-40 14L-13-2-36-34-14-24 4-6 23-34 18-9 28-11 40-3 27-2 13 10-22 22-13 10Z" fill="url(#w-iron)"/>
+  <path fill="#ffe3b1" d="M-36-34L4-6 13 10 8-3 26-8 40-3 29-2 9 12-21 22 6 9Z"/><path d="M-40 14L2 4-13-2M3-6L17-9M-20-22L-5-16"/>
+ </g>
+ <g id="w-spoke" stroke="#edc788" stroke-width="1.1">
+  <path d="M-12-33L-14-64-8-82-15-158-34-185-13-218 0-260 13-218 34-185 15-158 8-82 14-64 12-33Z" fill="#1c2848"/>
+  <path d="M0-255Q21-199 1-172Q-20-200 0-255M-9-166L0-82 10-164M0-74V-23M-20-190L0-158 20-190"/>
+  <circle cy="-197" r="6" fill="#f3cf9a"/><circle cy="-60" r="6"/>
+ </g>
+ <g id="w-ratchet" stroke="#ffc884" stroke-width="1.2" fill="#252b4b">
+  <circle r="76"/><circle r="68"/><circle r="79" stroke-dasharray="6 10.54" stroke-linecap="butt" stroke-width="9"/>
+  <path d="M-66 0Q-10 0 0-66Q7-8 66 0Q5 8 0 66Q-5 6-66 0M-55-37L49 43M-46 43L52-40"/>
+  <circle r="21" fill="url(#w-iron)"/><circle r="10" fill="#243456"/>
+ </g>
+</defs>
+<g stroke="var(--guide,#88a6bf)" stroke-width=".85">
+ <path d="M8 97Q628 23 733 637M12 29Q629-3 762 591M49 160L830 66 1063 155 1274 79 1636 131M216 826L801 643 943 668 1091 724 1204 679M749 145L1088 202 1265 126" stroke-dasharray="10 6 1 6"/>
+ <path d="M162 58L612 810M710 62L198 748M414 915V-15M-20 381H786M250 715L619 762M620 17V800M526 119L760 333M126 788V104M110 318L765 493M0 724L741 272M68 186L773 650"/>
+ <path d="M11 212C717-133 871 404 694 806M761 728Q618 932 156 789M355-3Q758 42 754 488M5 729C178 570 583 989 991 685M599 761Q868 719 1013 751"/>
+</g>
+<g stroke="var(--ruler,#e3b979)">
+ <path d="M48 378A362 362 0 0 1 606 78M595 686A368 368 0 0 0 628 90M-5 529Q175 888 619 716M600 738Q462 796 431 880"/>
+ <path d="M622 95Q760 172 773 365M49 372Q52 104 343 36M85 565Q142 688 258 701" stroke-dasharray="1.3 8" stroke-width="6" stroke-linecap="butt"/>
+ <path d="M415-1V83M409 5L384 42 407 91M423 6L443 41 423 89M381 50H446M124 485V721L109 754 124 794 139 754 124 721M620 522V803L602 834 620 889 638 834 620 803M255 626V816M268 653V752M327 627V796M698 453V665M495 570V786"/>
+ <ellipse cx="124" cy="754" rx="28" ry="16" transform="rotate(-30 124 754)"/>
+ <circle cx="620" cy="835" r="19"/><circle cx="255" cy="815" r="6"/>
+</g>
+<g class="subject" transform="translate(414 381)">
+ <circle r="384" fill="url(#w-field)"/>
+ <g stroke="#f2c68c">
+  <circle r="296" fill="#25395c" fill-opacity=".13" stroke-width="1.8"/>
+  <circle r="282" stroke-width="17" stroke-linecap="butt" stroke-dasharray="1.6 13.16"/>
+  <circle r="303" stroke-width="7" stroke-linecap="butt" stroke-dasharray=".7 7.23"/>
+  <circle r="265" stroke-width="2.7"/><circle r="248"/>
+  <circle r="212" stroke-dasharray="2 7"/><circle r="145"/>
+  <ellipse rx="337" ry="108" transform="rotate(47)" stroke-width="1.2"/>
+  <ellipse rx="342" ry="122" transform="rotate(47)" stroke-width="1.2"/>
+  <path d="M-298-108Q-326-60-381 44L-361 117Q-336 107-287 98M-302-56L-342 18-364 46-338 92-295 77" fill="url(#w-iron)"/>
+ </g>
+ <use href="#w-spoke"/><use href="#w-spoke" transform="rotate(60)"/><use href="#w-spoke" transform="rotate(120)"/><use href="#w-spoke" transform="rotate(180)"/><use href="#w-spoke" transform="rotate(240)"/><use href="#w-spoke" transform="rotate(300)"/>
+ <g stroke="#fbe1ac" stroke-width="1.4">
+  <circle r="174" stroke="url(#w-brass)" stroke-width="12"/>
+  <circle r="174"/><circle r="166"/>
+  <use href="#w-ratchet" transform="translate(-98 12) scale(.83)"/>
+  <use href="#w-ratchet" transform="translate(-58 -97) rotate(27) scale(.65)"/>
+  <use href="#w-ratchet" transform="translate(57 -97) rotate(17) scale(.73)"/>
+  <use href="#w-ratchet" transform="translate(100 24) rotate(-8) scale(.88)"/>
+  <use href="#w-ratchet" transform="translate(4 103) rotate(15) scale(.67)"/>
+  <path d="M-25 2L-230 159-9 28 210-190 37-18 0-28Z" fill="url(#w-brass)"/>
+  <path d="M-232 161L0 0 245-211M-259 140Q-211 126-230 192"/>
+  <circle r="51" fill="#1c2344"/><circle r="43"/><circle r="31"/>
+  <circle r="78" fill="url(#w-ember)" stroke="none"/>
+  <path fill="#fffbd6" stroke="none" d="M0-117L7-8 118 0 7 7 0 122-7 7-114 0-7-8Z"/>
+ </g>
+ <g transform="rotate(-24)">
+  <path d="M-451 15C-402 180 333 176 425 40Q453 0 396-57Q427-25 397 6C283 107-295 167-451 15" fill="url(#w-iron)" stroke="#f6da9e" stroke-width="1.6"/>
+  <path d="M-441 30C-302 178 351 123 429 14M-437 47C-302 186 350 144 438 17M-443 6C-284 154 312 94 391 0" stroke="#f6da9e" stroke-width="1.14"/>
+  <path d="M-371 83C-224 166 321 141 417 33" stroke="#f6da9e" stroke-dasharray="1.3 7" stroke-width="6.5" stroke-linecap="butt"/>
+  <use href="#w-swift" transform="translate(-308 66) rotate(7) scale(.48)"/>
+  <use href="#w-swift" transform="translate(-235 82) rotate(4) scale(.56)"/>
+  <use href="#w-swift" transform="translate(-136 92) scale(.8)"/>
+  <use href="#w-swift" transform="translate(-18 92) scale(.95)"/>
+  <use href="#w-swift" transform="translate(106 77) rotate(-5) scale(1.02)"/>
+  <use href="#w-swift" transform="translate(249 21) rotate(-3) scale(1.36)"/>
+  <use href="#w-swift" transform="translate(409 -61) rotate(9) scale(1.65)"/>
+  <path d="M-291 77Q80 156 418-63M367-44L478-91" stroke="#fff0bf" stroke-dasharray="1.3 6"/>
+ </g>
+</g>
+<g fill="var(--gold,#eac789)"><use href="#w-star" x="124" y="754"/><use href="#w-star" x="620" y="835"/><use href="#w-star" x="742" y="548"/><use href="#w-star" x="923" y="88"/><use href="#w-star" x="327" y="795"/><use href="#w-star" x="89" y="171"/><use href="#w-star" transform="translate(1043 706) scale(.72)"/></g>
+</svg>

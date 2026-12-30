@@ -58,4 +58,6 @@ __pycache__/
 
 !/slides/*.svg
 !/slides/folio/*.svg
+!/slides/genesis/*.svg
+/slides/genesis/assets.js
 /slides/vendor/

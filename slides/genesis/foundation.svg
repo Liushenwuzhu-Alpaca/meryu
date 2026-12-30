@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 180" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<title>桥拱测绘 · 附录页眉</title>
+<g stroke="var(--guide,#8ca9b9)" stroke-width=".85">
+  <path d="M20 123Q344 136 764 130T1556 69M844 132L1480 105M1051 89L1545 119M1170 61L1446 131M1439 25L1482 146M1190 53L1414 56M1058 138L1538 138M1236 22V147M1390 23V149"/>
+  <path d="M1236 138A77 77 0 0 1 1390 138M1230 138A83 83 0 0 1 1396 138M1238 112L1313 15 1390 112 1238 112M1313 35V138M1193 105H1440"/>
+  <path d="M1117 142L1509 45M1185 123Q1253-19 1359 20M1390 112L1532 112" stroke-dasharray="3 7"/>
+</g>
+<g stroke="var(--gold,#efc990)" stroke-width="1">
+  <path d="M605 126Q965 147 1229 94M1236 134A77 77 0 0 1 1390 134M1184 55H1475M1129 72Q1305 42 1567 54M1200 109L1249 56 1306 124"/>
+  <path d="M1221 135A92 92 0 0 1 1405 135" stroke-dasharray=".9 5" stroke-linecap="butt" stroke-width="4"/>
+  <circle cx="1313" cy="138" r="4"/><circle cx="1079" cy="116" r="2.8"/>
+</g>
+<path fill="var(--gold,#efc990)" d="M1313 41Q1314 55 1322 56Q1314 56 1313 71Q1312 56 1304 56Q1312 55 1313 41M375 123Q376 131 382 131Q376 132 375 139Q374 132 368 131Q374 131 375 123"/>
+</svg>

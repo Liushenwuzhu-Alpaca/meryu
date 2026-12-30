@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title>把一折写成飞行</title>
+<defs>
+ <linearGradient id="o-vane" x1=".84" y1="1" x2=".15" y2="0"><stop stop-color="#fff2c8"/><stop offset=".21" stop-color="#bfd8df"/><stop offset=".48" stop-color="#699db5"/><stop offset=".7" stop-color="#54608a"/><stop offset="1" stop-color="#3f3658" stop-opacity=".12"/></linearGradient>
+ <linearGradient id="o-silk" x1=".1" y1="1" x2=".8" y2=".15"><stop stop-color="#efb585"/><stop offset=".35" stop-color="#a18dbc"/><stop offset=".8" stop-color="#4d6087"/><stop offset="1" stop-color="#3f475e" stop-opacity=".04"/></linearGradient>
+ <linearGradient id="o-throat" x2=".86" y2=".1"><stop stop-color="#9b79a1"/><stop offset=".55" stop-color="#d69590"/><stop offset="1" stop-color="#ffe6aa"/></linearGradient>
+ <linearGradient id="o-paper" x1=".25" y1="0" x2=".5" y2="1"><stop stop-color="#6a83ab" stop-opacity=".41"/><stop offset=".84" stop-color="#997eb0" stop-opacity=".12"/><stop offset="1" stop-color="#f59d9d" stop-opacity=".06"/></linearGradient>
+ <radialGradient id="o-day"><stop stop-color="#ffd891" stop-opacity=".69"/><stop offset=".43" stop-color="#c393aa" stop-opacity=".25"/><stop offset="1" stop-color="#545f93" stop-opacity="0"/></radialGradient>
+ <path id="o-star" d="M0-16Q1-1 8 0Q1 1 0 16Q-1 1-8 0Q-1-1 0-16"/>
+ <path id="o-bird" d="M-18-6Q-7-6 0 1Q4-12 26-16Q6-5 0 5Q-7-2-18-6"/>
+</defs>
+<ellipse cx="492" cy="381" rx="383" ry="318" fill="url(#o-day)"/>
+<g stroke="var(--guide,#98b3c7)" stroke-width=".82">
+ <path d="M32 620Q298 521 363 369Q500 77 735 63M-7 339Q311 447 623 165Q779 33 987 37M490 893L489 28M73 588L723 107M1272 2Q1064 164 774 166M183 64L694 589M74 195L767 309M84 105L661 385M289 65L168 691" stroke-dasharray="12 7 1.8 7"/>
+ <path d="M190 715A388 388 0 0 1 778 213M80 454A339 339 0 0 1 576 99M502 83Q713 126 740 334M175 809Q111 566 263 363M7 673Q471 651 705 226M13 545Q251 661 549 455M432 860Q732 770 741 536"/>
+ <path d="M133 271L377 90 645 206 777 190M526 125L768 224 688 99 839 65 1044 106 1226 31" stroke-dasharray="2 6"/>
+</g>
+<g stroke="var(--gold,#ecc587)">
+ <path d="M57 468A377 377 0 0 1 518 71M748 555Q811 276 606 136M600 42Q694 84 754 218M737 219Q627 467 400 569M573 726Q670 609 758 599M42 782Q547 877 797 604"/>
+ <path d="M102 290A348 348 0 0 1 359 94M717 595A339 339 0 0 0 758 351" stroke-dasharray="1.2 8" stroke-width="8" stroke-linecap="butt"/>
+ <circle cx="489" cy="365" r="168"/><circle cx="489" cy="365" r="179" stroke-dasharray="1 5"/>
+</g>
+<!-- On the lower sheet the missing piece is still legible. -->
+<g stroke="var(--draft,#accade)" stroke-width="1.15">
+ <path fill="url(#o-paper)" fill-rule="evenodd" d="M-15 710L305 489 715 645 633 750Q415 686 213 887L-35 794ZM135 755L290 660 165 614 346 624 417 622 494 602 475 631 542 696 373 663 323 700Z"/>
+ <path d="M33 701L307 505 705 655M28 739L210 853Q368 684 633 752M64 742L208 830 241 796M327 758Q469 668 629 722M202 798L257 755M328 546L525 638M17 680L244 523M563 625L462 693M252 590L531 693M82 710L542 692" stroke-width=".78"/>
+ <path d="M149 744L314 659 199 623M176 619L349 648 475 614M255 710L324 698 417 620M321 531L324 694M438 718L465 632 497 677" stroke-dasharray="3 5"/>
+ <path d="M135 755L306 424M542 696L596 344M165 614L167 93M290 660L381 405M417 622L525 351M492 602L615 308" stroke-width=".67" stroke-dasharray="1.4 6"/>
+</g>
+<path d="M135 755L290 660 165 614 346 624 417 622 494 602 475 631 542 696 373 663 323 700Z" stroke="var(--gold,#f4d28f)"/>
+<!-- The far wing is angular paper; the nearer edge starts to feather. -->
+<path fill="url(#o-silk)" stroke="var(--draft,#adcbd7)" stroke-width="1.4" d="M398 362L509 268 616 72 598 196 632 141 564 300 539 319 548 353 481 400Z"/>
+<path d="M451 336L618 71 553 260 513 331M505 275L499 343 634 140M529 303L599 197M536 327L577 267" stroke="#eed7c5" stroke-width="1.18"/>
+<path fill="#405579" stroke="#e0c6cc" d="M364 382L346 420 55 517 256 481 146 566 392 452 431 403Z"/>
+<path fill="url(#o-vane)" stroke="#b4d3d8" d="M376 409L54 517 354 463 450 391Z"/>
+<path d="M57 517L348 438 381 409M418 390L153 563 326 455M351 440L258 480M376 408L302 471" stroke="#f6ddbd"/>
+<path fill="url(#o-throat)" stroke="#ffdb9c" stroke-width="1.25" d="M308 435L479 348Q505 344 542 310C566 284 598 265 625 279L680 293 625 309Q597 319 576 354Q528 438 433 450L356 463Z"/>
+<path fill="#403354" d="M522 369Q558 345 585 304L625 279 686 290 613 294 577 322Z"/>
+<path fill="#ffe7b7" d="M573 341Q597 307 604 306L682 293 619 309Q586 329 555 382Q519 421 445 447Q497 403 573 341"/>
+<path d="M519 364Q580 292 609 286L692 291 614 302M374 458Q532 419 578 340" stroke="#ffe5af" stroke-width="1.4"/>
+<circle cx="604" cy="290" r="4.5" fill="#1a1e36" stroke="#fce8ab"/><circle cx="605" cy="289" r="1.5" fill="#fffbd6"/>
+<path fill="url(#o-vane)" stroke="var(--draft,#b1d8dc)" stroke-width="1.6" d="M549 352C485 280 427 215 307 171Q183 126 74 44Q105 121 200 188Q146 172 108 138Q145 201 240 245L145 215Q200 285 292 302Q250 306 219 297Q280 352 338 351L297 363Q363 416 440 397Z"/>
+<path fill="#263d68" opacity=".65" d="M74 44Q115 126 202 188L330 264Q162 144 74 44M145 215L252 253 325 305Q291 273 220 265M297 363L425 355 374 361 348 375"/>
+<path d="M549 352Q444 279 339 242T74 44Q205 195 343 237Q468 268 549 352" fill="#ffe6b9"/>
+<g class="subject" stroke="#dbe8e6" stroke-width="1.08">
+ <path d="M107 137Q217 220 295 227L381 257M130 158Q237 249 327 247M146 216Q233 260 282 270T412 283M151 224Q249 281 317 286M214 295Q337 322 411 310M298 363Q374 345 432 350M208 184L183 149M329 235L221 161M125 84Q258 183 361 217M398 259L318 208M464 295L432 257M455 399L417 374"/>
+ <path d="M342 245Q386 254 425 335Q379 300 302 293M367 242Q446 291 452 354Q411 332 297 348M417 277Q462 307 469 353M375 243Q439 221 527 337"/>
+</g>
+<path d="M222 301L395 338 553 353 387 409 307 438 345 401 482 357 298 362M312 200L432 259 405 304 358 254Z" fill="none" stroke="#e9c38f" stroke-width="1.5"/>
+<g fill="var(--gold,#f1c983)"><use href="#o-star" x="206" y="584"/><use href="#o-star" x="489" y="95"/><use href="#o-star" x="132" y="271"/><use href="#o-star" x="688" y="99"/><use href="#o-star" x="838" y="66"/></g>
+<g fill="var(--ink,#d3e5eb)"><use href="#o-bird" transform="translate(770 198) rotate(-11) scale(1.14)"/><use href="#o-bird" transform="translate(861 145) scale(.76)"/><use href="#o-bird" transform="translate(922 161) scale(.53)"/></g>
+</svg>

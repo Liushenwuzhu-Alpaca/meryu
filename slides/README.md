@@ -2,6 +2,26 @@
 
 基于 Reveal.js 5.1.0 构建的古典天文图志风幻灯片系统。所有色彩与表面层级由仓库 [palette.json](../palette.json) 经 [build.py](build.py) 生成至 [meryu.css](meryu.css)，并在构建期自动校验昼夜对比度门禁；品牌徽标取自 [brand/](../brand/)，博物志线刻原稿取自 [星野博物志](./folio/)。
 
+## 星野长卷 · 创世手稿
+
+[组件台](genesis.html)与[空白母版](starter-genesis.html)是独立入口，沿用原来的离线依赖。原有博物志、学术版和星野长卷仍从 `index.html`、`starter.html` 和 `components.html` 进入。
+
+```sh
+./slides/fetch_vendor.sh  # 首次获取仓库规定的依赖；已有缓存可跳过
+python slides/build.py
+cp slides/starter-genesis.html slides/my-talk.html
+```
+
+直接在浏览器中打开 `slides/genesis.html`，不需要本地服务。选中 M01–M31 中的一项，点「源码」，复制未渲染的 `<section>` 到 `my-talk.html` 的 `.slides` 内。修改标题、`data-deck-title`、章节 `id` 与 `href="#/目标ID"`；示例使用合成数据。保留相对目录结构，单独拷走 HTML 不会携带资源。
+
+- **浏览**：`?catalog=16` 直达绘桥。用方向键选件、Z 看局部、M 切昼夜，点「重绘」从头逐笔走。点「从此页放映」后，左右键可回退和前进，O 打开总览，C 返回组件台。`?present` 直接放映。母版没有组件台脚本。
+- **版式**：每页用一个顶层 `section`。`data-variant` 可取 `cover`、`toc`、`section`、`focus`、`folio`、`colophon`。`data-leaf="engine"` 是第二种章扉。默认正文为 `text`；`divide`、`bridge`、`lens`、`circuit`、`measure`、`charts`、`proof`、`split` 分别对应双联、桥、透镜、架构、尺表、双图、证明、代码对读。`data-section-title` 是页脚短题，`data-backup` 另起附录编号。按 1600 × 900 画板撰写，窄窗等比缩放；建议保持短标题、三项目录、三片透镜和三栏读数。
+- **逐步讲解**：桥按 `.orbit-step` 的数量分配行程，母版用三步，组件台用四步。透镜按三个 `.chronicle-item` 的次序点亮。添加 `fragment` 后可逐步推进。架构图上的 SVG 分组与代码共用 `data-fragment-index`；代码 `data-line-numbers` 的第一组入页即亮，后续各组与图上的步骤对应。
+- **尺表与对读**：`.vernier-bars` 指定正数 `data-max` 和 `data-unit`。每条 `.vernier-row` 给出非负 `data-value`，以相同 `data-key` 对应表格行，不要求排序一致。一页多组时，每对用 `data-scale-group` 包裹。双栏 `code` 内用 `<span data-op="运算名">…</span>` 包住一行或连续多行，同名操作可重复；不需填写两边行号。
+- **打印**：用 `?mode=light&print-pdf` 打开组件样例或母版，选择无边距并打印背景。每张图版只印一页，步骤展开，操作控件隐藏。
+
+`genesis/` 内 18 幅 SVG 为 Meryu contributors 原创美术，按 [CC BY-NC 4.0](../LICENSE) 署名使用。品牌图来自 `brand/`，悬穹图与原有主题共用 `engraving.js`。`build.py` 校验昼夜墨色并在本地生成 `genesis/assets.js`；修改 SVG 后重新构建，不手改或提交生成的离线索引。第三方脚本和字体沿用各自许可，不包含在索引内。
+
 ## 构建与本地预览
 
 在**仓库根目录**运行以下命令：

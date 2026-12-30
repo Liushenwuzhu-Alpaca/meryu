@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 486" fill="none" stroke-linejoin="round" stroke-linecap="round" color="#b59152">
+<title>手稿的边注记号 · 实际刻制尺寸</title>
+<defs>
+ <g id="n-quill" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M1 23L9 8Q11 4 20 1L17 9 10 13 15 12Q12 17 4 18L10 11M3 17L16 5" stroke-width="1.3"/>
+  <path d="M2 21L7 5Q7 12 16 4Z" fill="currentColor" stroke="none"/>
+ </g>
+ <g id="n-quote" stroke="currentColor" stroke-width="1.1" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M7 53Q1 25 24 11Q11 25 18 28L23 34 16 44Q9 46 8 36M30 38Q27 15 46 6Q35 18 40 21L46 26 41 37Q32 40 31 31"/>
+  <path d="M16 17Q4 32 13 43L21 34 13 31M38 12Q27 26 36 35L44 26 36 24" fill="currentColor"/>
+  <path d="M0 18Q27 0 53 4M6 61Q4 48 37 42T54 18M10 59Q20 48 40 47M7 61Q9 100 86 87M14 71Q30 88 61 82M45 83L72 84M28 66L30 59 33 66 30 73Z"/>
+ </g>
+ <g id="n-signet" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round">
+  <path d="M18 1L32 19 18 37 4 19ZM7 24L9 11 18 8 27 11 29 24M2 11C-4 37 33 43 34 13M10 18H27M18 10V30"/>
+  <path d="M18 8Q19 19 25 19Q19 21 18 29Q17 21 11 19Q17 18 18 8" fill="currentColor"/>
+ </g>
+ <g id="n-constant" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round">
+  <path d="M1 12Q66 3 122 11M43 15L125 10M111 5L122 2 145 10 122 18 109 14M129 16L135 11 128 5M141 10H154"/>
+  <path fill="currentColor" d="M116 10L122 6 130 10 122 14Z"/>
+ </g>
+ <g id="n-limit" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round">
+  <path d="M1 11Q49 13 94 6L109 14 118 1M58 14L99 10 105 17M112 18L123 6 149 13M134 7L139 12 150 11M117 19L129 8"/>
+  <path d="M122 15L127 12 132 17Z" fill="currentColor"/>
+ </g>
+ <g id="n-diptych" stroke="currentColor" fill="none" stroke-linecap="round">
+  <path d="M31 28H1L6 23V13Q6 8 16 2Q26 7 26 13V23ZM10 28V14Q10 8 16 6Q22 8 22 14V28M16 5V25M2 22H31M2 10L30 16M6 18Q16 9 26 18"/>
+  <path fill="currentColor" d="M16 10Q10 13 10 17V27H16Z"/>
+ </g>
+ <g id="n-mark" stroke="currentColor" fill="none" stroke-linecap="round">
+  <path d="M3 22Q27 6 68 18L86 20Q112 21 121 8L138 19 163 18M38 14Q89 26 112 14M104 23L119 8 145 22M121 1V32M109 16H137M54 13V6M65 15V8M76 15V4M87 19V9M98 17V4"/>
+  <circle cx="121" cy="14" r="6"/>
+ </g>
+ <g id="n-source" fill="none" stroke="currentColor" stroke-linecap="round">
+  <path d="M1 16L15 1 30 16 16 20ZM7 14Q13 10 15 5L21 13 15 15ZM4 19Q16 24 28 17M15 18V28"/>
+ </g>
+ <g id="n-aim" fill="none" stroke="currentColor" stroke-linecap="round">
+  <path d="M67 24A35 35 0 0 1 104 53M43 52A34 34 0 0 1 60 29M44 67A32 32 0 0 0 62 86M108 63Q105 80 90 86M9 57H47M100 57H141M75 10V32M75 78V95"/>
+  <path d="M10 68Q78 50 140 48M30 48L33 68M119 46L121 65M38 41L42 70M108 43L111 71" opacity=".64"/>
+  <path d="M49 45A28 28 0 0 1 101 46" stroke-width="4" stroke-dasharray="1 4" stroke-linecap="butt"/>
+ </g>
+</defs>
+<use href="#n-quill" x="52" y="48"/><use href="#n-quote" x="150" y="38"/><use href="#n-signet" x="317" y="49"/><use href="#n-constant" x="440" y="40"/><use href="#n-limit" x="440" y="95"/>
+<use href="#n-diptych" x="43" y="188"/><use href="#n-mark" x="147" y="186"/><use href="#n-source" x="339" y="186"/><use href="#n-aim" x="446" y="161"/>
+</svg>

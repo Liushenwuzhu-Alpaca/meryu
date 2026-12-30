@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<title>套版 · 三张图纸叠成一座城</title>
+<defs>
+ <linearGradient id="k-plate" x1=".22" y1="0" x2=".78" y2="1"><stop stop-color="#4b7594" stop-opacity=".45"/><stop offset="1" stop-color="#676598" stop-opacity=".06"/></linearGradient>
+ <linearGradient id="k-wedge" x2=".2" y2="1"><stop stop-color="#efad8c"/><stop offset=".4" stop-color="#7e779d"/><stop offset="1" stop-color="#222840"/></linearGradient>
+ <radialGradient id="k-corona"><stop stop-color="#fff3b8"/><stop offset=".31" stop-color="#ffbc83" stop-opacity=".52"/><stop offset=".56" stop-color="#c294cc" stop-opacity=".23"/><stop offset="1" stop-color="#6778a5" stop-opacity="0"/></radialGradient>
+ <path id="k-star" d="M0-15Q1-1 9 0Q1 1 0 15Q-1 1-9 0Q-1-1 0-15"/>
+ <g id="k-paper">
+  <path fill="url(#k-plate)" stroke="var(--draft,#94afce)" stroke-width="1.2" d="M-268-2L8-101 260-5 4 104Z"/>
+  <path stroke="var(--guide,#a5b1c3)" stroke-width=".8" d="M-269 4L0 115 255 4M-221 8L5-76 223-5 2 87ZM-276-16L46 113M-291 30L19-93M-6 94L266-21M-8-95L273 9M-241-11L-229-4-240 2M229-1L239-6 227-11"/>
+  <path stroke="var(--gold,#ebc690)" stroke-width=".85" d="M-240 14L5 104 195 23M-12 100L4 94 19 98M0 128V74M-9 86H11"/>
+ </g>
+</defs>
+<g stroke="var(--guide,#a7bbd3)" stroke-width=".85">
+ <path d="M32 123Q300 145 715 125T1126 105M78 116L492 141M595 123L913 114M1208 30V799M935 157L938 719M1462 185L1462 643M943 199L1455 602M1240 159L1208 763" stroke-dasharray="14 5 1 5"/>
+ <path d="M1561 53C1103 49 899 363 929 617M1372 84Q1508 217 1493 406T1419 722M1305 158Q1456 273 1439 490M925 246L1098 159 1402 125 1442 79M1034 57L1366 211"/>
+ <path d="M846 258L951 235 1205 235M848 456L947 420H1164M842 666L955 631 1288 635" stroke-dasharray="2 6"/>
+</g>
+<g stroke="var(--gold,#f2cf8e)">
+ <path d="M10 136Q306 149 862 110M1119 39Q1289 54 1402 124M139 242Q99 449 134 685"/>
+ <path d="M960 291Q1050 102 1275 75" stroke-dasharray="1 7" stroke-width="6" stroke-linecap="butt"/>
+</g>
+<g transform="translate(1200 628)" class="layer-3">
+ <use href="#k-paper"/>
+ <path d="M-207 4L-121-26-45-102 3-43 55-69 136-38 193-5 15 64Z" fill="url(#k-wedge)" stroke="#ceb8bb"/>
+ <path d="M-124-23L-45-102 5-43-41-86-36-52-51-86-78-46-76-61M-11-30L55-69 104-41 59-62 73-48 47-54Z" fill="#ffe7c7"/>
+ <path d="M-204 4L-131-7-108-26-75 1-37-49 28-4 77-39 107-21 140-23 193-5 144 23 76 39 53 93 34 81 9 114-17 55-60 42-93 82-101 43-148 12Z" fill="#293451" stroke="#a2b7c6"/>
+ <path d="M-196 4L-121 11-55 30-39-37-30 44 15 97 39 45 54 74 74 21 103-14 147 17M-90 64L-110 12-82 37-50-1 11 40 51 14 149-7" stroke="#8291ac"/>
+ <path d="M-171 3Q-16 45 161-3M-139-12L58 47 116 5M-31 19L-32 110M3 34V139M47 24V111M77 15V62" stroke="#f0c382"/>
+ <use href="#k-star" y="140" fill="var(--gold,#f7ca76)"/>
+</g>
+<g transform="translate(1200 427)" class="layer-2">
+ <use href="#k-paper"/>
+ <path fill="#253457" stroke="#e9c897" d="M-188 1L153-58V-21Q114-45 104-1Q76-35 47 6Q34-12 15-4Q1 0-6 19Q-29-14-60 27Q-92-6-113 34Q-165 1-188 45Z"/>
+ <path d="M-196-7L161-68M-181 6L161-53M-181-15L161-75M-121-13V20M-66-23V41M-7-33V45M46-42V23M103-54V14M-113 35L-59 28-5 19 46 9 105 0 153-13" stroke="var(--ruler,#e9bc7c)"/>
+ <path d="M-76-26L-66-39-56-30M38-48L47-65 61-46M38-46L-68-23M-124-19Q-52-36-52-90Q-54-40 44-47Q96-52 99-100Q106-69 137-62M-52-90V-6M99-100V-31" stroke="var(--draft,#b2dcf0)"/>
+ <path d="M-157-8L112-54" stroke="#fcd093" stroke-width="4" stroke-linecap="butt" stroke-dasharray="1 6"/>
+ <ellipse rx="211" ry="53" transform="rotate(-6)" stroke="var(--guide,#84b3cf)" stroke-dasharray="4 6"/>
+</g>
+<g transform="translate(1200 223)" class="layer-1">
+ <use href="#k-paper"/>
+ <ellipse cx="14" cy="-42" rx="176" ry="159" fill="url(#k-corona)"/>
+ <circle cx="9" cy="-54" r="71" fill="#f9cf95"/>
+ <path fill="#29304a" d="M57-106A71 71 0 1 0 63-9Q-29 24-31-46Q-33-111 57-106"/>
+ <ellipse cx="9" cy="-54" rx="92" ry="91" stroke="var(--ruler,#f9d48c)"/>
+ <g transform="rotate(-17 9 -52)" stroke="var(--gold,#f9d48c)">
+  <path d="M-65-90A170 39 0 1 0 86-89M-67-91A187 46 0 1 0 85-91"/>
+  <path d="M-150-26Q-57 7 99-16" stroke-dasharray="1 6" stroke-width="6" stroke-linecap="butt"/>
+ </g>
+ <path d="M9-189V81M-78-74L-43-111 3-76 30-97M-24-34L-59-7M-10-144L9-166 28-145" stroke="var(--draft,#b9daec)"/>
+ <use href="#k-star" x="9" y="-166" fill="var(--gold,#ffdc88)"/><use href="#k-star" transform="translate(-37 -77) scale(.56)" fill="#fff1b5"/>
+</g>
+<g fill="var(--gold,#f4d494)"><use href="#k-star" transform="translate(719 125) scale(.55)"/><use href="#k-star" x="1487" y="387"/><use href="#k-star" x="1398" y="121"/></g>
+</svg>

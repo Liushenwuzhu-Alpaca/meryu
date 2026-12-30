@@ -4853,8 +4853,10 @@ def main() -> None:
     if str(SLIDES_DIR) not in sys.path:
         sys.path.insert(0, str(SLIDES_DIR))
     import craft_voyage
+    import build_genesis
 
     craft_voyage.main()
+    build_genesis.build(SLIDES_DIR)
 
     dark = _mode_tokens("dark")
     light = _mode_tokens("light")
