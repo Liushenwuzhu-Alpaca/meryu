@@ -45,6 +45,8 @@ __pycache__/
 !/tern/crescent.svg
 !/tern/scripts/preview/desk/*.svg
 !/tern/scripts/preview/shell/*.svg
+!/tern/scripts/preview/daylight/*.svg
+!/tern/scripts/preview/daylight/shore@2x.png
 
 !/docs/images/cover.png
 !/docs/images/horizon.png

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1182" height="417" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><path id="gleam" d="M0-16Q1-1 11 0Q1 1 0 16Q-1 1-11 0Q-1-1 0-16"/></defs><g transform="translate(-312 -443)"><g stroke="#6586a5"><path fill="#fcfbf6" d="M334 654V636L348 624L362 636V657M376 657Q387 629 385 601H405Q402 636 414 666"/>
+    <path fill="#a1bad0" stroke="none" d="M348 624L367 628L378 637V659L362 656V636M397 602H405Q402 639 414 666L393 662Q400 646 397 602"/>
+    <path stroke="#48688b" d="M330 639L348 623L366 626L381 638H362L348 625M341 644v-5M351 645v-5M393 618v6M391 638v6M379 600H412M383 605H407M387 599V584L395 575L404 584V599M382 585H409"/>
+    <path stroke="#bb9161" d="M380 656Q390 626 388 606M378 597H410M384 584L395 574L406 584M288 653Q400 661 447 679"/></g>
+    <path fill="#d89e53" d="M395 559Q396 590 423 590Q396 591 395 611Q394 591 367 590Q394 589 395 559"/>
+    <use href="#gleam" fill="white" transform="translate(395 590) scale(.74)"/>
+    </g></svg>

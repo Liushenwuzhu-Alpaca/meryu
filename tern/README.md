@@ -2,11 +2,13 @@
 
 ![Meryu](../brand/mark-md.svg)
 
-Meryu 为 Tern 提供正式版纯配色与观测窗昼夜主题、可选的[天文钟和月相](#添加月相和天文钟)，以及独立的 **First Light** 观测窗预览版。视觉规范见 [Meryu 设计系统](../.agents/skills/meryu-aesthetic/design.md)和[场景规则](../.agents/skills/meryu-aesthetic/scenarios.md)。
+Meryu 为 Tern 提供正式版纯配色与观测窗昼夜主题、可选的[天文钟和月相](#添加月相和天文钟)，以及独立的观测窗预览版。视觉规范见 [Meryu 设计系统](../.agents/skills/meryu-aesthetic/design.md)和[场景规则](../.agents/skills/meryu-aesthetic/scenarios.md)。
 
 ## 独立预览版
 
-**First Light** 是独立的 Tern 观测窗预览插件：`meryu-preview` 0.2.0，标签 `tern-preview-v0.2.0`。它不会覆盖正式版 `meryu` 插件，也不改变正式版主题、Antigravity、VS Code 或共享色板。测试目标为 Linux 上的 Tern 1.0.4；候选状态与已知限制见仓库的 [CHANGELOG.md](../CHANGELOG.md)。
+**Meryu Observatory Preview 0.3.0** 沿用初光（First Light）0.2.0 的插件 ID `meryu-preview`。它可与正式版 `meryu` 共存，不改变正式版主题、Antigravity、VS Code 或共享色板。测试目标为 Linux 上的 Tern 1.0.7；候选状态与已知限制见 [CHANGELOG.md](../CHANGELOG.md)。
+
+0.3.0 让分屏里待回应的问题、当前选项和工具输出更易区分。启动提示和删除警告在窄窗也能读清。日间 Standard 阅读区预绘水面与远岸，灯塔和屋檐保留矢量细线；夜间的水面倒影共用透明度遮罩。Wide 和 Full 沿用原有背景。
 
 ### 六组设计
 
@@ -19,7 +21,7 @@ Meryu 为 Tern 提供正式版纯配色与观测窗昼夜主题、可选的[天�
 
 ### 从归档安装
 
-发布归档 `meryu-observatory-preview-0.2.0.zip` 或 `.tar.gz` 解压后，顶层是 `tern-preview/` 目录，内含插件文件和 `LICENSE`、`NOTICE`。在解压目录运行：
+对照 `SHA256SUMS` 核验 `meryu-observatory-preview-0.3.0.zip` 或 `.tar.gz`，再解压到空目录。顶层的 `tern-preview/` 内含插件文件、`LICENSE` 和 `NOTICE`。在它的上一级目录运行：
 
 ```sh
 tern plugin install ./tern-preview
@@ -31,7 +33,9 @@ tern plugin install ./tern-preview
 tern plugin install ./tern-preview --force
 ```
 
-`--force` 只替换已安装副本，不会替换链接副本。
+运行 `tern plugin list`，确认 `meryu-preview` 为 `0.3.0`。`--force` 只替换已安装副本，不会替换链接副本。
+
+如需回退，将[初光 0.2.0](https://github.com/Liushenwuzhu-Alpaca/meryu/releases/tag/tern-preview-v0.2.0) 解压到另一个空目录，在该目录运行相同的 `--force` 命令，重启后核对版本与主题设置。
 
 ### 从源码链接
 
@@ -47,7 +51,7 @@ python scripts/install.py --tern-preview
 
 安装或重载后打开 Tern，按 `Ctrl+Shift+M`（或进入 **Settings › Appearance › Theme**），在暗色与亮色两侧各选一次：
 
-- **Meryu Observatory Preview**：在配色上叠加 First Light 观测窗样式。
+- **Meryu Observatory Preview**：在配色上叠加观测窗预览样式。
 - **Meryu Preview**：仅含配色。
 
 若只有一侧显示图案，请检查另一侧是否也选了这个版本。插件的 `window.luau` 会在加载或重载时把两份 JSON 和两份 CSS 同步到 `<config>/themes/`，Tern 监视该目录，通常约一秒后载入。命令面板还提供 **同步 Meryu Preview 主题** 和 **移除 Meryu Preview 主题文件**。
@@ -118,7 +122,7 @@ python tern/scripts/build.py
 - **预览版**：同一命令从 [scripts/preview/](scripts/preview/) 的图标、画作和组件样式生成 [独立的主题文件](../tern-preview/themes/)，只依赖随包的预览配色，不依赖本地实验目录。修改原稿后重新构建，不要直接修改产物。
 - **生成样式**：[scripts/observatory.py](scripts/observatory.py) 处理玻璃材质、语法高亮、星盘、动效和 Reader 排版；[scripts/workbench.py](scripts/workbench.py) 处理终端、编辑器、文件树、搜索、Git、菜单、设置和通知。样式只能改变已有组件的外观，交互和布局由 Tern 管理，详见[组件表](component-map.md)。
 - **运行插件**：Tern 插件不能直接向主题选择器注册主题。[window.luau](window.luau) 提供两个仪表，并在加载或重载时把两份 JSON 和两份 CSS 同步到 `<config>/themes/`；预览版 [window.luau](../tern-preview/window.luau) 用同样方式同步预览文件。Tern 监视这个目录，通常约一秒后载入。也可在命令面板执行对应的“同步”命令。
-- **预览归档**：在仓库根目录运行 `python scripts/package_preview.py <输出目录>`，生成 `meryu-observatory-preview-0.2.0.zip`、`meryu-observatory-preview-0.2.0.tar.gz` 和 `SHA256SUMS`；归档内容仅含 `tern-preview/` 插件文件与 `LICENSE`、`NOTICE`。构建成功只说明产物和检查一致，不代表宿主已加载或已发布。
+- **预览归档**：在仓库根目录运行 `python scripts/package_preview.py <输出目录>`，生成 `meryu-observatory-preview-0.3.0.zip`、`meryu-observatory-preview-0.3.0.tar.gz` 和 `SHA256SUMS`；归档内容仅含 `tern-preview/` 插件文件与 `LICENSE`、`NOTICE`。构建成功只说明产物和检查一致，不代表宿主已加载或已发布。
 
 ## 停用
 

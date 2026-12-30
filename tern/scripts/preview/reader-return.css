@@ -1,0 +1,21 @@
+/* Only the floating return disc yields; leave the form, dock and scroll layout intact. */
+@container pane (width < 820px) {
+    html.tn-themed:not(.tn-phone) .tv:has(.sf-chat-reader [data-role="omp.ask.card"]) > .tv-back.scrolled {
+        right: calc(7px + var(--tv-aside, 0px));
+        /* Keep the hit box circular even when the line count opens. */
+        clip-path: none;
+        transition: color .15s var(--ease), box-shadow .15s var(--ease), transform .3s var(--out);
+        & .lbl {
+            position: absolute;
+            right: 0;
+            bottom: 51px;
+            padding: 6px 10px;
+            border-radius: 12px;
+            background: var(--bg-4);
+            box-shadow: var(--tv-chip-shadow);
+            pointer-events: none;
+            display: none;
+        }
+        &:is(:hover,:focus-visible) .lbl {display: block;}
+    }
+}

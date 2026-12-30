@@ -12,7 +12,7 @@ Meryu 是一项围绕日常工作环境展开的视觉设计计划，包含昼�
 
 ![星图命令面板昼夜对照](docs/images/horizon.png)
 
-**First Light** 是观测窗的独立预览版，可与正式版共存。[查看预览版的六组设计](docs/observatory.zh-CN.md) · [已知限制](CHANGELOG.md)
+**Meryu Observatory Preview** 是观测窗的独立预览版，可与 Tern 正式版插件共存。[查看初光的六组设计](docs/observatory.zh-CN.md) · [0.3.0 更新与已知限制](CHANGELOG.md)
 
 ## 安装
 
@@ -23,7 +23,7 @@ Meryu 是一项围绕日常工作环境展开的视觉设计计划，包含昼�
 | Antigravity | `python scripts/install.py --antigravity` |
 | Tern | `python scripts/install.py --tern` |
 | VS Code | `python scripts/install.py --vscode` |
-| Tern · First Light | `python scripts/install.py --tern-preview` |
+| Tern · Observatory Preview | `python scripts/install.py --tern-preview` |
 
 [安装依赖、启用与更新](docs/guide.zh-CN.md#安装与更新) · [平台与验证范围](docs/guide.zh-CN.md#平台与验证范围)
 

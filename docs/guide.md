@@ -15,11 +15,11 @@
 
 ## Installation and update
 
-Run the commands below from the stated directory. First Light is installed separately and does not replace the stable `meryu` Tern plugin.
+Observatory Preview installs separately from the stable `meryu` Tern plugin. Version 0.3.0 updates the same `meryu-preview` plugin as First Light 0.2.0.
 
-### First Light from a release archive
+### Observatory Preview from an archive
 
-Extract `meryu-observatory-preview-0.2.0.zip` or `.tar.gz`. The archive has a top-level `tern-preview/` directory containing the plugin files plus `LICENSE` and `NOTICE`. From the extracted directory run:
+Check the SHA-256 of `meryu-observatory-preview-0.3.0.zip` or `.tar.gz` against the matching entry in `SHA256SUMS`. Extract it into an empty directory. Run the following command from the parent of `tern-preview/`, which contains the plugin files, `LICENSE` and `NOTICE`:
 
 ```sh
 tern plugin install ./tern-preview
@@ -31,9 +31,11 @@ tern plugin install ./tern-preview
 tern plugin install ./tern-preview --force
 ```
 
-`--force` replaces an installed copy; it never replaces a linked copy.
+Run `tern plugin list` and check that `meryu-preview` shows `0.3.0`. `--force` replaces an installed copy, not a link.
 
-### First Light from a source checkout
+To roll back, extract [First Light 0.2.0](https://github.com/Liushenwuzhu-Alpaca/meryu/releases/tag/tern-preview-v0.2.0) into a separate directory and run `tern plugin install ./tern-preview --force` there. Restart Tern and check the version and your theme selection.
+
+### Observatory Preview from a source checkout
 
 From the repository root run:
 
@@ -47,7 +49,7 @@ The script links `meryu-preview` to the repository's `tern-preview/` directory; 
 
 After install or reload, open Tern and press `Ctrl+Shift+M`, or go to **Settings › Appearance › Theme**. Select **Meryu Observatory Preview** once for dark and once for light. If you want colors only, select **Meryu Preview** on both sides instead. If only one side shows the artwork, check which theme is selected on the other side. The plugin also provides the command-palette actions **同步 Meryu Preview 主题** and **移除 Meryu Preview 主题文件**.
 
-### Stop using First Light
+### Stop using Observatory Preview
 
 1. Switch back to another theme.
 2. Open the command palette and run **移除 Meryu Preview 主题文件** to remove the copied theme files.
@@ -96,7 +98,7 @@ The themes adapt to both modern and traditional VS Code interfaces. Plain read-o
 
 ## Platform and verification
 
-The First Light test target is Linux with Tern 1.0.4. The plugin's `window.luau` resolves Tern's config directory for Linux, macOS, and Windows conventions (`TERN_CONFIG_DIR`, XDG, Application Support, APPDATA), but other platforms and host versions are not verified for this release. First Light is a candidate preview: full-scenario acceptance and performance comparisons are not complete, and the known limitations are listed in [CHANGELOG.md](../CHANGELOG.md). All install commands require the CLI tools listed above; the archive path uses the `tern` command.
+Preview 0.3.0 targets Tern 1.0.7 on Linux. The plugin supports Linux, macOS and Windows configuration paths, but desktop behavior on macOS and Windows is unverified. See [CHANGELOG.md](../CHANGELOG.md) for known limitations. Archive installation requires the `tern` command.
 
 <a id="修改配色与图形"></a>
 
@@ -154,7 +156,7 @@ To build local preview archives and checksums:
 python scripts/package_preview.py <output-directory>
 ```
 
-This writes `meryu-observatory-preview-0.2.0.zip`, `meryu-observatory-preview-0.2.0.tar.gz`, and `SHA256SUMS`. A successful build confirms generated outputs and checks only; it does not prove that a host loaded the plugin or that a release was published.
+This writes `meryu-observatory-preview-0.3.0.zip`, `meryu-observatory-preview-0.3.0.tar.gz`, and `SHA256SUMS`. A successful build confirms generated outputs and checks only; it does not prove that a host loaded the plugin or that a release was published.
 
 ## License
 
