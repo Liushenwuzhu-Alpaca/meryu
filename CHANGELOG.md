@@ -7,9 +7,15 @@ Meryu's hosts and preview channel are versioned independently:
 | Tern plugin `meryu` | 1.2.0 | Stable color themes and optional widgets; unchanged by the preview entry below |
 | Antigravity plugin `meryu` | 1.2.0 | Unchanged by the preview entry below |
 | VS Code extension `meryu` | 1.3.0 | Unchanged by the preview entry below |
-| Tern plugin `meryu-preview` | 0.2.0 (pre-release) | Standalone Observatory Preview, tag `tern-preview-v0.2.0` |
+| Tern plugin `meryu-preview` | 0.3.0 (pre-release candidate) | Standalone Observatory Preview; planned tag `tern-preview-v0.3.0` |
 
-## Tern Observatory Preview — Unreleased
+## Tern Observatory Preview 0.3.0 — Pre-release candidate
+
+This update to [First Light 0.2.0](https://github.com/Liushenwuzhu-Alpaca/meryu/releases/tag/tern-preview-v0.2.0)
+keeps the same `meryu-preview` plugin ID. It changes the desktop Observatory
+styles, not the color-only themes or the stable `meryu` plugin.
+
+### Changes
 
 - **Reader composer (内湾):** The shoreline fades behind activity, queued messages and
   retry hints without shifting the controls. Queue rows lose their filled strips,
@@ -28,7 +34,7 @@ Meryu's hosts and preview channel are versioned independently:
   Tool cards use fewer horizontal rules without moving their controls.
 - **Media and reading (装帧):** Reader frames grouped images and diagrams and
   highlights display equations. Spine links turn markers on one line; Console
-  marks prompts with a slim edge. Reading backgrounds stay unchanged at every width.
+  marks prompts with a slim edge. No new background ornaments are added.
 - **Reader fixes:** Session deletion prompts wrap in narrow panes. For very long
   titles, scroll the message to read the full warning without moving the buttons.
   Full-page settings dim the illustration behind the navigation labels.
@@ -39,6 +45,31 @@ Meryu's hosts and preview channel are versioned independently:
 - **Day Reader:** Standard width pre-renders the water and distant shore to
   reduce work during split-pane zoom. The lighthouse, rooflines and gold accents
   remain vector artwork. Wide and Full keep their existing backgrounds.
+
+### Installation and rollback
+
+Choose `meryu-observatory-preview-0.3.0.zip` or
+`meryu-observatory-preview-0.3.0.tar.gz` and verify it against `SHA256SUMS`.
+Extract into an empty directory. Run `tern plugin install ./tern-preview` there,
+adding `--force` to replace a copied install. To roll back, run the same update
+command from a separate directory containing the extracted **0.2.0** package.
+Linked installations use a different [update procedure](docs/guide.md#installation-and-update).
+
+### Verification and limitations
+
+- Both 0.3.0 archives passed command-line installation checks. Updating from
+  0.2.0 and rolling back preserved the test settings. The theme files and
+  plugin script match the build tested in a running window. Restarting the
+  desktop app after rollback has not been verified.
+- Checked Reader in both appearances on Linux with Tern 1.0.7. The day and night
+  rendering changes reduced GPU time in local split-pane zoom tests against
+  earlier Preview builds. Occasional CPU spikes remain unexplained. These are
+  not comparisons with stable or a frame-rate guarantee.
+- Fine water lines can look softer at high display scales. The day stylesheet
+  is about 371 KiB larger than the all-vector version.
+- Native warning and error toasts use the same triangle with different colors.
+  Full live agent workflows, screen readers, and macOS and Windows desktop
+  behavior have not been verified.
 
 ## Tern Observatory Preview 0.2.0 — "First Light" (pre-release)
 

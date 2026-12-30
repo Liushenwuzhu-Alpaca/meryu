@@ -12,7 +12,7 @@ In Tern, Observatory also styles the file tree, tabs, and command palette. The i
 
 ![Star Chart command palette in dark and light modes](docs/images/horizon.png)
 
-**First Light** is a standalone preview of Observatory. You can install it alongside the stable plugin. [Explore the six designs](docs/observatory.md) · [Known limitations](CHANGELOG.md)
+**Meryu Observatory Preview** installs alongside the stable Tern plugin. [Explore the six First Light designs](docs/observatory.md) · [What's new in 0.3.0 and known limitations](CHANGELOG.md)
 
 <a id="安装与更新"></a>
 
@@ -25,7 +25,7 @@ From the repository root, use Python 3.12+ (`python`, `python3`, or `py -3`):
 | Antigravity | `python scripts/install.py --antigravity` |
 | Tern | `python scripts/install.py --tern` |
 | VS Code | `python scripts/install.py --vscode` |
-| Tern · First Light | `python scripts/install.py --tern-preview` |
+| Tern · Observatory Preview | `python scripts/install.py --tern-preview` |
 
 [Requirements, setup, and updates](docs/guide.md#installation-and-update) · [Platform support](docs/guide.md#platform-and-verification)
 

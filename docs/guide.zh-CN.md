@@ -13,11 +13,11 @@
 
 ## 安装与更新
 
-以下命令在标注的目录中运行。First Light 单独安装，不会替换正式版 `meryu` Tern 插件。
+观测窗预览版单独安装，不会替换 Tern 正式版插件 `meryu`。0.3.0 与初光 0.2.0 使用同一插件 ID `meryu-preview`，可直接更新。
 
-### 从发布归档安装 First Light
+### 从归档安装观测窗预览版
 
-解压 `meryu-observatory-preview-0.2.0.zip` 或 `.tar.gz`。归档顶层是 `tern-preview/` 目录，包含插件文件和 `LICENSE`、`NOTICE`。在解压目录运行：
+对照 `SHA256SUMS` 中的同名条目，核验 `meryu-observatory-preview-0.3.0.zip` 或 `.tar.gz` 的 SHA-256。解压到空目录，得到含插件文件、`LICENSE` 和 `NOTICE` 的 `tern-preview/`。在它的上一级目录运行：
 
 ```sh
 tern plugin install ./tern-preview
@@ -29,9 +29,11 @@ tern plugin install ./tern-preview
 tern plugin install ./tern-preview --force
 ```
 
-`--force` 只替换已安装副本，不会替换链接副本。
+运行 `tern plugin list`，确认 `meryu-preview` 显示为 `0.3.0`。`--force` 只替换已安装副本，不会替换链接副本。
 
-### 从源码检出安装 First Light
+如需回退，把[初光 0.2.0](https://github.com/Liushenwuzhu-Alpaca/meryu/releases/tag/tern-preview-v0.2.0) 解压到另一个空目录，在该目录运行 `tern plugin install ./tern-preview --force`。重启 Tern 后核对版本和主题选择。
+
+### 从源码检出安装观测窗预览版
 
 在仓库根目录运行：
 
@@ -45,7 +47,7 @@ python scripts/install.py --tern-preview
 
 安装或重载后打开 Tern，按 `Ctrl+Shift+M`，或进入 **Settings › Appearance › Theme**。暗色和亮色两侧各选一次 **Meryu Observatory Preview**。如果只要配色，两侧都改选 **Meryu Preview**。若只有一侧显示图案，检查另一侧选的是不是对应主题。插件还在命令面板提供 **同步 Meryu Preview 主题** 和 **移除 Meryu Preview 主题文件**。
 
-### 停用 First Light
+### 停用观测窗预览版
 
 1. 先换回其他主题。
 2. 在命令面板执行 **移除 Meryu Preview 主题文件**，删除已复制到主题目录的文件。
@@ -94,7 +96,7 @@ Antigravity 和 Skill 可分别用 `AGY_PLUGIN_DIR` 和 `AGY_SKILL_DIR` 指定�
 
 ## 平台与验证范围
 
-First Light 的测试目标是 Linux 上的 Tern 1.0.4。插件的 `window.luau` 按 Tern 配置目录规则适配 Linux、macOS 和 Windows（`TERN_CONFIG_DIR`、XDG、Application Support、APPDATA），但本版未验证其他平台和宿主版本。First Light 是候选预览版：完整场景验收和性能对照尚未完成，已知限制见 [CHANGELOG.md](../CHANGELOG.md)。所有安装命令都需要上表列出的命令行工具；归档安装路径使用 `tern` 命令。
+预览版 0.3.0 的测试目标是 Linux 上的 Tern 1.0.7。插件适配 Linux、macOS 和 Windows 的配置路径，尚未在 macOS 和 Windows 桌面实测。已知限制见 [CHANGELOG.md](../CHANGELOG.md)。归档安装需要 `tern` 命令。
 
 ## 修改配色与图形
 
@@ -146,7 +148,7 @@ python tern/scripts/build.py
 python scripts/package_preview.py <输出目录>
 ```
 
-该命令生成 `meryu-observatory-preview-0.2.0.zip`、`meryu-observatory-preview-0.2.0.tar.gz` 和 `SHA256SUMS`。构建成功只说明产物已生成且检查通过，不代表宿主已加载插件，也不代表已发布。
+该命令生成 `meryu-observatory-preview-0.3.0.zip`、`meryu-observatory-preview-0.3.0.tar.gz` 和 `SHA256SUMS`。构建成功只说明产物已生成且检查通过，不代表宿主已加载插件，也不代表已发布。
 
 ## 许可
 

@@ -1,6 +1,6 @@
 schema = 1
 id = "meryu-preview"
 name = "Meryu Observatory Preview"
-version = "0.2.0"
-description = "初光：星野画廊、回港与月汐、悬弦与书口、回弦、星图、星仪、星笺、星语与星邮的独立昼夜预览。"
+version = "0.3.0"
+description = "观测窗独立昼夜预览：星野画廊、回港与月汐，以及适配分屏的对话、工具输出和待回应提示。"
 window = "window.luau"
