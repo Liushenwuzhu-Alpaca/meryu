@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<title>两片玻璃底版共用一架天平</title>
+<defs>
+ <linearGradient id="p-enamel" x1=".1" y1=".12" x2=".8" y2=".8"><stop stop-color="#ffcb94"/><stop offset=".4" stop-color="#8fadcd" stop-opacity=".68"/><stop offset="1" stop-color="#435681" stop-opacity=".1"/></linearGradient>
+ <path id="p-glint" d="M0-14Q1-1 8 0Q1 1 0 14Q-1 1-8 0Q-1-1 0-14"/>
+ <g id="p-plate">
+  <path stroke="var(--guide,#99b9ca)" d="M-321-8Q-86 28 205 1L306-9M-252-2Q-15 11 73 4M-136 11H9M249-17L324-7M-38 8L9-1 82 7"/>
+  <path stroke="var(--gold,#e3bd84)" d="M-237 4L9 9 223 4M-282-14L-267 0-274 13M273-15L264 1 271 8M-25 9L0-2 25 8 0 17Z"/>
+  <path stroke="var(--guide,#99b9ca)" d="M-89 3Q-19-1 102 1" stroke-width="5" stroke-linecap="butt" stroke-dasharray="1 6"/>
+  <use href="#p-glint" transform="translate(0 5) scale(.7)" fill="var(--gold,#ebc990)"/>
+ </g>
+</defs>
+<g stroke="var(--guide,#99b9ca)" stroke-width=".9">
+ <path d="M2 118Q193 147 519 126T1303 128Q1466 128 1610 87M493 121L1035 143M67 132L454 118M1368 34L1597 73M1200 137L1522 17M1408 48L1432 164M1243 86Q1395 130 1517 110M751 155Q792 128 832 156M803 110L800 599"/>
+ <path d="M1229 133A230 230 0 0 1 1563 61M1320 57L1386 92 1426 29 1514 82 1552 35M1444 67L1386 120 1368 74M795 146L784 495 800 575 816 494 805 146M809 174Q851 207 918 170M791 174Q749 207 682 170" stroke-dasharray="1.7 5.4"/>
+</g>
+<g stroke="var(--gold,#efcb89)">
+ <path d="M35 127Q384 134 508 125L810 133Q1314 144 1592 97M1216 134Q1362 36 1527 37M1325 118L1520 42M1401 24Q1408 152 1489 67Q1514 29 1452 23M1385 120A34 34 0 0 1 1450 109"/>
+ <path fill="url(#p-enamel)" d="M1379 99L1419 31 1446 76 1491 96 1438 82 1408 122 1417 79ZM1405 63L1419 31 1446 76 1420 51Z"/>
+ <path d="M1316 116Q1382 27 1522 27M723 136Q800 160 877 136" stroke-width="5" stroke-linecap="butt" stroke-dasharray="1 6"/>
+ <path d="M767 141L800 154 833 140M789 143L800 131 811 143M791 254L799 138 808 254 800 296ZM800 296V434L786 478 800 540 814 478 800 434M798 546L800 569 803 549"/>
+ <ellipse cx="800" cy="481" rx="47" ry="14" transform="rotate(-44 800 481)"/>
+ <circle cx="800" cy="479" r="22" fill="var(--paper,#101a30)"/>
+</g>
+<g fill="var(--gold,#eac388)"><use href="#p-glint" x="1419" y="31"/><use href="#p-glint" x="1514" y="82"/><use href="#p-glint" x="800" y="479"/><use href="#p-glint" x="800" y="140"/><use href="#p-glint" transform="translate(357 129) scale(.51)"/></g>
+<use href="#p-plate" x="418" y="549"/><use href="#p-plate" x="1182" y="549"/>
+</svg>

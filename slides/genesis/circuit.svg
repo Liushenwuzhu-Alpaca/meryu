@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<title>双轮 · 计时与访存</title>
+<defs>
+ <path id="c-star" d="M0-12Q.9-.7 7 0Q1 .9 0 12Q-.8.7-7 0Q-1-.8 0-12"/>
+ <linearGradient id="c-inner" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#7cd7da" stop-opacity=".28"/><stop offset=".55" stop-color="#6390b4" stop-opacity=".04"/><stop offset="1" stop-color="#be9aca" stop-opacity=".3"/></linearGradient>
+ <radialGradient id="c-pulse"><stop stop-color="#ffeca9" stop-opacity=".75"/><stop offset="1" stop-color="#e2ac8d" stop-opacity="0"/></radialGradient>
+</defs>
+<g stroke="var(--guide,#96afc5)" stroke-width=".9">
+ <path d="M-5 135Q261 110 556 131T1114 122Q1318 112 1598 131M126 128L621 127M898 138L1459 120M163 103Q240 131 463 134M386 222L369 159 428 134M456 219L461 131 473 119 483 131 484 214"/>
+ <path d="M184 448A275 260 0 0 1 715 369M250 651Q444 738 661 619M321 171L487 225 644 184M141 245Q494 110 727 221M463 165V709" stroke-dasharray="1.4 6"/>
+ <path d="M1057 132Q1180 103 1283 113L1361 95M1340 121L1440 29 1540 111M1260 125L1542 57M1218 128Q1300 32 1451 83"/>
+</g>
+<g stroke="var(--gold,#e9c381)" stroke-width="1">
+ <path d="M14 131L380 129 465 134Q725 149 966 130M1178 127Q1424 136 1604 101M1321 145A154 154 0 0 1 1541 20M1380 112L1455 35M456 164L473 119 487 161 473 206Z"/>
+ <path d="M1306 137A168 168 0 0 1 1567 17M430 185A29 29 0 0 1 475 146" stroke-dasharray="1 6" stroke-linecap="butt" stroke-width="5"/>
+ <circle cx="1391" cy="87" r="28"/><circle cx="1391" cy="87" r="24" stroke-width=".6"/>
+ <circle cx="1478" cy="72" r="15"/><circle cx="1478" cy="72" r="4"/>
+</g>
+<g fill="var(--gold,#e9c381)"><use href="#c-star" x="473" y="162"/><use href="#c-star" x="1391" y="87"/><use href="#c-star" transform="translate(1166 127) scale(.59)"/></g>
+<g transform="translate(452 433)">
+ <path d="M-186-111A214 214 0 0 1 175-129Q48-306-186-111M-170 140Q-52 283 125 175Q-32 295-170 140" fill="url(#c-inner)"/>
+ <path d="M-130-166A210 210 0 0 1 154-145M202-69A212 212 0 0 1 200 68M171 125A213 213 0 0 1-139 163M-195 88A212 212 0 0 1-205-51" stroke="var(--guide,#91aabd)"/>
+ <path d="M-235-51Q-206-201-34-232M211 67Q177 198 48 219M167 154Q87 235-58 221M-210 97Q-239 18-213-66" stroke="var(--ruler,#dfb577)" stroke-width=".85"/>
+ <path d="M-223-69A228 228 0 0 1-54-219M200 93A221 221 0 0 1 65 212M-199 69A210 210 0 0 0-114 175M122-174A214 214 0 0 1 211-44" stroke="var(--gold,#e5c482)" stroke-width="6" stroke-linecap="butt" stroke-dasharray=".9 6.5"/>
+ <path d="M0-220L24-202 0-186-24-202Z M0 187L17 208 0 233-17 208Z" fill="var(--paper,#101a34)" stroke="var(--ruler,#e1bf88)"/>
+ <g fill="var(--gold,#e9c381)"><use href="#c-star" y="-202"/><use href="#c-star" y="208"/></g>
+ <g class="crown"><circle cy="208" r="40" fill="url(#c-pulse)"/><use href="#c-star" y="208" fill="var(--mark,#fffbd7)"/></g>
+</g>
+</svg>

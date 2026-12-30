@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<title>界尺与悬星</title>
+<g stroke="var(--guide,#8199b8)" stroke-width="1.05">
+ <path d="M942 389C976 417 885 497 943 566S945 706 931 773M902 411Q994 474 924 583M958 533L913 650M936 393V474M935 580V685"/>
+ <path d="M957 436A34 34 0 0 1 913 400M908 631A37 37 0 0 0 970 650" stroke-dasharray="1 4" stroke-width="4" stroke-linecap="butt"/>
+</g>
+<g stroke="var(--gold,#ecc689)" stroke-width="1.35" fill="var(--paper,#10182e)">
+ <path d="M935 391L951 419 935 446 920 419ZM935 391L930 421 935 446 940 417ZM920 419L930 421 940 417 951 419"/>
+ <path d="M913 664L931 604 940 604 959 664 935 620ZM935 596V586"/>
+ <circle cx="935" cy="604" r="6"/>
+ <path d="M907 634Q934 654 964 634" fill="none"/>
+</g>
+<circle cx="935" cy="419" r="3" fill="var(--gold,#ecc689)"/>
+<circle cx="938" cy="733" r="3" fill="var(--gold,#ecc689)"/>
+</svg>

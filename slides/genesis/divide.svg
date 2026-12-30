@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" stroke-linejoin="round" stroke-linecap="round" fill="none">
+ <title>跨距 · 图纸里的门与门里的山</title>
+ <defs>
+  <linearGradient id="d-vault" x2="0" y2="1"><stop stop-color="#273357"/><stop offset=".28" stop-color="#8074a3"/><stop offset=".54" stop-color="#feb08e"/><stop offset=".72" stop-color="#ffedb3"/><stop offset="1" stop-color="#8f7897"/></linearGradient>
+  <linearGradient id="d-slat" x1=".2" y1=".3" x2=".7" y2="1"><stop stop-color="#b2b3c7"/><stop offset=".36" stop-color="#5a5378"/><stop offset="1" stop-color="#293452"/></linearGradient>
+  <clipPath id="d-door"><path d="M800 143Q813 177 854 201Q870 214 870 258V349L800 399Z"/></clipPath>
+  <path id="d-ogive" d="M800 143Q813 177 854 201Q870 214 870 258V349L800 399M800 134C834 197 881 171 881 258V356L800 408M800 159Q806 177 842 204T863 307M800 172V361M873 235L882 245 892 235M881 225V391"/>
+  <path id="d-left" d="M-9 151C180 110 361 134 528 143Q719 157 800 120C681 177 493 130 292 133Q141 130-9 151"/>
+  <path id="d-star" d="M0-11Q1-1 6 0Q.6 1 0 11Q-1 1-6 0Q-1-1 0-11"/>
+ </defs>
+ <g stroke="var(--guide,#779cb2)" stroke-width=".9">
+  <path d="M38 126L421 143 718 144M620 156L840 125 1474 144M1331 133Q1455 147 1610 110M882 355L715 239M680 278H909M785 121L806 435M702 240A100 100 0 1 1 896 280M706 304A113 113 0 0 0 902 309"/>
+  <path d="M702 201Q803 139 897 201M911 298L730 370M726 174V388M801 159L638 159M704 350H900" stroke-dasharray="5 5 1 6"/>
+  <use href="#d-ogive" transform="translate(1600 0) scale(-1 1)"/>
+  <path d="M730 311L767 262 778 275 793 258 800 268M718 327L743 302 760 311 785 289 800 291M713 332L796 323M707 296Q730 328 800 351M742 271V365M750 335L757 306 757 365 776 341 783 377"/>
+ </g>
+ <use href="#d-left" fill="var(--guide,#93aabb)"/>
+ <use href="#d-left" fill="var(--gold,#f6cd94)" transform="translate(1600 0) scale(-1 1)"/>
+ <g clip-path="url(#d-door)">
+  <path fill="url(#d-vault)" d="M800 135H886V414H800Z"/>
+  <circle cx="799" cy="281" r="35" fill="#fff1c6"/>
+  <path d="M800 267L815 254 827 265 849 232 862 255 880 247V406H800Z" fill="#7b7195"/>
+  <path d="M817 277L849 232 860 252 849 239 843 254 842 248Z" fill="#fbd1af"/>
+  <path d="M800 315L829 279 838 287 857 268 876 239 889 342 800 405Z" fill="url(#d-slat)"/>
+  <path d="M800 319L821 315 849 293 869 294 892 270V375L800 404Z" fill="#1b2544"/>
+  <path stroke="#ffe4a5" stroke-width="1.3" d="M796 323Q855 325 880 283M824 318V335M830 317V339M836 314V330M846 308V323M862 260L821 307M812 230L865 221M800 298Q833 310 863 349"/>
+  <path d="M836 301V273L840 253 844 273V295M848 292V278L851 264 854 278V292" fill="#282949" stroke="#ffe2ab" stroke-width=".7"/>
+  <path d="M837 277H844M838 281H844M838 288H844" stroke="#ffdc8b" stroke-width="1.5" stroke-dasharray=".4 3"/>
+  <path fill="#fff" d="M820 209l1 5 3 1-3 1-1 5-1-5-4-1 4-1Z"/>
+ </g>
+ <g stroke="var(--gold,#f3ce85)" stroke-width="1.1">
+  <use href="#d-ogive"/>
+  <path d="M800 112V418M789 402L800 419 811 402M930 142Q1168 121 1349 136M274 133L326 133"/>
+  <path d="M696 233A105 105 0 0 1 905 250" stroke-dasharray="1 7" stroke-width="6" stroke-linecap="butt"/>
+  <path d="M663 145l8 6 9-6-9-6ZM911 142l8 6 9-6-9-6Z"/>
+  <circle cx="800" cy="116" r="4"/><circle cx="686" cy="277" r="2"/><circle cx="898" cy="276" r="2"/>
+ </g>
+ <g fill="var(--gold,#f3ce85)"><use href="#d-star" x="800" y="140"/><use href="#d-star" x="1234" y="134"/><use href="#d-star" x="170" y="133"/></g>
+</svg>

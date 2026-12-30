@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" stroke-linejoin="round" stroke-linecap="round" fill="none">
+ <title>定标 · 三组读数共用一把天尺</title>
+ <defs>
+  <path id="m-star" d="M0-10Q.8-.6 6 0Q.8.9 0 10Q-.8.9-6 0Q-.8-.6 0-10"/>
+  <g id="m-scale" stroke="var(--guide,#8ca8bc)">
+   <path d="M-154-12Q0 13 154-12M-96-1Q0 12 96-1M-171-2L-76-1M55 0H126M-116-7v-7M-59-1v-6M59-1v-6M116-7v-7" stroke-width=".9"/>
+   <path d="M-152-16Q0 8 152-16" stroke-dasharray="1 5" stroke-width="4" stroke-linecap="butt"/>
+   <path d="M-45 0H45M-9-1L0-8 9-1 0 9Z" stroke="var(--gold,#efc587)" fill="var(--paper,#101a31)"/>
+   <use href="#m-star" fill="var(--gold,#efc587)" stroke="none" transform="scale(.48)"/>
+  </g>
+  <radialGradient id="m-halo"><stop stop-color="#ffffce"/><stop offset=".22" stop-color="#fbc379" stop-opacity=".58"/><stop offset="1" stop-color="#bb7084" stop-opacity="0"/></radialGradient>
+  <linearGradient id="m-fall" x1=".5" x2=".5" y2="1"><stop stop-color="#ffdf96"/><stop offset=".27" stop-color="#9aaace"/><stop offset="1" stop-color="#536696" stop-opacity="0"/></linearGradient>
+ </defs>
+ <g stroke="var(--guide,#9fb9c8)" stroke-width=".91">
+  <path d="M0 115Q317 150 723 132T1257 108M103 133H577M873 124L1389 121M648 124L892 126M1361 96Q1466 100 1612 16M1232 131A244 244 0 0 1 1577 18M1350 0V132M1428 14L1565 89M1208 91L1513 37"/>
+  <path d="M12 238H1600M92 234H163M431 234L644 236M927 234L1172 233M1449 232H1582" stroke-opacity=".53"/>
+  <path d="M34 118L1006 129 1342 95M1414 22L1235 148M1206 48L1493 128" stroke-dasharray="2 6"/>
+ </g>
+ <g stroke="var(--gold,#f2c98b)" stroke-width="1">
+  <path d="M74 122Q806 159 1349 93Q1480 84 1592 18M1256 118A181 181 0 0 1 1516 32M989 113Q1248 117 1350 91M1552 6L1412 97M1093 123H1224"/>
+  <path d="M1206 124A251 251 0 0 1 1530-4" stroke-linecap="butt" stroke-width="6" stroke-dasharray="1 8"/>
+  <path d="M1326 97L1332 81H1358L1369 91M1335 81V60L1345 39 1355 60V81M1340 59H1350M1320 95V75L1324 64 1327 75V89M1364 86V64L1368 50 1371 64V83M1321 101L1342 118 1350 106 1363 118 1374 91"/>
+ </g>
+ <path fill="url(#m-fall)" d="M1344 92L1322 151H1334L1345 97 1340 141H1345L1347 109 1356 142 1352 98Z"/>
+ <circle fill="url(#m-halo)" cx="1346" cy="95" r="43"/>
+ <g fill="var(--gold,#f5ce88)"><use href="#m-star" x="1345" y="39"/><use href="#m-star" x="1474" y="78"/><use href="#m-star" x="1113" y="114"/><use href="#m-star" x="151" y="127"/></g>
+ <use href="#m-scale" x="309" y="239"/><use href="#m-scale" x="800" y="239"/><use href="#m-scale" x="1291" y="239"/>
+ <g transform="translate(0 12)"><path d="M90 720H94L101 718 111 702 121 718 137 723 119 730 110 744 103 727 85 722ZM111 720Q143 733 123 752Q108 765 89 752M111 700V772" stroke="var(--gold,#eac985)"/>
+ <path d="M54 750Q74 708 156 695M77 746Q71 716 129 700" stroke="var(--guide,#799abd)"/>
+</g>
+</svg>

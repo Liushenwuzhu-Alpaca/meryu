@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<title>折页 · 写回的两条路径</title>
+<defs>
+ <linearGradient id="s-cavity"><stop stop-color="#6e789d" stop-opacity="0"/><stop offset=".5" stop-color="#927bae" stop-opacity=".35"/><stop offset="1" stop-color="#5292a6" stop-opacity="0"/></linearGradient>
+ <path id="s-point" d="M0-18Q1-1 9 0Q1 1 0 18Q-.8 1-9 0Q-.8-1 0-18"/>
+</defs>
+<path fill="url(#s-cavity)" d="M800 156Q796 298 725 315L730 557Q788 609 800 772Q805 637 872 578L876 312Q811 286 800 156"/>
+<g stroke="var(--guide,#92aec5)" stroke-width=".97">
+ <path d="M-10 114Q327 137 576 124Q798 113 800 253Q821 128 1045 139T1630 100M1209 124L1451 131M781 145Q836 367 800 769M776 657Q813 405 786 250M800 748Q814 670 960 713"/>
+ <path d="M965 81L1103 130 1368 111M632 133L759 139 844 155 900 144M792 386L831 511 774 509 824 405" stroke-dasharray="2 7"/>
+ <path d="M800 216V760M741 479Q860 323 859 480M773 424Q818 402 826 424M818 514Q767 501 764 464"/>
+</g>
+<g stroke="var(--gold,#f3cf95)" stroke-width="1.1">
+ <path d="M739 153Q808 157 800 227Q799 158 936 143M800 212Q804 337 781 419L800 480 819 417Q793 325 800 212ZM774 455L800 509 826 455M800 508V738"/>
+ <ellipse cx="800" cy="457" rx="36" ry="59" transform="rotate(-24 800 457)"/>
+ <path d="M752 420Q744 465 791 505M843 459Q843 411 796 395" stroke-linecap="butt" stroke-dasharray="1 6" stroke-width="6"/>
+</g>
+<g fill="var(--gold,#f3cf95)"><use href="#s-point" x="800" y="454"/><use href="#s-point" x="800" y="226"/><use href="#s-point" transform="translate(800 730) scale(.62)"/></g>
+</svg>

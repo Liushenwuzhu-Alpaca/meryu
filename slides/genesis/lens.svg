@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<title>折光证明 · 三片透镜，一束光</title>
+<defs>
+ <linearGradient id="l-beam" x1=".45" x2=".6" y2="1"><stop stop-color="#fbd391" stop-opacity=".56"/><stop offset=".34" stop-color="#e29783" stop-opacity=".2"/><stop offset=".86" stop-color="#869bcc" stop-opacity=".16"/><stop offset="1" stop-color="#a1e2db" stop-opacity=".75"/></linearGradient>
+ <linearGradient id="l-crystal" x2=".32" y2="1"><stop stop-color="#ffe5b0"/><stop offset=".4" stop-color="#87bfc6" stop-opacity=".85"/><stop offset="1" stop-color="#435883" stop-opacity=".16"/></linearGradient>
+ <radialGradient id="l-focus"><stop stop-color="#fffbc4"/><stop offset=".2" stop-color="#ffca6a" stop-opacity=".75"/><stop offset=".56" stop-color="#df9989" stop-opacity=".25"/><stop offset="1" stop-color="#7670a9" stop-opacity="0"/></radialGradient>
+ <path id="l-flare" d="M0-18Q.8-.8 11 0Q.8 1 0 18Q-.8 1-11 0Q-.7-.8 0-18"/>
+ <g id="l-housing" stroke-width="1">
+  <path stroke="var(--guide,#8da4b7)" d="M-33-50A61 61 0 0 1 49 34M34 49A60 60 0 0 1-44-41M-32 47L-5 70H5L27 51M-69 0H68M0 70V83M-74-7L65-39"/>
+  <path stroke="var(--ruler,#ecc784)" d="M-49 33A58 58 0 0 1 4-58M-6-57Q10-57 22-54M44-36A57 57 0 0 1 9 57M-12 56Q1 65 22 58"/>
+  <path stroke="var(--gold,#ecc784)" stroke-dasharray=".86 5.5" stroke-width="6" stroke-linecap="butt" d="M-57 27A63 63 0 0 1-29-56M62 10A63 63 0 0 1 17 61"/>
+  <circle cx="-58" r="3.4" fill="var(--paper,#101a30)" stroke="var(--gold,#eabb87)"/><circle cx="58" r="3.4" fill="var(--paper,#101a30)" stroke="var(--gold,#eabb87)"/>
+ </g>
+ <g id="l-case" stroke="var(--guide,#9db5cd)">
+  <path d="M102-68C-10-61 8 70 122 65M60-58C-2-13 35 55 78 63M76-55Q35-32 43-2M29-22L54-22M38 19H17M8 0H71M36-49V51"/>
+  <path d="M70-68C-4-37 2 38 72 69" stroke-dasharray=".9 5.6" stroke-width="6" stroke-linecap="butt"/>
+  <path d="M36-10L45 0 36 11 27 0Z" fill="var(--paper,#101a30)" stroke="var(--gold,#f7d384)"/>
+  <circle cx="36" r="2.5" fill="var(--gold,#f7d384)" stroke="none"/>
+ </g>
+</defs>
+<!-- Section line becomes the rim of the receiving mirror. -->
+<path d="M9 119Q451 149 953 126C1002 121 1019 101 1042 128M1106 128Q1327 111 1600 137M901 127L1220 106M8 136L691 134M938 122L1120 147 1357 122" stroke="var(--guide,#93aebc)" stroke-width=".83"/>
+<path d="M40 120C602 144 957 131 988 120Q965 136 597 134T40 120M1072 119Q1469 140 1600 114Q1465 144 1072 119" fill="var(--gold,#eed08c)"/>
+<path d="M1328 128Q1195 87 1038 124M1092 115Q1230 6 1403 67" stroke="var(--guide,#95a9c4)" stroke-width=".74" stroke-dasharray="1 6"/>
+<use href="#l-flare" transform="translate(247 128) scale(.53)" fill="var(--gold,#eec585)"/>
+<!-- The two half-scales around the equation leave the glyphs clear. -->
+<g transform="translate(88 438)">
+ <path d="M68-54Q222-76 344-73M529-75Q653-69 753-51M66 55Q231 78 434 76M3 0L71 0M751 0H817" stroke="var(--guide,#9db5cd)" stroke-width=".8"/>
+ <path d="M40-56Q262-85 449-74M267 71Q749 110 912 3" stroke="var(--ruler,#edad68)" stroke-width=".8"/>
+ <use href="#l-case"/><use href="#l-case" transform="translate(817 0) scale(-1 1)"/>
+ <path d="M317-78H448M512 74L627 68" stroke="var(--guide,#9db5cd)" stroke-width=".7" stroke-dasharray="16 4 1 6"/>
+ <use href="#l-flare" x="408" y="-75" fill="var(--gold,#eece9c)"/>
+</g>
+<!-- A hairline always shows the optical path, even before the operator is explained. -->
+<g class="optical-path" transform="translate(1042 0)">
+ <path d="M0 106V762M-46 230L33 419 32 608M46 230L-33 419-32 608M0 733L-32 608M0 733L32 608" stroke="var(--guide,#99b8cb)" stroke-dasharray="4 4"/>
+ <g class="lens-one">
+  <path fill="url(#l-beam)" d="M0 128L46 230Q4 250-46 230Z"/>
+  <path d="M0 128L46 230M0 128L-46 230M0 128L-25 230" stroke="var(--gold,#ecd08b)"/>
+  <circle cy="127" r="34" fill="url(#l-focus)"/><use href="#l-flare" y="128" fill="var(--mark,#fff3c2)"/>
+  <path d="M-50 230Q-6 204 50 230Q4 255-50 230Z" fill="url(#l-crystal)" stroke="var(--accent,#84d5d3)"/>
+  <path d="M-47 230Q-6 217 40 228M-44 237Q3 261 47 235" stroke="var(--accent,#84d5d3)"/>
+ </g>
+ <use href="#l-housing" y="230"/>
+ <g class="lens-two">
+  <path d="M-46 230L34 419H-34L46 230Z" fill="url(#l-beam)"/>
+  <path d="M-46 230L34 419M46 230L-34 419M-28 230L13 419" stroke="var(--accent,#8be8d6)"/>
+  <g transform="translate(0 419) rotate(-21)"><path d="M-42-9Q-32 0-42 9Q-1 0 42 9Q32 0 42-9Q1 0-42-9Z" fill="url(#l-crystal)" stroke="var(--accent,#80d9d4)"/><ellipse rx="65" ry="14" stroke="var(--gold,#e8bd85)"/></g>
+  <use href="#l-flare" y="338" fill="var(--mark,#ffeabc)"/>
+ </g>
+ <use href="#l-housing" y="419"/>
+ <g class="lens-three">
+  <path d="M-34 419L-32 608 0 733 32 608 34 419L10 608 0 733-9 608Z" fill="url(#l-beam)"/>
+  <path d="M-34 419L-32 608 0 733 32 608 34 419M20 422L17 608 0 733" stroke="var(--accent,#8bd7da)"/>
+  <path d="M-44 608Q-4 569 44 608Q-2 644-44 608Z" fill="url(#l-crystal)" stroke="var(--accent,#8bd7da)"/>
+  <circle cy="733" r="52" fill="url(#l-focus)"/><use href="#l-flare" y="733" fill="var(--mark,#fff1bd)"/>
+  <path d="M-81 744Q12 730 72 737L-51 738 34 734M-22 747H68" stroke="var(--gold,#f1cf95)"/>
+ </g>
+ <use href="#l-housing" y="608"/>
+</g>
+</svg>

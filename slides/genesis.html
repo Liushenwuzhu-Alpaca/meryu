@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-CN" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>星野长卷 · 创世手稿组件台</title>
+  <link rel="stylesheet" href="vendor/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="vendor/katex/dist/katex.min.css">
+  <link rel="stylesheet" href="genesis/paper.css">
+  <link rel="stylesheet" href="genesis/components.css">
+  <link rel="stylesheet" href="genesis/layouts.css">
+  <link rel="stylesheet" href="genesis/catalog.css">
+</head>
+<body>
+<div id="sheet">
+<main class="reveal" data-deck-title="星台测光 · 合成样例">
+<div class="slides">
+  <section data-variant="cover" data-section-title="书扉" data-sample="M03">
+    <div class="meryu-cover-top"><div data-meryu-brand></div></div>
+    <div class="meryu-cover-main">
+      <h1>给星光定标</h1>
+      <p class="meryu-cover-subtitle">从四次曝光开始，读懂一条光变曲线</p>
+    </div>
+    <div class="meryu-cover-bottom"><span>Meryu Slides　·　合成数据示例</span><span class="meryu-epigraph">Stellar photometry</span></div>
+  </section>
+
+  <section data-variant="toc" data-sample="M04">
+    <h2>观测目录</h2>
+    <nav class="toc-grid">
+      <a class="toc-item" href="#/exposure"><span class="toc-num">I</span><div>
+        <div class="toc-title">从光到读数</div><div class="toc-desc">把背景扣掉，再将不同长度的曝光放到同一把尺上。</div>
+      </div></a>
+      <a class="toc-item" href="#/reduction"><span class="toc-num">II</span><div>
+        <div class="toc-title">从读数到曲线</div><div class="toc-desc">跟随信号走过计算节点，在数表和图上寻找同一次观测。</div>
+      </div></a>
+      <a class="toc-item" href="#/archive"><span class="toc-num">III</span><div>
+        <div class="toc-title">从曲线回到原始记录</div><div class="toc-desc">核查观测条件、记录格式与两种计算方法。</div>
+      </div></a>
+    </nav>
+  </section>
+
+  <section id="exposure" data-variant="section" data-sample="M05">
+    <div class="meryu-section-left"><div class="meryu-section-num">I</div></div>
+    <div class="meryu-section-right"><h2>从光到读数</h2><p>同一颗星，第二次曝光收到了两倍的光。它真的变亮了吗？先看看快门开了多久。</p></div>
+  </section>
+
+  <section data-leaf="divide" data-section-title="曝光与计数" id="choice">
+    <h2>总计数翻倍，可能只是曝光时间长了一倍</h2>
+    <div class="diptych" data-sample="M18">
+      <div class="diptych-pane is-prior"><span class="diptych-label">直接读数</span><h3>比较净计数</h3>
+        <ul><li>同一档增益、同一孔径下，第一次记录 120 个净计数，第二次记录 240 个。</li><li>计数随曝光累积，不能直接判断亮度。</li></ul>
+      </div>
+      <div class="diptych-pane is-ours"><span class="diptych-label">统一时间</span><h3>比较每秒净计数</h3>
+        <ul><li>第一次曝光 2 秒，第二次曝光 4 秒。</li><li>两次都得到每秒 60 个净计数。</li></ul>
+      </div>
+    </div>
+    <div class="quadrant" data-sample="M20"><div class="quadrant-stage">
+      <div class="quadrant-axis-x">曝光时长 →</div><div class="quadrant-axis-y">净计数 ↑</div>
+      <div class="quadrant-zone is-tl">短曝光 · 高计数</div><div class="quadrant-zone is-tr">长曝光 · 高计数</div>
+      <div class="quadrant-zone is-bl">短曝光 · 低计数</div><div class="quadrant-zone is-br">长曝光 · 低计数</div>
+      <div class="quadrant-point" style="--x:29%;--y:30%"><span class="quadrant-dot"></span><span class="quadrant-tag">第一次</span></div>
+      <div class="quadrant-point is-ours" style="--x:75%;--y:80%"><span class="quadrant-dot"></span><span class="quadrant-tag">第二次</span></div>
+    </div></div>
+    <div class="footnote-rail" data-sample="M28">示意图以 3 秒、180 个净计数分区，点位仅表示所属象限。</div>
+  </section>
+
+  <section data-leaf="bridge" data-section-title="四步测光">
+    <h2>从一张底片走到一条记录</h2>
+    <div class="orbit-steps" data-sample="M16">
+      <div class="orbit-step fragment"><span class="orbit-node">I</span><strong>圈定目标</strong><span>加总孔径内的计数</span></div>
+      <div class="orbit-step fragment"><span class="orbit-node">II</span><strong>扣除背景</strong><span>减去等面积天空的计数</span></div>
+      <div class="orbit-step fragment"><span class="orbit-node">III</span><strong>折算速率</strong><span>除以曝光秒数</span></div>
+      <div class="orbit-step fragment"><span class="orbit-node">IV</span><strong>写入记录</strong><span>同时保存时刻与单位</span></div>
+    </div>
+    <div class="cols-major" data-sample="M06">
+      <div class="stack-v">
+        <ul data-sample="M12">
+          <li><strong>孔径</strong>决定了哪些像素属于这次测量。
+            <ul><li>同一颗星的各次观测，使用同样大小的圆。</li><li>取附近没有星的区域估计天空背景。</li></ul>
+          </li>
+          <li>保留 <code>time</code> 和 <code>rate</code>，按 <kbd>M</kbd> 切换昼夜，按 <kbd>O</kbd> 浏览总览。</li>
+        </ul>
+        <blockquote data-sample="M14">星光在快门开启时进入，天空也一样。<cite>测光笔记 · 合成示例</cite></blockquote>
+      </div>
+      <div class="stack-v" data-sample="M13">
+        <div class="plaque"><h3>比较的前提</h3><p>孔径与天空区面积相同，原始计数和背景计数才能直接相减。</p></div>
+        <div class="plaque plaque-seal"><h3>什么时候要停下</h3><p>中心像素饱和时，计数不再随时间等比例增加。标记该帧，不用它比较亮度。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rate" data-leaf="lens" data-section-title="每秒速率">
+    <h2 data-sample="M11">先减去天空背景，再把曝光折算为一秒</h2>
+    <div class="cols-major">
+      <div class="theorem" data-sample="M19">
+        <div class="theorem-badge">定义　I</div><h3 class="theorem-title">等面积背景下的净计数率</h3>
+        <div class="theorem-body"><p>在相同增益下，对未饱和的图像，分别记下目标孔径的总计数和等面积天空的计数。曝光时长以秒为单位，且必须大于零。</p>
+          <div class="math-plate" data-sample="M25">
+            <div class="math-plate-stage"><div class="math-plate-expr">$$r = \frac{\htmlClass{dim}{C} - \htmlClass{accent}{B}}{\htmlClass{accent-gold}{t}}$$</div><span class="math-num">（式 I）</span></div>
+            <div class="math-gloss"><span class="dim"><i class="math-gloss-dot"></i>总计数</span><span class="accent"><i class="math-gloss-dot"></i>背景计数</span><span class="accent-gold"><i class="math-gloss-dot"></i>曝光秒数</span></div>
+          </div>
+        </div>
+        <p class="theorem-note">例如，2 秒内收到 144 个计数，天空贡献 24 个，净计数率为每秒 60 个。</p>
+        <a class="backup-ref" href="#/area">附录 · 面积不同怎么办</a>
+      </div>
+      <div class="chronicle" data-sample="M17">
+        <div class="chronicle-item fragment"><span class="chronicle-pin">I</span><div class="chronicle-title">测量总光量</div><p class="chronicle-desc">对孔径中的每个像素求和。这里既有星光，也有天空背景。</p></div>
+        <div class="chronicle-item fragment"><span class="chronicle-pin">II</span><div class="chronicle-title">扣除背景</div><p class="chronicle-desc">用附近没有其他光源的天空区域，估算进入孔径的背景计数。</p></div>
+        <div class="chronicle-item fragment"><span class="chronicle-pin">III</span><div class="chronicle-title">换算到一秒</div><p class="chronicle-desc">把差值除以曝光时间，再比较同一颗星在不同时刻的读数。</p></div>
+      </div>
+    </div>
+    <aside class="citation-ribbon" data-sample="M31"><cite>合成观测簿，<em>卷一</em> · 孔径与天空区</cite><cite>合成观测簿，<em>卷二</em> · 时间和增益</cite></aside>
+  </section>
+
+  <section data-variant="focus" data-section-title="小结" data-sample="M07">
+    <div class="focus-wrap"><div class="focus-eyebrow">小结</div>
+      <p class="focus-quote">快门开得久，收到的光就多。<br>比较星光，要把时间放回分母。</p>
+      <p class="focus-sub">下一步，把四次曝光投到同一条时间轴上。</p>
+    </div>
+  </section>
+
+  <section id="reduction" data-leaf="engine" data-sample="M05">
+    <div class="meryu-section-left"><div class="meryu-section-num">II</div></div>
+    <div class="meryu-section-right"><h2>从读数到曲线</h2><p>把观测时刻、计数和曝光时间一起交给计算程序。每一步都能回到原表复核。</p></div>
+  </section>
+
+  <section id="calculation" data-leaf="circuit" data-section-title="计算步骤">
+    <h2>每次曝光只产生一个带时刻的读数</h2>
+    <div class="cols-2">
+      <div class="diagram-frame" data-sample="M26">
+        <svg class="meryu-diagram" viewBox="0 0 680 390" text-anchor="middle" role="img" aria-label="计数减背景，除以时长，写入结果">
+          <ellipse class="diag-group" cx="348" cy="198" rx="154" ry="164"/>
+          <text class="diag-group-title" x="348" y="46">单次曝光</text>
+          <g class="diag-node"><text x="80" y="100">孔径与天空</text><text class="diag-label" x="80" y="123">相同面积</text></g>
+          <g class="diag-node"><text x="80" y="248">曝光时长</text><text class="diag-label" x="80" y="271">单位：秒</text></g>
+          <g class="fragment" data-fragment-index="0">
+            <path class="diag-edge" d="M18 108H228"/><g class="diag-node"><rect x="228" y="78" width="240" height="56"/><text x="348" y="103">扣背景</text><text class="diag-label" x="348" y="123">net = total − sky</text></g>
+          </g>
+          <g class="fragment" data-fragment-index="1">
+            <path class="diag-edge-active" d="M348 134V270 M18 256H153Q188 256 224 202"/>
+            <g class="diag-node is-ours"><rect x="224" y="170" width="248" height="64"/><text x="348" y="196">检查时长</text><text class="diag-label" x="348" y="218">seconds &gt; 0</text></g>
+            <g class="diag-node is-ours"><rect x="224" y="270" width="248" height="64"/><text x="348" y="296">换算速率</text><text class="diag-label" x="348" y="318">rate = net / seconds</text></g>
+          </g>
+          <g class="fragment" data-fragment-index="2">
+            <path class="diag-edge-active" d="M472 302H664 M541 296L549 302L541 308"/><text x="608" y="293">记录</text><text x="608" y="322" class="diag-label">时刻与速率</text>
+          </g>
+        </svg>
+        <div class="diagram-legend"><span class="legend-item"><i class="legend-swatch"></i>输入</span><span class="legend-item"><i class="legend-swatch is-ours"></i>换算</span><span class="legend-item"><i class="legend-swatch is-flow"></i>数据流</span></div>
+      </div>
+      <div data-sample="M24">
+        <pre data-lang="Python"><code class="language-python" data-fragment-index="0" data-line-numbers="1-3|5-6|8-10|12-13">def reduce_frames(frames):
+    result = []
+    for time, total, sky, seconds in frames:
+
+        # 两个区域的面积相同
+        net = total - sky
+
+        if seconds &lt;= 0:
+            raise ValueError("exposure")
+        rate = net / seconds
+
+        result.append((time, rate))
+    return result</code></pre>
+        <a class="backup-ref" href="#/comparison">附录 · 两种写法对读</a>
+      </div>
+    </div>
+  </section>
+
+  <section data-ruler-sample id="readings" data-leaf="measure" data-section-title="四次观测">
+    <h2>四次曝光中，第三次的每秒净计数最高</h2>
+    <div class="cols-3" data-sample="M21">
+      <div><div class="dial-value">90<span class="dial-unit">计数 / 秒</span></div><div class="dial-label">峰值</div><span class="dial-delta">第三次，较第一次高 50%</span></div>
+      <div><div class="dial-value">60<span class="dial-unit">计数 / 秒</span></div><div class="dial-label">基准值</div><span class="dial-delta">第一次，曝光 2 秒</span></div>
+      <div><div class="dial-value">45<span class="dial-unit">计数 / 秒</span></div><div class="dial-label">最低值</div><span class="dial-delta">第四次，较第一次低 25%</span></div>
+    </div>
+    <div class="cols-2">
+      <div>
+        <div class="vernier-bars" data-unit="计数/秒" data-max="80" data-sample="M22">
+          <div class="vernier-row fragment" data-fragment-index="0" data-key="a" data-value="60">第一次</div>
+          <div class="vernier-row fragment" data-fragment-index="1" data-key="b" data-value="60">第二次</div>
+          <div class="vernier-row fragment" data-fragment-index="2" data-key="c" data-value="90">第三次</div>
+          <div class="vernier-row fragment is-current" data-fragment-index="3" data-key="d" data-value="45">第四次</div>
+        </div>
+        <a class="backup-ref" href="#/raw">附录 · 原始计数</a><a class="backup-ref" href="#/matrix">附录 · 记录格式</a>
+      </div>
+      <table data-sample="M23">
+        <thead><tr><th>曝光</th><th>状态</th><th>净计数</th><th>速率（计数 / 秒）</th></tr></thead>
+        <tbody>
+          <tr data-key="a"><td>第一次</td><td>基准</td><td>120</td><td>60</td></tr>
+          <tr data-key="b"><td>第二次</td><td>持平</td><td>240</td><td>60</td></tr>
+          <tr data-key="c"><td>第三次</td><td><span class="tag tag-seal">超尺</span></td><td>180</td><td>90</td></tr>
+          <tr data-key="d" class="is-current"><td>第四次</td><td><span class="tag tag-optic">最新</span></td><td>90</td><td>45</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="takeaway" data-sample="M15"><strong>读数提示：</strong>尺面上限为每秒 80 个计数。断线箭头表示读数超出量程，精确值见右表。</div>
+  </section>
+
+  <section data-leaf="charts" data-section-title="两种读法">
+    <h2>把同一组曝光画两次，最高点移到了第三次</h2>
+    <figure class="plate-mount is-dual" data-sample="M27">
+      <div class="plate-pair">
+        <div class="plate-sub">
+          <svg viewBox="0 0 560 265" role="img" aria-label="净计数依次为 120、240、180、90">
+            <path class="axes" d="M54 24V225H535 M54 129H535 M54 33H535"/>
+            <text x="7" y="40">240</text><text x="7" y="136">120</text><text x="30" y="232">0</text>
+            <path class="series" d="M85 129L225 33L365 81L505 153"/>
+            <text x="77" y="254">I</text><text x="217" y="254">II</text><text x="353" y="254">III</text><text x="493" y="254">IV</text>
+          </svg>
+          <div class="plate-subcap">甲　每次曝光的净计数</div>
+        </div>
+        <div class="plate-sub">
+          <svg viewBox="0 0 560 265" role="img" aria-label="每秒净计数依次为 60、60、90、45">
+            <path class="axes" d="M54 24V225H535 M54 129H535 M54 33H535"/>
+            <text x="14" y="40">90</text><text x="14" y="136">45</text><text x="30" y="232">0</text>
+            <path class="series" d="M85 97H225L365 33L505 129"/>
+            <text x="77" y="254">I</text><text x="217" y="254">II</text><text x="353" y="254">III</text><text x="493" y="254">IV</text>
+          </svg>
+          <div class="plate-subcap">乙　每秒净计数</div>
+        </div>
+      </div>
+      <figcaption>横轴都是曝光次序，纵轴分别计量总量与速率。</figcaption>
+    </figure>
+    <div class="plate-callout">第二次曝光 4 秒，其余均为 2 秒。折算成速率后，前两次的读数相同。</div>
+    <div class="footnote-rail">合成数据，曝光间隔不按比例绘制。</div>
+  </section>
+
+  <section id="archive" data-variant="folio" data-section-title="图版归档" data-sample="M08">
+    <div class="cols-minor">
+      <div><h2>归档一张观测图版</h2>
+        <ol data-sample="M12"><li><strong>保存原图。</strong> 记录拍摄日期、仪器与增益，保留曝光时间。</li>
+          <li><strong>同时归档天空区。</strong> 注明目标孔径和背景区域的面积。</li>
+          <li><strong>留一份计算记录。</strong> 让下一位读者可以从原始计数重新计算。</li></ol>
+      </div>
+      <figure data-sample="M27"><div data-folio-plate="celestial-vault"></div><figcaption>星历悬穹 · 浑仪观测台</figcaption></figure>
+    </div>
+    <label class="ink-switch">图版纹样<select data-ink-switch><option value="lit">星历悬穹</option><option value="draft">测绘线稿</option><option value="none">隐藏插画</option></select></label>
+  </section>
+
+  <section data-markdown data-section-title="记录清单" data-sample="M01 M06">
+    <textarea data-template>
+## 让另一位观测者能从头复算
+
+- 原始计数与曝光秒数放在一起，标清哪个区域是天空。
+- 读数出现断点时，用文字说明原因，不用零代替缺失值。
+- 保存制图所用的表格，附上列名和单位。
+
+| 字段 | 含义 | 单位 |
+| :-- | :-- | :-- |
+| total | 孔径总计数 | 计数 |
+| sky | 等面积天空的计数 | 计数 |
+| seconds | 快门开启时长 | 秒 |
+
+> 读者能从表格找回图上的任意一个点，才算归档完成。
+    </textarea>
+  </section>
+
+  <section data-variant="colophon" data-section-title="卷末" data-sample="M09">
+    <div class="colophon-wrap">
+      <div data-meryu-brand></div><h2 class="colophon-title">把光变曲线交给下一位读者</h2>
+      <div class="colophon-grid">
+        <div class="colophon-cell"><strong>读图</strong>先核对两个纵轴的单位。总计数与每秒计数回答不同的问题。</div>
+        <div class="colophon-cell"><strong>复算</strong>从原表中任选一次曝光，扣除背景后再除以曝光秒数。</div>
+        <div class="colophon-cell"><strong>换一种写法</strong>用两种计算方式核对同一行数据，确认结果相同。</div>
+      </div>
+      <div class="colophon-links"><a class="backup-ref" href="#/area">面积修正</a><a class="backup-ref" href="#/raw">原始计数</a><a class="backup-ref" href="#/matrix">记录格式</a><a class="backup-ref" href="#/comparison">代码对读</a></div>
+      <div class="colophon-imprint">星台测光　·　合成样例</div>
+    </div>
+  </section>
+
+  <section id="area" data-backup data-leaf="proof" data-section-title="面积修正" data-sample="M10">
+    <h2>天空区面积不同时，按像素数折算背景</h2>
+    <div class="cols-2">
+      <div class="theorem" data-sample="M19">
+        <div class="theorem-badge">推导</div><h3 class="theorem-title">从每像素平均值开始</h3>
+        <div class="theorem-body"><p>若天空亮度均匀，天空区的总计数除以其像素数，即为每个像素的平均背景。乘以孔径中的像素数，得到需要扣除的计数。</p>
+          <div data-sample="M25">$$r = \frac{C - B\,N_{\rm source}/N_{\rm sky}}{t}$$</div>
+          <p>例如，天空区有 40 个像素、48 个计数，目标孔径有 20 个像素。需要扣掉 24 个计数。</p>
+        </div>
+      </div>
+      <div class="stack-v" data-sample="M13">
+        <div class="plaque"><h3>退回等面积公式</h3><p>两个区域的像素数相同，修正因子为一。</p></div>
+        <div class="plaque plaque-seal"><h3>适用条件</h3><p>天空区内不能包含其他恒星。背景有梯度时，附近的平均值未必代表孔径里的背景。</p></div>
+        <a class="backup-ref" href="#/rate">返回净计数率</a>
+      </div>
+    </div>
+  </section>
+
+  <section data-ruler-sample id="raw" data-backup data-section-title="原始计数" data-sample="M10">
+    <h2>四次曝光的原始记录</h2>
+    <table data-sample="M23">
+      <thead><tr><th>次序</th><th>总计数</th><th>天空计数</th><th>净计数</th><th>时间（秒）</th><th>速率（计数 / 秒）</th></tr></thead>
+      <tbody>
+        <tr><td>I</td><td>144</td><td>24</td><td>120</td><td>2</td><td>60</td></tr>
+        <tr><td>II</td><td>288</td><td>48</td><td>240</td><td>4</td><td>60</td></tr>
+        <tr class="is-current"><td>III</td><td>204</td><td>24</td><td>180</td><td>2</td><td>90</td></tr>
+        <tr><td>IV</td><td>114</td><td>24</td><td>90</td><td>2</td><td>45</td></tr>
+      </tbody>
+    </table>
+    <div class="takeaway" data-sample="M15"><strong>复核：</strong>第三次的 204 个计数中，天空贡献了 24 个。余下的 180 个平均分布在两秒内。</div>
+    <a class="backup-ref" href="#/readings">返回观测结果</a>
+  </section>
+
+  <section id="matrix" data-backup data-section-title="记录格式" data-sample="M10">
+    <h2>仅保存曲线，无法重算净计数率</h2>
+    <table class="star-matrix" data-sample="M29">
+      <caption><span class="star-state" role="img" aria-label="支持"></span>支持<span class="star-state" role="img" aria-label="部分支持"></span>只能估读<span class="star-state" role="img" aria-label="不支持"></span>不支持</caption>
+      <colgroup><col><col><col><col class="is-ours"></colgroup>
+      <thead><tr><th>问题</th><th>曲线图片</th><th>速率表</th><th>原始记录</th></tr></thead>
+      <tbody>
+        <tr><th>查找峰值</th><td><span class="star-state" role="img" aria-label="部分支持"></span></td><td><span class="star-state" role="img" aria-label="支持"></span></td><td><span class="star-state" role="img" aria-label="支持"></span></td></tr>
+        <tr><th>复算背景</th><td><span class="star-state" role="img" aria-label="不支持"></span></td><td><span class="star-state" role="img" aria-label="不支持"></span></td><td><span class="star-state" role="img" aria-label="支持"></span></td></tr>
+        <tr><th>核对时长</th><td><span class="star-state" role="img" aria-label="不支持"></span></td><td><span class="star-state" role="img" aria-label="不支持"></span></td><td><span class="star-state" role="img" aria-label="支持"></span></td></tr>
+      </tbody>
+    </table>
+    <a class="backup-ref" href="#/readings">返回观测结果</a>
+    <aside class="citation-ribbon" data-sample="M31"><cite>合成观测簿，<em>附表</em> · 格式约定</cite></aside>
+  </section>
+
+  <section id="comparison" data-leaf="split" data-backup data-section-title="两种写法" data-sample="M10">
+    <h2>先扣背景或先除以时间，得到相同的净计数率</h2>
+    <div class="split-plate" data-sample="M30">
+      <figure><figcaption><em>甲</em>先求差，再折算</figcaption>
+        <pre data-lang="Python"><code class="language-python">def rate(total, sky, seconds):
+    <span data-op="检查">if seconds &lt;= 0:
+        raise ValueError("exposure")</span>
+
+    <span data-op="扣背景">net = total - sky</span>
+    <span data-op="折算">value = net / seconds</span>
+    <span data-op="输出">return value</span></code></pre>
+      </figure>
+      <figure><figcaption><em>乙</em>分别折算，再求差</figcaption>
+        <pre data-lang="Python"><code class="language-python">def rate(total, sky, seconds):
+    <span data-op="检查">if seconds &lt;= 0:
+        raise ValueError("exposure")</span>
+
+    <span data-op="折算">signal = total / seconds
+    background = sky / seconds</span>
+
+    <span data-op="扣背景">value = signal - background</span>
+    <span data-op="输出">return value</span></code></pre>
+      </figure>
+    </div>
+    <a class="backup-ref" href="#/calculation">返回计算步骤</a>
+  </section>
+</div>
+</main>
+<div id="sight" aria-hidden="true"></div>
+</div>
+<aside id="bench" aria-label="创世手稿组件台" hidden>
+  <div class="bound">
+    <div class="maker">
+      <svg viewBox="0 0 52 68" width="42" height="55" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+        <path d="M26 1L21 11 26 17 31 11ZM3 57L24 24 18 26 3 57M49 57L28 24 34 26 49 57M5 39Q26 53 47 39M4 42Q26 56 48 42M26 28V62M19 57L26 50 33 57 26 67Z"/>
+        <circle cx="26" cy="21" r="7"/><circle cx="26" cy="21" r="3"/><path d="M26 32L28 39 34 41 28 43 26 50 24 43 18 41 24 39Z" fill="currentColor" stroke="none"/>
+      </svg>
+      <div>创世手稿<small>星野长卷　⁄　组件台</small></div>
+    </div>
+    <select id="jump" aria-label="跳至分组"></select>
+    <nav id="subjects" aria-label="31 件组件"></nav>
+    <div class="hints">↑ ↓ 选件　M 昼夜　C 放映</div>
+  </div>
+  <div class="drawing-board">
+    <div class="tools">
+      <select id="compact-list" aria-label="选择组件"></select>
+      <div id="frames" role="group" aria-label="切换组件所在图版"></div>
+      <div class="tool-group">
+        <button id="zoom" type="button" aria-pressed="false" title="整页或局部（Z）">放大局部</button>
+        <button id="mode" type="button" title="切换昼夜（M）">看日间</button>
+      </div>
+      <button id="present" type="button" title="回到该页第一步">从此页放映 <span aria-hidden="true">↗</span></button>
+    </div>
+    <div id="bed" aria-hidden="true"></div>
+    <div class="legend">
+      <div class="instructions" aria-live="polite">
+        <h2><span id="counter"></span><span id="subject"></span></h2>
+        <p id="caption"></p>
+      </div>
+      <div class="operating">
+        <button id="source" type="button" aria-haspopup="dialog">源码</button>
+        <button type="button" id="turn" hidden></button>
+        <button type="button" id="prev" aria-label="上一件" title="上一件（←）">←</button>
+        <button type="button" id="next" aria-label="下一件" title="下一件（→）">→</button>
+      </div>
+    </div>
+  </div>
+</aside>
+<dialog id="markup" aria-labelledby="source-title">
+  <form method="dialog"><button>关闭</button></form>
+  <h2 id="source-title">图版源码</h2>
+  <p>复制到创世手稿母版的 .slides 内。重复使用时，请改写章节 ID 和链接。</p>
+  <textarea readonly aria-label="可复制的 HTML"></textarea>
+</dialog>
+<script src="vendor/reveal/dist/reveal.js"></script>
+<script src="vendor/reveal/plugin/markdown/markdown.js"></script>
+<script src="vendor/reveal/plugin/highlight/highlight.js"></script>
+<script src="vendor/katex/dist/katex.min.js"></script>
+<script src="vendor/katex/dist/contrib/auto-render.min.js"></script>
+<script src="engraving.js"></script>
+<script src="genesis/assets.js"></script>
+<script src="genesis/catalog.js"></script>
+<script src="genesis/manuscript.js"></script>
+</body>
+</html>

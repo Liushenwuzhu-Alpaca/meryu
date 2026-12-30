@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<title>弦上 · 只留下最要紧的一句</title>
+<defs>
+ <linearGradient id="f-tension"><stop stop-color="#7986b4" stop-opacity="0"/><stop offset=".5" stop-color="#ce83a2" stop-opacity=".21"/><stop offset=".9" stop-color="#f6c37c"/><stop offset="1" stop-color="#ffeca5"/></linearGradient>
+ <linearGradient id="f-dart" x2=".85" y2=".6"><stop stop-color="#37486f" stop-opacity=".02"/><stop offset=".37" stop-color="#78a8b8"/><stop offset=".63" stop-color="#f4b09d"/><stop offset="1" stop-color="#ffdc95"/></linearGradient>
+ <radialGradient id="f-hit"><stop stop-color="#ffffd1"/><stop offset=".1" stop-color="#ffd38c" stop-opacity=".94"/><stop offset=".26" stop-color="#ff9e77" stop-opacity=".45"/><stop offset=".62" stop-color="#a979ac" stop-opacity=".16"/><stop offset="1" stop-color="#55588e" stop-opacity="0"/></radialGradient>
+ <path id="f-star" d="M0-17Q1-1 9 0Q1 1 0 17Q-1 1-9 0Q-1-1 0-17"/>
+</defs>
+<g stroke="var(--guide,#a3b7de)" stroke-width=".85">
+ <path d="M-20 726Q158 66 1025 51M-28 419Q125 194 437 118M241 102Q801-57 1268 139M963 864Q1399 825 1590 474M508 799Q1121 977 1599 636M1198 768L1584 615M1142 793Q1462 759 1656 519"/>
+ <path d="M149 186L330 54 506 100 582 74 689 124M976 129L1134 66 1230 106 1545 34M80 716L257 811 437 753 686 847 1008 786 1148 807 1365 730 1550 759" stroke-dasharray="1 6"/>
+ <path d="M-20 629C548 677 1082 885 1427 552Q1491 474 1420 351M423 770Q1251 910 1478 462M939 716L1513 532M1456 569L1432 116M1505 561L1384 673M1033 193Q1233 124 1582 246" stroke-dasharray="22 7 1 7"/>
+</g>
+<g stroke="var(--gold,#edcd91)">
+ <path d="M-13 547Q63 277 328 172M-4 447Q57 278 374 136M710 90Q804 59 899 93M590 762Q1403 876 1583 318M1048 846Q1526 763 1609 438M1387 343Q1477 378 1436 556Q1367 740 1034 752"/>
+ <path d="M25 428Q79 296 218 222M1406 662Q1513 569 1564 454M717 83Q797 52 891 84" stroke-linecap="butt" stroke-dasharray="1 9" stroke-width="7"/>
+ <path d="M649 162L757 161 773 153M827 153L843 161H951M756 162L770 169M843 162L828 169"/>
+ <circle cx="800" cy="160" r="23"/><path d="M770 161L800 127 829 161 800 194Z"/>
+</g>
+<path fill="url(#f-tension)" d="M-9 522C418 984 1127 698 1436 556C1199 703 398 993-9 522M229 662Q781 883 1436 556Q779 909 229 662M1005 706Q1310 636 1436 556Q1313 651 1005 706"/>
+<path d="M-16 482Q309 831 933 696T1436 556M96 660Q638 933 1138 688M48 603Q770 915 1440 546M830 715Q1041 716 1274 630M153 690Q656 840 946 766" stroke="var(--ruler,#e9b87c)" stroke-width=".93"/>
+<g class="subject" transform="translate(1436 556) rotate(-26)">
+ <ellipse rx="157" ry="125" fill="url(#f-hit)"/>
+ <path fill="url(#f-dart)" stroke="var(--draft,#c0dbe4)" d="M-184 31L-83-4-150-83-62-55-16-13 64-79 39-17 95-21 148-6 101-5 44 14 10 9-94 49-63 20Z"/>
+ <path d="M-150-83L-43-13-7-6 42 14 101-4 148-6 88-12 27 6-13-19-94-63Z" fill="#ffe6a1"/>
+ <path d="M-182 31L10 1 94-20M-97 50L1 4-71-8M-43-13L-61-53M22 0L63-78 5-5" stroke="#fada96"/>
+ <circle r="58" fill="url(#f-hit)"/><path d="M-232 0L-3-4 0-45 4-3 118 0 4 3 0 55-3 4Z" fill="#fffbd5"/>
+</g>
+<g fill="var(--gold,#efc879)"><use href="#f-star" x="800" y="161"/><use href="#f-star" x="330" y="54"/><use href="#f-star" x="1230" y="106"/><use href="#f-star" x="257" y="811"/><use href="#f-star" x="1365" y="730"/></g>
+</svg>
